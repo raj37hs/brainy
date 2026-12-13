@@ -215,7 +215,7 @@
     $('sb-me-lock').classList.remove('on'); $('sb-opp-lock').classList.remove('on');
     $('q-progress').textContent = `${q.index + 1} / ${q.total}`;
     $('q-category').textContent = q.category;
-    $('q-type').textContent = q.type === 'choice' ? 'Multiple choice' : 'Open answer';
+    $('q-type').textContent = (q.type === 'choice' ? 'Multiple choice' : 'Open answer') + (q.difficulty ? ' · ' + q.difficulty[0].toUpperCase() + q.difficulty.slice(1) : '');
     $('q-text').textContent = q.question;
     $('q-reveal').textContent = '';
     const opts = $('q-options'); opts.textContent = '';
@@ -486,7 +486,7 @@
     D.answered = false;
     renderProgress();
     $('d-category').textContent = q.category;
-    $('d-type').textContent = q.type === 'choice' ? 'Multiple choice' : 'Open answer';
+    $('d-type').textContent = (q.type === 'choice' ? 'Multiple choice' : 'Open answer') + (q.difficulty ? ' · ' + q.difficulty[0].toUpperCase() + q.difficulty.slice(1) : '');
     $('d-text').textContent = q.question;
     const opts = $('d-options'); opts.textContent = '';
     const form = $('d-open'), input = $('d-open-input');

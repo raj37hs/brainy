@@ -123,6 +123,7 @@ class Room {
       total: this.questions.length,
       type: q.type,
       category: q.category,
+      difficulty: q.difficulty,
       question: q.question,
       options: q.type === 'choice' ? q.options : undefined,
       durationMs,

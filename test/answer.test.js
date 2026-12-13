@@ -40,5 +40,15 @@ for (const item of bank.filter((x) => x.type === 'choice')) {
   assert.strictEqual(new Set(item.options).size, 4, item.id);
   assert.ok(item.options.includes(item.answer), item.id);
 }
-assert.ok(bank.length > 500, 'bank should have 500+ questions');
+assert.ok(bank.length > 1000, 'bank should have 1000+ questions');
+for (const item of bank) assert.ok(['easy', 'medium', 'hard'].includes(item.difficulty), item.id + ' needs a difficulty');
+// Every quiz follows the 1 easy / 5 medium / 4 hard mix.
+const { pickMatchQuestions, dailyQuestions } = require('../src/questions');
+for (let i = 0; i < 50; i++) {
+  const quiz = pickMatchQuestions();
+  const n = (d) => quiz.filter((q) => q.difficulty === d).length;
+  assert.deepStrictEqual([n('easy'), n('medium'), n('hard')], [1, 5, 4]);
+  assert.strictEqual(new Set(quiz.map((q) => q.id)).size, 10, 'no repeats within a quiz');
+}
+assert.deepStrictEqual(dailyQuestions('2026-12-13').map((q) => q.id), dailyQuestions('2026-12-13').map((q) => q.id), 'daily is stable');
 console.log(`answer tests passed (${cases.length} cases, ${bank.length} questions checked)`);
