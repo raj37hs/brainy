@@ -84,8 +84,8 @@ io.on('connection', (socket) => {
     const room = rooms.get(String(code || '').toUpperCase().trim());
     if (!room || room.mode !== 'private') return ack({ ok: false, error: 'That lobby does not exist or has closed.' });
     if (room.players.some((p) => p.id === sid)) return ack({ ok: true, code: room.code, you: sid });
-    if (room.players.length >= 2) return ack({ ok: false, error: 'That lobby is already full.' });
-    if (room.status !== 'lobby') return ack({ ok: false, error: 'That game has already started.' });
+    if (room.players.length >= room.maxPlayers) return ack({ ok: false, error: `That lobby is full (${room.maxPlayers} players max).` });
+    if (room.status !== 'lobby' && room.status !== 'over') return ack({ ok: false, error: 'A game is in progress. Try the link again when it ends.' });
     leaveEverything(socket);
     room.addPlayer(socket, name, false);
     ack({ ok: true, code: room.code, you: sid });
@@ -96,8 +96,8 @@ io.on('connection', (socket) => {
     if (!room) return ack({ ok: false, error: 'You are not in a lobby.' });
     const me = room.players.find((p) => p.id === sid);
     if (!me || !me.isHost) return ack({ ok: false, error: 'Only the host can start.' });
-    if (room.status !== 'lobby') return ack({ ok: false, error: 'Game already started.' });
-    if (room.players.length !== 2) return ack({ ok: false, error: 'Waiting for your friend to join.' });
+    if (room.status !== 'lobby' && room.status !== 'over') return ack({ ok: false, error: 'Game already started.' });
+    if (room.players.length < 2) return ack({ ok: false, error: 'You need at least 2 players.' });
     const away = room.players.find((p) => !p.connected);
     if (away) return ack({ ok: false, error: `Waiting for ${away.name} to come back.` });
     room.startGame();

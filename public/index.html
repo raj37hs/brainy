@@ -72,13 +72,14 @@
         <div class="pill">Private lobby</div>
         <h2 id="lobby-title">Invite a friend</h2>
         <div id="invite-box" class="invite">
-          <p class="muted">Send this link to your friend:</p>
+          <p class="muted">Send this link to up to 5 friends:</p>
           <div class="invite-row">
             <input id="invite-link" readonly>
             <button class="btn primary" id="btn-copy">Copy</button>
             <button class="btn" id="btn-share" hidden>Share</button>
           </div>
         </div>
+        <p class="lobby-count" id="lobby-count"></p>
         <ul class="players" id="lobby-players"></ul>
         <div class="level-picker" id="lobby-levels">
           <p class="level-title">Difficulty</p>
@@ -104,11 +105,8 @@
 
     <!-- GAME -->
     <section class="screen" id="screen-game">
-      <div class="scoreboard">
-        <div class="sb-player me"><div class="avatar" id="sb-me-av"></div><div><div class="sb-name" id="sb-me-name"></div><div class="sb-score" id="sb-me-score">0</div></div><span class="lock" id="sb-me-lock">✓</span></div>
-        <div class="sb-mid"><div id="q-progress">1 / 10</div></div>
-        <div class="sb-player opp"><span class="lock" id="sb-opp-lock">✓</span><div><div class="sb-name" id="sb-opp-name"></div><div class="sb-score" id="sb-opp-score">0</div></div><div class="avatar" id="sb-opp-av"></div></div>
-      </div>
+      <div class="progress-row"><span id="q-progress">— / 10</span></div>
+      <div class="scoreboard" id="scoreboard"></div>
       <div class="timer"><div class="timer-fill" id="timer-fill"></div><span id="timer-num"></span></div>
       <div class="question-card" id="question-card">
         <div class="q-meta"><span class="pill" id="q-category"></span><span class="pill type" id="q-type"></span></div>
@@ -128,6 +126,7 @@
       <div class="card center results">
         <h2 id="result-title">You win!</h2>
         <div class="podium" id="podium"></div>
+        <ol class="leaderboard" id="leaderboard" hidden></ol>
         <p class="muted" id="result-sub"></p>
         <div class="level-picker compact" id="results-levels" hidden>
           <p class="level-title">Next game's difficulty</p>
@@ -136,6 +135,7 @@
         </div>
         <button class="btn primary wide" id="btn-rematch">Rematch</button>
         <p class="muted small" id="rematch-status"></p>
+        <button class="btn ghost wide" id="btn-results-invite" hidden>Copy invite link</button>
         <button class="btn ghost wide" data-leave>Back to home</button>
       </div>
     </section>

@@ -24,7 +24,6 @@
     searchTimer: null,
     inMatch: false,
     rematchRequested: false,
-    opponentGone: false,
   };
 
   // ---------- helpers ----------
@@ -43,12 +42,16 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function avatar(name, alt) {
-    const a = el('div', 'avatar' + (alt ? ' alt' : ''), (name || '?').trim().charAt(0).toUpperCase() || '?');
-    return a;
+  // Avatars are black & white; each seat (0-5) has its own pattern so players are easy to tell apart.
+  function avatar(name, seat = 0) {
+    return el('div', 'avatar v' + ((seat || 0) % 6), (name || '?').trim().charAt(0).toUpperCase() || '?');
   }
-  const me = () => S.room && S.room.players.find((p) => p.id === MY_ID);
-  const opp = () => S.room && S.room.players.find((p) => p.id !== MY_ID);
+  const players = () => (S.room ? S.room.players : []);
+  const me = () => players().find((p) => p.id === MY_ID);
+  const others = () => players().filter((p) => p.id !== MY_ID);
+  const opp = () => others()[0];
+  const byId = (id) => players().find((p) => p.id === id) || (S.lastPlayers || []).find((p) => p.id === id);
+  const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
 
   function getName(inputId = 'name-input') {
     const input = $(inputId);
@@ -165,23 +168,27 @@
   function renderLobby() {
     const r = S.room; if (!r) return;
     const m = me(); const isHost = m && m.isHost;
-    $('lobby-title').textContent = isHost ? 'Invite a friend' : 'You\'re in!';
+    const n = r.players.length, max = r.maxPlayers || 6;
+    $('lobby-title').textContent = isHost ? 'Invite your friends' : 'You\'re in!';
     $('invite-box').hidden = !isHost;
     $('invite-link').value = `${location.origin}/join/${r.code}`;
     const list = $('lobby-players'); list.textContent = '';
-    r.players.forEach((p, i) => {
-      const li = el('li'); li.append(avatar(p.name, i === 1), el('span', null, p.name + (p.id === MY_ID ? ' (you)' : '') + (p.connected === false ? ' (away…)' : '')));
+    r.players.forEach((p) => {
+      const li = el('li'); li.append(avatar(p.name, p.seat), el('span', null, p.name + (p.id === MY_ID ? ' (you)' : '') + (p.connected === false ? ' (away…)' : '')));
       if (p.isHost) li.append(el('span', 'tag', 'Host'));
       list.append(li);
     });
-    if (r.players.length < 2) list.append(el('li', 'empty', 'Waiting for your friend to join…'));
+    if (n < max) list.append(el('li', 'empty', n < 2 ? 'Waiting for friends to join…' : `Room for ${max - n} more`));
+    $('lobby-count').textContent = `${n} / ${max} players`;
     renderLevels('lobby-levels');
     const play = $('btn-play');
     if (isHost) {
       const away = r.players.find((p) => p.connected === false && p.id !== MY_ID);
-      play.disabled = r.players.length < 2 || !!away;
-      play.textContent = r.players.length < 2 ? 'Waiting for friend…' : away ? `Waiting for ${away.name} to come back…` : 'Play!';
-      $('lobby-hint').textContent = r.players.length < 2 ? 'It\'s fine to switch apps to send the link. Your lobby stays open for 10 minutes.' : 'Everyone\'s here. Start when ready!';
+      play.disabled = n < 2 || !!away;
+      play.textContent = n < 2 ? 'Waiting for friends…' : away ? `Waiting for ${away.name} to come back…` : `Play with ${n} players!`;
+      $('lobby-hint').textContent = n < 2
+        ? 'Send the link to 1 to 5 friends. It\'s fine to switch apps; your lobby stays open for 10 minutes.'
+        : n < max ? 'Start now, or wait for more friends to join.' : 'The lobby is full. Start when ready!';
     } else {
       play.disabled = true; play.textContent = 'Waiting for host to start…';
       $('lobby-hint').textContent = '';
@@ -205,13 +212,16 @@
 
   // ---------- socket events ----------
   socket.on('room:state', (state) => {
+    const prevIds = players().map((p) => p.id).join();
     S.room = state;
-    if (state.status === 'lobby') {
-      // e.g. the browser reloaded the tab while we were in another app
+    const inLastGame = (S.lastPlayers || []).some((p) => p.id === MY_ID);
+    if (state.status === 'lobby' || (state.status === 'over' && !inLastGame)) {
+      // New lobby, a reloaded tab, or someone who joined between games.
       if (!$('screen-lobby').classList.contains('active')) show('lobby');
       renderLobby();
     }
-    if (state.status === 'over') { renderRematch(); renderLevels('results-levels'); }
+    if (state.status === 'over' && inLastGame) { renderRematch(); renderLevels('results-levels'); }
+    if ((state.status === 'playing' || state.status === 'countdown') && prevIds !== state.players.map((p) => p.id).join()) setupScoreboard();
     updateScoreboard();
   });
 
@@ -220,7 +230,7 @@
   socket.on('room:closed', ({ reason }) => { toast(reason || 'Lobby closed'); goHome(); });
 
   socket.on('game:countdown', ({ ms }) => {
-    S.inMatch = true; S.rematchRequested = false; S.opponentGone = false;
+    S.inMatch = true; S.lastPlayers = null;
     stopConfetti();
     show('game');
     setupScoreboard();
@@ -244,7 +254,7 @@
     if (!$('screen-game').classList.contains('active')) { S.inMatch = true; show('game'); setupScoreboard(); updateScoreboard(); }
     q.durationMs = Math.max(1, q.durationMs);
     S.q = q; S.answered = false; S.myChoice = null;
-    $('sb-me-lock').classList.remove('on'); $('sb-opp-lock').classList.remove('on');
+    document.querySelectorAll('#scoreboard .lock').forEach((l) => l.classList.remove('on'));
     $('q-progress').textContent = `${q.index + 1} / ${q.total}`;
     $('q-category').textContent = q.category;
     $('q-type').textContent = (q.type === 'choice' ? 'Multiple choice' : 'Open answer') + (q.difficulty ? ' · ' + q.difficulty[0].toUpperCase() + q.difficulty.slice(1) : '');
@@ -297,20 +307,28 @@
   });
 
   socket.on('game:answered', ({ playerId }) => {
-    $(playerId === MY_ID ? 'sb-me-lock' : 'sb-opp-lock').classList.add('on');
+    const chip = document.querySelector(`#scoreboard [data-id="${CSS.escape(playerId)}"] .lock`);
+    if (chip) chip.classList.add('on');
   });
 
   socket.on('game:reveal', (rev) => {
     stopTimer(); lockInputs();
     const q = S.q; if (!q) return;
+    if (S.room) S.room.players = rev.players;
     const mine = rev.results[MY_ID] || {};
-    const o = opp(); const theirs = (o && rev.results[o.id]) || {};
+    const rest = rev.players.filter((p) => p.id !== MY_ID);
     if (q.type === 'choice') {
       [...$('q-options').children].forEach((b, i) => {
         b.classList.remove('selected');
         if (i === rev.correctIndex) b.classList.add('correct');
         else if (i === mine.choice) b.classList.add('wrong');
-        if (o && theirs.choice === i) { const a = avatar(o.name, true); a.classList.add('opp-pick'); a.title = o.name; b.append(a); }
+        // Small avatars show which option everyone else picked.
+        const pickers = rest.filter((p) => rev.results[p.id] && rev.results[p.id].choice === i);
+        if (pickers.length) {
+          const wrap = el('span', 'picks');
+          pickers.forEach((p) => { const a = avatar(p.name, p.seat); a.title = p.name; wrap.append(a); });
+          b.append(wrap);
+        }
       });
     }
     const box = $('q-reveal'); box.textContent = '';
@@ -318,91 +336,155 @@
       const ans = el('div', 'answer-box'); ans.append(el('small', null, 'Correct answer'), document.createTextNode(rev.answer));
       box.append(ans);
     }
-    const who = el('div', 'who');
-    who.append(resultTile('You', mine), resultTile(o ? o.name : 'Opponent', theirs));
+    const who = el('div', 'who' + (rev.players.length > 2 ? ' group' : ''));
+    const m = rev.players.find((p) => p.id === MY_ID);
+    if (m) who.append(resultTile('You', m, mine));
+    rest.forEach((p) => who.append(resultTile(p.name, p, rev.results[p.id] || {})));
     box.append(who);
-    S.room && (S.room.players = rev.players);
     updateScoreboard(true);
   });
 
-  function resultTile(label, r) {
-    const d = el('div');
-    d.append(document.createTextNode(label + ' '));
-    const s = el('span', r.correct ? 'ok' : 'bad', r.correct ? '✓' : '✗'); d.append(s);
-    d.append(el('b', null, r.answer == null ? 'No answer' : r.answer));
+  function resultTile(label, player, r) {
+    const d = el('div', 'tile');
+    const head = el('div', 'tile-head');
+    head.append(avatar(player.name, player.seat), el('span', 'tile-name', label), el('span', r.correct ? 'ok' : 'bad', r.correct ? '✓' : '✗'));
+    d.append(head, el('b', null, r.answer == null ? 'No answer' : r.answer));
     if (r.points) d.append(el('span', 'points-float', `+${r.points}`));
     return d;
   }
 
   // ---------- scoreboard ----------
+  // 2 players: face-off layout (you vs them). 3-6 players: a grid of score chips.
   function setupScoreboard() {
-    const m = me(), o = opp();
-    $('sb-me-name').textContent = m ? m.name : 'You';
-    $('sb-opp-name').textContent = o ? o.name : 'Opponent';
-    $('sb-me-av').textContent = (m ? m.name : 'Y').charAt(0).toUpperCase();
-    $('sb-opp-av').textContent = (o ? o.name : 'O').charAt(0).toUpperCase();
-    $('sb-opp-av').classList.add('alt');
-    $('sb-me-score').textContent = '0'; $('sb-opp-score').textContent = '0';
+    const board = $('scoreboard'); board.textContent = '';
+    const list = players();
+    const duo = list.length <= 2;
+    board.className = 'scoreboard ' + (duo ? 'duo' : 'group');
+    const m = me();
+    const ordered = [m, ...others()].filter(Boolean);
+    ordered.forEach((p, i) => {
+      const chip = el('div', 'sb-player' + (p.id === MY_ID ? ' me' : '') + (duo && i === 1 ? ' opp' : ''));
+      chip.dataset.id = p.id;
+      const text = el('div', 'sb-text');
+      text.append(el('div', 'sb-name', p.id === MY_ID && !duo ? 'You' : p.name), el('div', 'sb-score', String(p.score || 0)));
+      const lock = el('span', 'lock', '✓');
+      if (duo && i === 1) chip.append(lock, text, avatar(p.name, p.seat));
+      else chip.append(avatar(p.name, p.seat), text, lock);
+      board.append(chip);
+    });
   }
   function updateScoreboard(bump) {
-    const m = me(), o = opp();
-    const set = (id, v) => {
-      const e = $(id); const old = e.textContent; e.textContent = v;
-      if (bump && String(v) !== old) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
-    };
-    if (m) set('sb-me-score', m.score);
-    if (o) set('sb-opp-score', o.score);
-    const oppBox = document.querySelector('.sb-player.opp');
-    if (oppBox) oppBox.classList.toggle('away', !!(o && o.connected === false));
+    for (const p of players()) {
+      const chip = document.querySelector(`#scoreboard [data-id="${CSS.escape(p.id)}"]`);
+      if (!chip) continue;
+      const sc = chip.querySelector('.sb-score');
+      const old = sc.textContent; sc.textContent = p.score;
+      if (bump && String(p.score) !== old) { sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump'); }
+      chip.classList.toggle('away', p.connected === false);
+    }
   }
 
   // ---------- results ----------
   const CROWN_SVG = '<svg class="crown" viewBox="0 0 84 66" aria-hidden="true" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 54 L4 16 L24 33 L42 6 L60 33 L80 16 L76 54 Z"/><rect x="7" y="52" width="70" height="11" rx="4" fill="#111"/><circle cx="42" cy="37" r="6" fill="#111"/><circle cx="23" cy="42" r="4"/><circle cx="61" cy="42" r="4"/><circle cx="4" cy="16" r="4"/><circle cx="42" cy="6" r="4"/><circle cx="80" cy="16" r="4"/><path d="M16 28 l-3 -5 M14 34 l-6 0" stroke-width="3"/><path class="shine" d="M68 4 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#111" stroke-width="1.5"/></svg>';
 
-  socket.on('game:over', ({ winnerId, forfeit, players }) => {
+  function podiumEntry(p, isWinner, hasWinner) {
+    const pod = el('div', 'pod');
+    if (hasWinner) pod.classList.add(isWinner ? 'winner' : 'loser');
+    if (isWinner) pod.insertAdjacentHTML('beforeend', CROWN_SVG);
+    pod.append(avatar(p.name, p.seat), el('div', 'pname', p.id === MY_ID ? `${p.name} (you)` : p.name), el('div', 'pscore', p.score), el('div', 'pcorrect', `${p.correct}/10 correct`));
+    return pod;
+  }
+
+  socket.on('game:over', (over) => {
+    const { forfeit, players: all } = over;
+    const winnerIds = over.winnerIds || (over.winnerId ? [over.winnerId] : []);
+    const ranking = over.ranking || [];
     stopTimer();
     $('countdown').hidden = true;
-    if (S.room) S.room.players = players;
-    const m = players.find((p) => p.id === MY_ID);
-    const o = players.find((p) => p.id !== MY_ID);
+    S.lastPlayers = all;
+    const rankOf = (id) => (ranking.find((r) => r.id === id) || {}).rank;
+    const ranked = ranking.map((r) => all.find((p) => p.id === r.id)).filter(Boolean);
+    const group = all.length > 2;
+    const iWon = winnerIds.includes(MY_ID);
+    const soleWinner = winnerIds.length === 1;
+
     const podium = $('podium'); podium.textContent = '';
-    [m, o].filter(Boolean).forEach((p, i) => {
-      const pod = el('div', 'pod');
-      if (winnerId) pod.classList.add(p.id === winnerId ? 'winner' : 'loser');
-      if (p.id === winnerId) pod.insertAdjacentHTML('beforeend', CROWN_SVG);
-      pod.append(avatar(p.name, i === 1), el('div', 'pname', p.id === MY_ID ? `${p.name} (you)` : p.name), el('div', 'pscore', p.score), el('div', 'pcorrect', `${p.correct}/10 correct`));
-      podium.append(pod);
-    });
+    const board = $('leaderboard'); board.textContent = ''; board.hidden = !group;
+    if (!group) {
+      // 1v1: both players side by side, crown on the winner.
+      const m = all.find((p) => p.id === MY_ID), o = all.find((p) => p.id !== MY_ID);
+      [m, o].filter(Boolean).forEach((p) => podium.append(podiumEntry(p, soleWinner && winnerIds[0] === p.id, soleWinner)));
+    } else {
+      // Group: crowned winner(s) on the podium, everyone ranked below.
+      ranked.filter((p) => winnerIds.includes(p.id)).forEach((p) => podium.append(podiumEntry(p, true, true)));
+      ranked.forEach((p) => {
+        const li = el('li', (p.id === MY_ID ? 'me ' : '') + (winnerIds.includes(p.id) ? 'first' : ''));
+        li.append(el('span', 'rank', ordinal(rankOf(p.id))), avatar(p.name, p.seat),
+          el('span', 'lb-name', p.id === MY_ID ? `${p.name} (you)` : p.name),
+          el('span', 'lb-correct', `${p.correct}/10`), el('span', 'lb-score', p.score));
+        board.append(li);
+      });
+    }
+
+    const names = (ids) => ids.map((id) => (all.find((p) => p.id === id) || {}).name).filter(Boolean);
     let title, sub = '';
-    if (!winnerId) { title = 'It\'s a draw!'; sub = 'Dead even. Rematch to settle it.'; }
-    else if (winnerId === MY_ID) { title = 'You win!'; sub = forfeit ? `${o ? o.name : 'Your opponent'} left the match.` : 'Long live the Brainy champion.'; }
-    else { title = `${o ? o.name : 'Opponent'} wins!`; sub = 'So close. Fancy a rematch?'; }
+    if (!group && !soleWinner) { title = 'It\'s a draw!'; sub = 'Dead even. Rematch to settle it.'; }
+    else if (soleWinner && iWon) {
+      title = 'You win!';
+      sub = forfeit ? 'Everyone else left the game.' : group ? `Top of the table out of ${all.length} players.` : 'Long live the Brainy champion.';
+    } else if (iWon) { title = 'It\'s a tie for first!'; sub = `You share the crown with ${names(winnerIds.filter((id) => id !== MY_ID)).join(' and ')}.`; }
+    else if (soleWinner) {
+      title = `${names(winnerIds)[0]} wins!`;
+      sub = group && rankOf(MY_ID) ? `You finished ${ordinal(rankOf(MY_ID))} of ${all.length}.` : 'So close. Fancy a rematch?';
+    } else { title = `${names(winnerIds).join(' & ')} tie for first!`; sub = rankOf(MY_ID) ? `You finished ${ordinal(rankOf(MY_ID))} of ${all.length}.` : ''; }
     $('result-title').textContent = title; $('result-sub').textContent = sub;
-    S.opponentGone = !!forfeit; S.rematchRequested = false;
     renderRematch();
     renderLevels('results-levels');
     show('results');
-    if (winnerId === MY_ID) setTimeout(() => confetti(220), 900);
-    else if (!winnerId) setTimeout(() => confetti(90), 600);
+    if (iWon) setTimeout(() => confetti(soleWinner ? 220 : 120), 900);
   });
 
+  // Online 1v1: both players vote for a rematch. Private lobbies: the host starts the next game.
   function renderRematch() {
-    const btn = $('btn-rematch'), status = $('rematch-status');
-    const o = opp();
-    if (S.opponentGone || !o) {
-      btn.disabled = true; btn.textContent = 'Rematch';
-      status.textContent = 'Your opponent has left.';
+    const btn = $('btn-rematch'), status = $('rematch-status'), invite = $('btn-results-invite');
+    const r = S.room; const m = me();
+    const list = players();
+    invite.hidden = !(r && r.mode === 'private');
+    if (!r || list.length < 2) {
+      btn.disabled = true; btn.textContent = r && r.mode === 'private' ? 'Play again' : 'Rematch';
+      status.textContent = r && r.mode === 'private' ? 'Everyone else has left. Invite more friends to play again.' : 'Your opponent has left.';
       return;
     }
-    const votes = (S.room && S.room.rematchVotes) || [];
-    const iVoted = votes.includes(MY_ID), theyVoted = votes.includes(o.id);
+    if (r.mode === 'private') {
+      const away = list.find((p) => p.connected === false);
+      if (m && m.isHost) {
+        btn.disabled = !!away;
+        btn.textContent = away ? `Waiting for ${away.name}…` : `Play again (${list.length} players)`;
+        status.textContent = `${levelName(r.level)} mode. New friends can join with the invite link.`;
+      } else {
+        const host = list.find((p) => p.isHost);
+        btn.disabled = true; btn.textContent = `Waiting for ${host ? host.name : 'the host'} to start…`;
+        status.textContent = `Next game: ${levelName(r.level)} mode.`;
+      }
+      return;
+    }
+    const o = opp();
+    const votes = r.rematchVotes || [];
+    const iVoted = votes.includes(MY_ID), theyVoted = o && votes.includes(o.id);
     btn.disabled = iVoted;
     btn.textContent = iVoted ? 'Rematch requested' : theyVoted ? 'Accept rematch' : 'Rematch';
     status.textContent = iVoted ? `Waiting for ${o.name}…` : theyVoted ? `${o.name} wants a rematch!` : '';
-    if (S.room && S.room.mode === 'private' && status.textContent) status.textContent += ` (${levelName(S.room.level)})`;
   }
-  $('btn-rematch').addEventListener('click', () => { socket.emit('rematch'); S.rematchRequested = true; });
-  socket.on('opponent:left', ({ name }) => { S.opponentGone = true; renderRematch(); toast(`${name} left`); });
+  $('btn-rematch').addEventListener('click', () => {
+    if (S.room && S.room.mode === 'private') socket.emit('lobby:start', {}, (res) => { if (res && !res.ok) toast(res.error); });
+    else socket.emit('rematch');
+  });
+  $('btn-results-invite').addEventListener('click', async () => {
+    const link = `${location.origin}/join/${S.room.code}`;
+    if (navigator.share) { navigator.share({ title: 'Brainy', text: 'Join our Brainy trivia game:', url: link }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(link); toast('Invite link copied!'); } catch { toast(link); }
+  });
+  socket.on('player:left', ({ name }) => { toast(`${name} left`); renderRematch(); });
 
   // Connection dropped: don't kick the player out; the server holds their place.
   let wasConnected = false;

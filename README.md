@@ -2,7 +2,7 @@
 
 Live general knowledge trivia for the browser.
 
-- **Challenge friend**: create a private lobby, copy the invite link, and send it to a friend. They open it, enter their name, and the host presses **Play**.
+- **Challenge friend**: create a private lobby for 2–6 players, share the invite link, and the host presses **Play** once at least one friend has joined. The host picks the difficulty (Casual, Knowledgeable or Brainy).
 - **Challenge online**: join the matchmaking queue and get paired with the next player who's waiting.
 - **Daily training**: 10 timed flash cards a day. Everyone gets the same cards on the same date. Streaks are saved in the browser.
 

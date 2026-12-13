@@ -34,7 +34,7 @@ function bot(url, behavior, sessionId = 'testbot' + (++botN) + Date.now()) {
   const joined = await emitAck(guest, 'lobby:join', { code: created.code.toLowerCase(), name: 'Guesty' });
   assert.ok(joined.ok, 'guest joins with lowercase code');
   const third = bot(url); await once(third, 'connect');
-  assert.strictEqual((await emitAck(third, 'lobby:join', { code: created.code, name: 'X' })).ok, false, 'lobby full');
+  // (capacity limits are covered by the group lobby test below)
   assert.strictEqual((await emitAck(guest, 'lobby:start', {})).ok, false, 'guest cannot start');
   assert.strictEqual((await emitAck(guest, 'lobby:level', { level: 'easy' })).ok, false, 'guest cannot pick difficulty');
   assert.strictEqual((await emitAck(host, 'lobby:level', { level: 'silly' })).ok, false, 'unknown difficulty rejected');
@@ -68,6 +68,38 @@ function bot(url, behavior, sessionId = 'testbot' + (++botN) + Date.now()) {
   const f = await forfeit;
   assert.ok(f.forfeit && f.winnerId === host.sid, 'host wins by forfeit');
   console.log('rematch + forfeit ok');
+
+  // ---- Group lobby: up to 6 players ----
+  const g = [];
+  for (let i = 0; i < 7; i++) { const b = bot(url); await once(b, 'connect'); g.push(b); }
+  const glob = await emitAck(g[0], 'lobby:create', { name: 'P0' });
+  for (let i = 1; i < 6; i++) assert.ok((await emitAck(g[i], 'lobby:join', { code: glob.code, name: 'P' + i })).ok, 'player ' + i + ' joins');
+  const seventh = await emitAck(g[6], 'lobby:join', { code: glob.code, name: 'P6' });
+  assert.ok(!seventh.ok && /full/.test(seventh.error), '7th player is turned away');
+  const seen = g.slice(0, 6).map(() => []);
+  g.slice(0, 6).forEach((b, i) => b.on('game:question', (q) => seen[i].push(q.question)));
+  const groupOver = once(g[0], 'game:over');
+  assert.ok((await emitAck(g[0], 'lobby:start', {})).ok, 'host starts 6-player game');
+  await once(g[5], 'game:question');
+  g[5].emit('room:leave'); // someone leaves mid-game; the rest carry on
+  const go = await groupOver;
+  assert.strictEqual(seen[0].length, 10, 'group game runs all 10 questions');
+  for (let i = 1; i < 5; i++) assert.deepStrictEqual(seen[i], seen[0], 'everyone gets the same questions');
+  assert.strictEqual(go.ranking.length, 5, 'ranking covers the 5 remaining players');
+  assert.ok(go.winnerIds.length >= 1 && !go.forfeit);
+  // Host leaves after the game: someone else becomes host and can start again; late joiner can come in.
+  const stateAfter = new Promise((r) => g[1].on('room:state', (x) => { if (!x.players.some((p) => p.id === g[0].sid)) r(x); }));
+  await wait(100);
+  g[0].emit('room:leave');
+  const st = await stateAfter;
+  assert.ok(st.players.some((p) => p.isHost), 'a new host is chosen');
+  assert.ok((await emitAck(g[6], 'lobby:join', { code: glob.code, name: 'Late' })).ok, 'late friend joins between games');
+  const newHost = g.slice(1, 5).find((b) => st.players.find((p) => p.isHost && p.id === b.sid));
+  const again = once(g[6], 'game:countdown');
+  assert.ok((await emitAck(newHost, 'lobby:start', {})).ok, 'new host starts the next game');
+  await again;
+  g.forEach((b) => b.disconnect());
+  console.log('group lobby ok');
 
   // ---- Host switches apps (connection drops) and comes back: lobby survives ----
   const h2 = bot(url, undefined, 'host-away-test-1');

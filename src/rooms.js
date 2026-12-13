@@ -49,6 +49,8 @@ class Room {
     this.mode = mode; // 'private' | 'online'
     // Difficulty: hosts of private lobbies choose easy / medium / hard; online games use the standard mix.
     this.level = mode === 'private' ? 'medium' : 'standard';
+    // Private lobbies hold 2-6 players; online matchmaking is always 1v1.
+    this.maxPlayers = mode === 'private' ? 6 : 2;
     this.code = newCode();
     this.players = []; // { id, name, isHost, socket, connected, awayTimer, score, correct }
     this.status = 'lobby'; // lobby | countdown | playing | over | closed
@@ -64,8 +66,11 @@ class Room {
   get channel() { return 'room:' + this.code; }
 
   addPlayer(socket, name, isHost = false) {
+    // Each player gets a seat (0-5) that decides their avatar style for the whole session.
+    const taken = new Set(this.players.map((p) => p.seat));
+    let seat = 0; while (taken.has(seat)) seat += 1;
     const player = {
-      id: socket.data.sid, name: cleanName(name), isHost, socket,
+      id: socket.data.sid, name: cleanName(name), isHost, socket, seat,
       connected: true, awayTimer: null, score: 0, correct: 0,
     };
     this.players.push(player);
@@ -78,7 +83,7 @@ class Room {
 
   publicPlayers() {
     return this.players.map((p) => ({
-      id: p.id, name: p.name, isHost: p.isHost, connected: p.connected, score: p.score, correct: p.correct,
+      id: p.id, name: p.name, isHost: p.isHost, seat: p.seat, connected: p.connected, score: p.score, correct: p.correct,
     }));
   }
 
@@ -87,6 +92,7 @@ class Room {
       code: this.code,
       mode: this.mode,
       level: this.level,
+      maxPlayers: this.maxPlayers,
       status: this.status,
       players: this.publicPlayers(),
       rematchVotes: [...this.rematchVotes],
@@ -96,7 +102,7 @@ class Room {
   clearTimer() { if (this.timer) { clearTimeout(this.timer); this.timer = null; } }
 
   startGame() {
-    if (this.players.length !== 2) return false;
+    if (this.players.length < 2) return false;
     this.clearTimer();
     this.questions = pickMatchQuestions(this.usedIds, this.level);
     this.index = -1;
@@ -161,7 +167,14 @@ class Room {
     this.current.answers.get(playerId).points = correct ? BASE_POINTS + Math.round(SPEED_BONUS * remaining) : 0;
 
     this.io.to(this.channel).emit('game:answered', { playerId });
-    if (this.current.answers.size >= this.players.length) {
+    this.revealIfEveryoneAnswered();
+  }
+
+  // Players who are away (connection dropped) don't hold everyone else up.
+  revealIfEveryoneAnswered() {
+    if (this.status !== 'playing' || !this.current) return;
+    const waitingOn = this.players.filter((p) => p.connected && !this.current.answers.has(p.id));
+    if (waitingOn.length === 0 && this.current.answers.size > 0) {
       this.clearTimer();
       this.timer = setTimeout(() => this.reveal(), 300);
     }
@@ -192,20 +205,28 @@ class Room {
     this.timer = setTimeout(() => this.nextQuestion(), TIMING.revealMs);
   }
 
+  // Ends the game. `forfeitBy` is set when a player leaves and only one player remains.
   finish(forfeitBy = null) {
     this.clearTimer();
     this.current = null;
     this.status = 'over';
-    let winnerId = null;
-    if (forfeitBy) {
-      const other = this.opponentOf(forfeitBy);
-      winnerId = other ? other.id : null;
-    } else {
-      const [a, b] = this.players;
-      if (a.score !== b.score) winnerId = a.score > b.score ? a.id : b.id;
-      else if (a.correct !== b.correct) winnerId = a.correct > b.correct ? a.id : b.id;
-    }
-    this.lastOver = { winnerId, forfeit: !!forfeitBy, players: this.publicPlayers() };
+    const contenders = forfeitBy ? this.players.filter((p) => p.id !== forfeitBy) : this.players;
+    const ranked = [...contenders].sort((a, b) => b.score - a.score || b.correct - a.correct);
+    // Equal score and equal correct answers share a rank.
+    const ranking = [];
+    ranked.forEach((p, i) => {
+      const prev = ranked[i - 1];
+      const rank = prev && prev.score === p.score && prev.correct === p.correct ? ranking[i - 1].rank : i + 1;
+      ranking.push({ id: p.id, rank });
+    });
+    const winnerIds = ranking.filter((r) => r.rank === 1).map((r) => r.id);
+    this.lastOver = {
+      winnerId: winnerIds.length === 1 ? winnerIds[0] : null,
+      winnerIds,
+      ranking,
+      forfeit: !!forfeitBy,
+      players: this.publicPlayers(),
+    };
     this.io.to(this.channel).emit('game:over', this.lastOver);
     this.broadcastState();
   }
@@ -222,10 +243,10 @@ class Room {
   }
 
   voteRematch(playerId) {
-    if (this.status !== 'over' || this.players.length !== 2) return;
+    if (this.status !== 'over' || this.players.length < 2) return;
     this.rematchVotes.add(playerId);
     this.broadcastState();
-    if (this.rematchVotes.size === 2) this.startGame();
+    if (this.players.every((p) => this.rematchVotes.has(p.id))) this.startGame();
   }
 
   // Connection dropped: keep the seat for a while instead of leaving straight away.
@@ -266,7 +287,7 @@ class Room {
       }
     } else if (this.status === 'over' && this.lastOver) {
       socket.emit('game:over', { ...this.lastOver, players: this.publicPlayers() });
-      if (this.players.length < 2) socket.emit('opponent:left', { name: 'Your opponent', reason: 'left' });
+      if (this.players.length < 2) socket.emit('player:left', { name: 'Everyone else', reason: 'left', remaining: this.players.length });
     }
     return true;
   }
@@ -277,21 +298,22 @@ class Room {
     clearTimeout(player.awayTimer);
     player.socket.leave(this.channel);
 
-    if (this.status === 'countdown' || this.status === 'playing') {
-      this.finish(playerId); // opponent wins by forfeit
+    const inGame = this.status === 'countdown' || this.status === 'playing';
+    if (inGame && this.players.length - 1 < 2) {
+      this.finish(playerId); // last opponent standing wins by forfeit
     }
     this.players = this.players.filter((p) => p.id !== playerId);
     this.rematchVotes.delete(playerId);
 
-    if (this.status === 'lobby' && player.isHost) {
-      this.io.to(this.channel).emit('room:closed', { reason: 'The host closed the lobby.' });
-      return this.close();
-    }
     if (this.players.length === 0) return this.close();
-    if (this.status === 'over') {
-      this.io.to(this.channel).emit('opponent:left', { name: player.name, reason });
-    }
+    // Hand the host role to the longest-serving player so the lobby carries on.
+    if (player.isHost && !this.players.some((p) => p.isHost)) this.players[0].isHost = true;
+
+    this.io.to(this.channel).emit('player:left', { name: player.name, reason, remaining: this.players.length });
     this.broadcastState();
+    if (this.status === 'playing') this.revealIfEveryoneAnswered();
+    if (this.status === 'over' && this.mode === 'online') return;
+    if (this.status === 'over' && this.players.length >= 2 && this.players.every((p) => this.rematchVotes.has(p.id))) this.startGame();
   }
 
   close() {
