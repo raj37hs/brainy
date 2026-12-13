@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brainy – Live Trivia</title>
+  <meta name="description" content="Brainy: daily general knowledge challenges and live 1v1 trivia against friends or random opponents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='white' stroke='black' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Arial' font-weight='bold' fill='black'%3EB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main id="app">
+    <!-- HOME -->
+    <section class="screen" id="screen-home">
+      <header class="brand">
+        <div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 78c-12 0-20-9-18-19-6-4-7-13-2-19-2-9 5-17 13-17 2-8 10-13 18-11 4-5 12-6 18-2 7-3 15 1 17 8 8 1 13 9 11 16 6 5 6 14 0 19 1 10-7 18-17 17-4 6-12 8-19 5-6 4-15 3-21-3z" fill="#fff"/><path d="M50 16v20M28 34c5-1 9 2 10 6M72 34c-5-1-9 2-10 6M20 56c4 0 7-2 8-5M80 56c-4 0-7-2-8-5" stroke-width="3"/><circle cx="40" cy="54" r="4" fill="#111" stroke="none"/><circle cx="60" cy="54" r="4" fill="#111" stroke="none"/><path d="M42 66c5 5 11 5 16 0" stroke-width="3.5"/></svg></div>
+        <h1>Brainy</h1>
+        <p class="tagline">Live general knowledge trivia. Ten questions. One crown.</p>
+      </header>
+
+      <label class="field">
+        <span>Your name</span>
+        <input id="name-input" maxlength="16" autocomplete="nickname" placeholder="Enter your name">
+      </label>
+
+      <div class="menu">
+        <button class="big-btn friend" id="btn-friend">
+          <span class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="15" r="6"/><circle cx="27" cy="15" r="6"/><path d="M4 34c1-7 5-10 10-10s9 3 10 10M17 34c1-7 5-10 10-10s9 3 10 10"/></svg></span>
+          <span><strong>Challenge friend</strong><small>Create a private lobby and send an invite link</small></span>
+        </button>
+        <button class="big-btn online" id="btn-online">
+          <span class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c-6 7-6 23 0 30M20 5c6 7 6 23 0 30"/></svg></span>
+          <span><strong>Challenge online</strong><small>Get matched with a random player</small></span>
+        </button>
+        <button class="big-btn daily" id="btn-daily">
+          <span class="ico"><svg viewBox="0 0 40 40" fill="#fff" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="30" height="27" rx="4"/><path d="M5 16h30M13 4v8M27 4v8" fill="none"/><path d="M14 25l4 4 8-8" fill="none"/></svg></span>
+          <span><strong>Daily training</strong><small id="daily-sub">10 flash cards, new every day</small></span>
+        </button>
+      </div>
+      <p class="foot">Multiple choice: 10 seconds · Open answer: 20 seconds · Faster correct answers score more</p>
+    </section>
+
+    <!-- JOIN FROM INVITE -->
+    <section class="screen" id="screen-join">
+      <div class="card center">
+        <div class="pill">Invite</div>
+        <h2>You've been challenged!</h2>
+        <p class="muted">Enter your name to join lobby <b id="join-code"></b></p>
+        <label class="field"><span>Your name</span><input id="join-name" maxlength="16" placeholder="Enter your name"></label>
+        <button class="btn primary wide" id="btn-join">Join lobby</button>
+        <button class="btn ghost wide" data-home>Back to home</button>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section class="screen" id="screen-lobby">
+      <div class="card center">
+        <div class="pill">Private lobby</div>
+        <h2 id="lobby-title">Invite a friend</h2>
+        <div id="invite-box" class="invite">
+          <p class="muted">Send this link to your friend:</p>
+          <div class="invite-row">
+            <input id="invite-link" readonly>
+            <button class="btn primary" id="btn-copy">Copy</button>
+          </div>
+        </div>
+        <ul class="players" id="lobby-players"></ul>
+        <button class="btn primary wide" id="btn-play" disabled>Waiting for friend…</button>
+        <p class="muted small" id="lobby-hint"></p>
+        <button class="btn ghost wide" data-leave>Leave lobby</button>
+      </div>
+    </section>
+
+    <!-- MATCHMAKING -->
+    <section class="screen" id="screen-search">
+      <div class="card center">
+        <div class="radar" aria-hidden="true"><span></span><span></span><span></span><b><svg viewBox="0 0 40 40" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c-6 7-6 23 0 30M20 5c6 7 6 23 0 30"/></svg></b></div>
+        <h2>Finding an opponent…</h2>
+        <p class="muted">You'll be matched with the next player who's looking for a game.</p>
+        <p class="muted small" id="search-time">0:00</p>
+        <button class="btn ghost wide" id="btn-cancel-search">Cancel</button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="screen-game">
+      <div class="scoreboard">
+        <div class="sb-player me"><div class="avatar" id="sb-me-av"></div><div><div class="sb-name" id="sb-me-name"></div><div class="sb-score" id="sb-me-score">0</div></div><span class="lock" id="sb-me-lock">✓</span></div>
+        <div class="sb-mid"><div id="q-progress">1 / 10</div></div>
+        <div class="sb-player opp"><span class="lock" id="sb-opp-lock">✓</span><div><div class="sb-name" id="sb-opp-name"></div><div class="sb-score" id="sb-opp-score">0</div></div><div class="avatar" id="sb-opp-av"></div></div>
+      </div>
+      <div class="timer"><div class="timer-fill" id="timer-fill"></div><span id="timer-num"></span></div>
+      <div class="question-card" id="question-card">
+        <div class="q-meta"><span class="pill" id="q-category"></span><span class="pill type" id="q-type"></span></div>
+        <h2 id="q-text"></h2>
+        <div class="options" id="q-options"></div>
+        <form class="open-form" id="q-open" autocomplete="off">
+          <input id="open-input" maxlength="60" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn primary" type="submit">Lock in</button>
+        </form>
+        <div class="reveal" id="q-reveal"></div>
+      </div>
+      <div class="countdown" id="countdown" hidden><span id="countdown-num">3</span></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" id="screen-results">
+      <div class="card center results">
+        <h2 id="result-title">You win!</h2>
+        <div class="podium" id="podium"></div>
+        <p class="muted" id="result-sub"></p>
+        <button class="btn primary wide" id="btn-rematch">Rematch</button>
+        <p class="muted small" id="rematch-status"></p>
+        <button class="btn ghost wide" data-leave>Back to home</button>
+      </div>
+    </section>
+
+    <!-- DAILY -->
+    <section class="screen" id="screen-daily">
+      <div class="daily-top">
+        <button class="btn ghost small-btn" data-home>← Home</button>
+        <div class="daily-stats"><span id="daily-date"></span><span>Streak <b id="daily-streak">0</b></span><span>Pts <b id="daily-score">0</b></span></div>
+      </div>
+      <div class="daily-intro card center" id="daily-intro">
+        <div class="pill">Daily training</div>
+        <h2>Today's 10 flash cards</h2>
+        <p class="muted">Same questions for every Brainy player today. Answer before the timer runs out, then flip to see the answer.</p>
+        <p class="muted small" id="daily-intro-status"></p>
+        <button class="btn primary wide" id="btn-daily-start">Start</button>
+      </div>
+      <div class="flash-wrap" id="flash-wrap" hidden>
+        <div class="flash-progress" id="flash-progress"></div>
+        <div class="timer"><div class="timer-fill" id="d-timer-fill"></div><span id="d-timer-num"></span></div>
+        <div class="flash" id="flash">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="q-meta"><span class="pill" id="d-category"></span><span class="pill type" id="d-type"></span></div>
+              <h2 id="d-text"></h2>
+              <div class="options" id="d-options"></div>
+              <form class="open-form" id="d-open" autocomplete="off">
+                <input id="d-open-input" maxlength="60" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="btn primary" type="submit">Lock in</button>
+              </form>
+            </div>
+            <div class="flash-face back" id="d-back">
+              <div class="verdict" id="d-verdict"></div>
+              <p class="muted small">Answer</p>
+              <h2 id="d-answer"></h2>
+              <p class="muted" id="d-yours"></p>
+              <button class="btn primary wide" id="btn-d-next">Next card →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card center" id="daily-done" hidden>
+        <div class="pill">Done for today</div>
+        <h2 id="daily-done-title"></h2>
+        <div class="dots" id="daily-dots"></div>
+        <p class="muted" id="daily-done-sub"></p>
+        <button class="btn primary wide" data-home>Back to home</button>
+        <button class="btn ghost wide" id="btn-daily-again">Practice again (doesn't count)</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/answer.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

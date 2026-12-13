@@ -1,0 +1,7079 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "c001",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Australia?",
+   "answer": "Canberra",
+   "options": [
+    "Canberra",
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ]
+  },
+  {
+   "id": "c002",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which is the longest river in South America?",
+   "answer": "Amazon",
+   "options": [
+    "Amazon",
+    "Paraná",
+    "Orinoco",
+    "São Francisco"
+   ]
+  },
+  {
+   "id": "c003",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which country has the most natural lakes?",
+   "answer": "Canada",
+   "options": [
+    "Canada",
+    "Russia",
+    "United States",
+    "Finland"
+   ]
+  },
+  {
+   "id": "c004",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Mount Kilimanjaro is located in which country?",
+   "answer": "Tanzania",
+   "options": [
+    "Tanzania",
+    "Kenya",
+    "Uganda",
+    "Ethiopia"
+   ]
+  },
+  {
+   "id": "c005",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the smallest country in the world by area?",
+   "answer": "Vatican City",
+   "options": [
+    "Vatican City",
+    "Monaco",
+    "San Marino",
+    "Liechtenstein"
+   ]
+  },
+  {
+   "id": "c006",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which is the largest hot desert in the world?",
+   "answer": "Sahara",
+   "options": [
+    "Sahara",
+    "Arabian",
+    "Gobi",
+    "Kalahari"
+   ]
+  },
+  {
+   "id": "c007",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Canada?",
+   "answer": "Ottawa",
+   "options": [
+    "Ottawa",
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ]
+  },
+  {
+   "id": "c008",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which is the largest ocean on Earth?",
+   "answer": "Pacific",
+   "options": [
+    "Pacific",
+    "Atlantic",
+    "Indian",
+    "Arctic"
+   ]
+  },
+  {
+   "id": "c009",
+   "type": "choice",
+   "category": "Geography",
+   "question": "In which country is the city of Marrakesh?",
+   "answer": "Morocco",
+   "options": [
+    "Morocco",
+    "Algeria",
+    "Tunisia",
+    "Egypt"
+   ]
+  },
+  {
+   "id": "c010",
+   "type": "choice",
+   "category": "Geography",
+   "question": "The Strait of Gibraltar separates Spain from which country?",
+   "answer": "Morocco",
+   "options": [
+    "Morocco",
+    "Algeria",
+    "Portugal",
+    "Tunisia"
+   ]
+  },
+  {
+   "id": "c011",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Brazil?",
+   "answer": "Brasília",
+   "options": [
+    "Brasília",
+    "Rio de Janeiro",
+    "São Paulo",
+    "Salvador"
+   ]
+  },
+  {
+   "id": "c012",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which river flows through Baghdad?",
+   "answer": "Tigris",
+   "options": [
+    "Tigris",
+    "Euphrates",
+    "Jordan",
+    "Nile"
+   ]
+  },
+  {
+   "id": "c013",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which US state is nicknamed the Sunshine State?",
+   "answer": "Florida",
+   "options": [
+    "Florida",
+    "California",
+    "Arizona",
+    "Hawaii"
+   ]
+  },
+  {
+   "id": "c014",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Turkey?",
+   "answer": "Ankara",
+   "options": [
+    "Ankara",
+    "Istanbul",
+    "Izmir",
+    "Antalya"
+   ]
+  },
+  {
+   "id": "c015",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which mountain range is traditionally seen as the border between Europe and Asia?",
+   "answer": "Ural Mountains",
+   "options": [
+    "Ural Mountains",
+    "Alps",
+    "Carpathians",
+    "Pyrenees"
+   ]
+  },
+  {
+   "id": "c016",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which country has the longest coastline in the world?",
+   "answer": "Canada",
+   "options": [
+    "Canada",
+    "Russia",
+    "Indonesia",
+    "Australia"
+   ]
+  },
+  {
+   "id": "c017",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Lake Titicaca lies on the border of Peru and which country?",
+   "answer": "Bolivia",
+   "options": [
+    "Bolivia",
+    "Chile",
+    "Ecuador",
+    "Argentina"
+   ]
+  },
+  {
+   "id": "c018",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of New Zealand?",
+   "answer": "Wellington",
+   "options": [
+    "Wellington",
+    "Auckland",
+    "Christchurch",
+    "Hamilton"
+   ]
+  },
+  {
+   "id": "c019",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which African country was formerly known as Abyssinia?",
+   "answer": "Ethiopia",
+   "options": [
+    "Ethiopia",
+    "Eritrea",
+    "Somalia",
+    "Sudan"
+   ]
+  },
+  {
+   "id": "c020",
+   "type": "choice",
+   "category": "Geography",
+   "question": "In which country is the ancient city of Petra?",
+   "answer": "Jordan",
+   "options": [
+    "Jordan",
+    "Egypt",
+    "Israel",
+    "Lebanon"
+   ]
+  },
+  {
+   "id": "c021",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the largest island in the world (not counting continents)?",
+   "answer": "Greenland",
+   "options": [
+    "Greenland",
+    "New Guinea",
+    "Borneo",
+    "Madagascar"
+   ]
+  },
+  {
+   "id": "c022",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of South Korea?",
+   "answer": "Seoul",
+   "options": [
+    "Seoul",
+    "Busan",
+    "Incheon",
+    "Daegu"
+   ]
+  },
+  {
+   "id": "c023",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which country is shaped like a boot?",
+   "answer": "Italy",
+   "options": [
+    "Italy",
+    "Greece",
+    "Portugal",
+    "Croatia"
+   ]
+  },
+  {
+   "id": "c024",
+   "type": "choice",
+   "category": "Geography",
+   "question": "The Dead Sea lies between Israel, the West Bank and which country?",
+   "answer": "Jordan",
+   "options": [
+    "Jordan",
+    "Egypt",
+    "Syria",
+    "Lebanon"
+   ]
+  },
+  {
+   "id": "c025",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Argentina?",
+   "answer": "Buenos Aires",
+   "options": [
+    "Buenos Aires",
+    "Córdoba",
+    "Rosario",
+    "Mendoza"
+   ]
+  },
+  {
+   "id": "c026",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which river runs through Paris?",
+   "answer": "Seine",
+   "options": [
+    "Seine",
+    "Loire",
+    "Rhône",
+    "Garonne"
+   ]
+  },
+  {
+   "id": "c027",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Egypt?",
+   "answer": "Cairo",
+   "options": [
+    "Cairo",
+    "Alexandria",
+    "Giza",
+    "Luxor"
+   ]
+  },
+  {
+   "id": "c028",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which country has the largest land area?",
+   "answer": "Russia",
+   "options": [
+    "Russia",
+    "Canada",
+    "China",
+    "United States"
+   ]
+  },
+  {
+   "id": "c029",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Kenya?",
+   "answer": "Nairobi",
+   "options": [
+    "Nairobi",
+    "Mombasa",
+    "Kampala",
+    "Dodoma"
+   ]
+  },
+  {
+   "id": "c030",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Victoria Falls lies on the border of Zambia and which country?",
+   "answer": "Zimbabwe",
+   "options": [
+    "Zimbabwe",
+    "Botswana",
+    "Mozambique",
+    "Malawi"
+   ]
+  },
+  {
+   "id": "c031",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Spain?",
+   "answer": "Madrid",
+   "options": [
+    "Madrid",
+    "Barcelona",
+    "Seville",
+    "Valencia"
+   ]
+  },
+  {
+   "id": "c032",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the highest uninterrupted waterfall in the world?",
+   "answer": "Angel Falls",
+   "options": [
+    "Angel Falls",
+    "Niagara Falls",
+    "Victoria Falls",
+    "Iguazu Falls"
+   ]
+  },
+  {
+   "id": "c033",
+   "type": "choice",
+   "category": "Geography",
+   "question": "In which country is the city of Kyoto?",
+   "answer": "Japan",
+   "options": [
+    "Japan",
+    "China",
+    "South Korea",
+    "Vietnam"
+   ]
+  },
+  {
+   "id": "c034",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which US state is the largest by area?",
+   "answer": "Alaska",
+   "options": [
+    "Alaska",
+    "Texas",
+    "California",
+    "Montana"
+   ]
+  },
+  {
+   "id": "c035",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Norway?",
+   "answer": "Oslo",
+   "options": [
+    "Oslo",
+    "Bergen",
+    "Stockholm",
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "c036",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which strait separates Asia from North America?",
+   "answer": "Bering Strait",
+   "options": [
+    "Bering Strait",
+    "Strait of Hormuz",
+    "Strait of Malacca",
+    "Davis Strait"
+   ]
+  },
+  {
+   "id": "c037",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Thailand?",
+   "answer": "Bangkok",
+   "options": [
+    "Bangkok",
+    "Chiang Mai",
+    "Phuket",
+    "Pattaya"
+   ]
+  },
+  {
+   "id": "c038",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the longest river in Europe?",
+   "answer": "Volga",
+   "options": [
+    "Volga",
+    "Danube",
+    "Rhine",
+    "Dnieper"
+   ]
+  },
+  {
+   "id": "c039",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which country is home to the Atacama Desert?",
+   "answer": "Chile",
+   "options": [
+    "Chile",
+    "Peru",
+    "Argentina",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "c040",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Portugal?",
+   "answer": "Lisbon",
+   "options": [
+    "Lisbon",
+    "Porto",
+    "Coimbra",
+    "Faro"
+   ]
+  },
+  {
+   "id": "c041",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which large island nation off southeast Africa is famous for lemurs?",
+   "answer": "Madagascar",
+   "options": [
+    "Madagascar",
+    "Sri Lanka",
+    "Cuba",
+    "Iceland"
+   ]
+  },
+  {
+   "id": "c042",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Switzerland?",
+   "answer": "Bern",
+   "options": [
+    "Bern",
+    "Zurich",
+    "Geneva",
+    "Basel"
+   ]
+  },
+  {
+   "id": "c043",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Counting overseas territories, which country spans the most time zones?",
+   "answer": "France",
+   "options": [
+    "France",
+    "Russia",
+    "United States",
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "c044",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which city is nicknamed the Big Apple?",
+   "answer": "New York City",
+   "options": [
+    "New York City",
+    "Chicago",
+    "Los Angeles",
+    "Boston"
+   ]
+  },
+  {
+   "id": "c045",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Vietnam?",
+   "answer": "Hanoi",
+   "options": [
+    "Hanoi",
+    "Ho Chi Minh City",
+    "Da Nang",
+    "Hue"
+   ]
+  },
+  {
+   "id": "c046",
+   "type": "choice",
+   "category": "Geography",
+   "question": "The Great Barrier Reef lies off the coast of which Australian state?",
+   "answer": "Queensland",
+   "options": [
+    "Queensland",
+    "New South Wales",
+    "Victoria",
+    "Western Australia"
+   ]
+  },
+  {
+   "id": "c047",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which two countries share the longest international border?",
+   "answer": "Canada and the United States",
+   "options": [
+    "Canada and the United States",
+    "Russia and Kazakhstan",
+    "Argentina and Chile",
+    "China and Mongolia"
+   ]
+  },
+  {
+   "id": "c048",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Reykjavik is the capital of which country?",
+   "answer": "Iceland",
+   "options": [
+    "Iceland",
+    "Ireland",
+    "Finland",
+    "Denmark"
+   ]
+  },
+  {
+   "id": "c049",
+   "type": "choice",
+   "category": "Geography",
+   "question": "What is the capital of Nigeria?",
+   "answer": "Abuja",
+   "options": [
+    "Abuja",
+    "Lagos",
+    "Kano",
+    "Ibadan"
+   ]
+  },
+  {
+   "id": "c050",
+   "type": "choice",
+   "category": "Geography",
+   "question": "Which continent has the most countries?",
+   "answer": "Africa",
+   "options": [
+    "Africa",
+    "Asia",
+    "Europe",
+    "South America"
+   ]
+  },
+  {
+   "id": "c051",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did World War II end?",
+   "answer": "1945",
+   "options": [
+    "1945",
+    "1944",
+    "1946",
+    "1939"
+   ]
+  },
+  {
+   "id": "c052",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the first President of the United States?",
+   "answer": "George Washington",
+   "options": [
+    "George Washington",
+    "John Adams",
+    "Thomas Jefferson",
+    "Benjamin Franklin"
+   ]
+  },
+  {
+   "id": "c053",
+   "type": "choice",
+   "category": "History",
+   "question": "Which ship sank on its maiden voyage in 1912?",
+   "answer": "Titanic",
+   "options": [
+    "Titanic",
+    "Lusitania",
+    "Britannic",
+    "Queen Mary"
+   ]
+  },
+  {
+   "id": "c054",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did the Berlin Wall fall?",
+   "answer": "1989",
+   "options": [
+    "1989",
+    "1991",
+    "1987",
+    "1985"
+   ]
+  },
+  {
+   "id": "c055",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "Neil Armstrong",
+   "options": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ]
+  },
+  {
+   "id": "c056",
+   "type": "choice",
+   "category": "History",
+   "question": "Which civilization built Machu Picchu?",
+   "answer": "Inca",
+   "options": [
+    "Inca",
+    "Aztec",
+    "Maya",
+    "Olmec"
+   ]
+  },
+  {
+   "id": "c057",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the first woman to win a Nobel Prize?",
+   "answer": "Marie Curie",
+   "options": [
+    "Marie Curie",
+    "Rosalind Franklin",
+    "Ada Lovelace",
+    "Florence Nightingale"
+   ]
+  },
+  {
+   "id": "c058",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did Christopher Columbus first reach the Americas?",
+   "answer": "1492",
+   "options": [
+    "1492",
+    "1488",
+    "1501",
+    "1512"
+   ]
+  },
+  {
+   "id": "c059",
+   "type": "choice",
+   "category": "History",
+   "question": "Which ancient wonder stood in the harbor of Alexandria?",
+   "answer": "The Lighthouse (Pharos)",
+   "options": [
+    "The Lighthouse (Pharos)",
+    "The Colossus",
+    "The Hanging Gardens",
+    "The Temple of Artemis"
+   ]
+  },
+  {
+   "id": "c060",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the British Prime Minister for most of World War II?",
+   "answer": "Winston Churchill",
+   "options": [
+    "Winston Churchill",
+    "Neville Chamberlain",
+    "Clement Attlee",
+    "Anthony Eden"
+   ]
+  },
+  {
+   "id": "c061",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year was the Magna Carta sealed?",
+   "answer": "1215",
+   "options": [
+    "1215",
+    "1066",
+    "1314",
+    "1415"
+   ]
+  },
+  {
+   "id": "c062",
+   "type": "choice",
+   "category": "History",
+   "question": "Which country gave the Statue of Liberty to the United States?",
+   "answer": "France",
+   "options": [
+    "France",
+    "United Kingdom",
+    "Spain",
+    "Italy"
+   ]
+  },
+  {
+   "id": "c063",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the first Roman emperor?",
+   "answer": "Augustus",
+   "options": [
+    "Augustus",
+    "Julius Caesar",
+    "Nero",
+    "Caligula"
+   ]
+  },
+  {
+   "id": "c064",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year was the Battle of Hastings fought?",
+   "answer": "1066",
+   "options": [
+    "1066",
+    "1215",
+    "1415",
+    "1088"
+   ]
+  },
+  {
+   "id": "c065",
+   "type": "choice",
+   "category": "History",
+   "question": "Who co-wrote The Communist Manifesto with Karl Marx?",
+   "answer": "Friedrich Engels",
+   "options": [
+    "Friedrich Engels",
+    "Vladimir Lenin",
+    "Leon Trotsky",
+    "Joseph Stalin"
+   ]
+  },
+  {
+   "id": "c066",
+   "type": "choice",
+   "category": "History",
+   "question": "Which war was fought between the Union and the Confederacy?",
+   "answer": "American Civil War",
+   "options": [
+    "American Civil War",
+    "War of 1812",
+    "American Revolutionary War",
+    "Mexican-American War"
+   ]
+  },
+  {
+   "id": "c067",
+   "type": "choice",
+   "category": "History",
+   "question": "Who led the Soviet Union for most of World War II?",
+   "answer": "Joseph Stalin",
+   "options": [
+    "Joseph Stalin",
+    "Vladimir Lenin",
+    "Nikita Khrushchev",
+    "Leon Trotsky"
+   ]
+  },
+  {
+   "id": "c068",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did the French Revolution begin?",
+   "answer": "1789",
+   "options": [
+    "1789",
+    "1776",
+    "1799",
+    "1815"
+   ]
+  },
+  {
+   "id": "c069",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was the first female Prime Minister of the United Kingdom?",
+   "answer": "Margaret Thatcher",
+   "options": [
+    "Margaret Thatcher",
+    "Theresa May",
+    "Liz Truss",
+    "Barbara Castle"
+   ]
+  },
+  {
+   "id": "c070",
+   "type": "choice",
+   "category": "History",
+   "question": "Which Egyptian queen formed an alliance with Mark Antony?",
+   "answer": "Cleopatra",
+   "options": [
+    "Cleopatra",
+    "Nefertiti",
+    "Hatshepsut",
+    "Nefertari"
+   ]
+  },
+  {
+   "id": "c071",
+   "type": "choice",
+   "category": "History",
+   "question": "Which US founding document begins with the words \"We the People\"?",
+   "answer": "The Constitution",
+   "options": [
+    "The Constitution",
+    "The Declaration of Independence",
+    "The Bill of Rights",
+    "The Gettysburg Address"
+   ]
+  },
+  {
+   "id": "c072",
+   "type": "choice",
+   "category": "History",
+   "question": "Whose expedition was the first to sail around the world, though he died on the way?",
+   "answer": "Ferdinand Magellan",
+   "options": [
+    "Ferdinand Magellan",
+    "Vasco da Gama",
+    "James Cook",
+    "Francis Drake"
+   ]
+  },
+  {
+   "id": "c073",
+   "type": "choice",
+   "category": "History",
+   "question": "Genghis Khan founded which empire?",
+   "answer": "Mongol Empire",
+   "options": [
+    "Mongol Empire",
+    "Ottoman Empire",
+    "Persian Empire",
+    "Mughal Empire"
+   ]
+  },
+  {
+   "id": "c074",
+   "type": "choice",
+   "category": "History",
+   "question": "In which city was President John F. Kennedy assassinated?",
+   "answer": "Dallas",
+   "options": [
+    "Dallas",
+    "Houston",
+    "Washington, D.C.",
+    "Chicago"
+   ]
+  },
+  {
+   "id": "c075",
+   "type": "choice",
+   "category": "History",
+   "question": "Who was known as the Maid of Orléans?",
+   "answer": "Joan of Arc",
+   "options": [
+    "Joan of Arc",
+    "Marie Antoinette",
+    "Catherine de' Medici",
+    "Eleanor of Aquitaine"
+   ]
+  },
+  {
+   "id": "c076",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did humans first land on the Moon?",
+   "answer": "1969",
+   "options": [
+    "1969",
+    "1965",
+    "1971",
+    "1967"
+   ]
+  },
+  {
+   "id": "c077",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did Nelson Mandela become President of South Africa?",
+   "answer": "1994",
+   "options": [
+    "1994",
+    "1990",
+    "1989",
+    "1999"
+   ]
+  },
+  {
+   "id": "c078",
+   "type": "choice",
+   "category": "History",
+   "question": "Which Roman city was buried by the eruption of Mount Vesuvius in 79 AD?",
+   "answer": "Pompeii",
+   "options": [
+    "Pompeii",
+    "Ostia",
+    "Carthage",
+    "Ravenna"
+   ]
+  },
+  {
+   "id": "c079",
+   "type": "choice",
+   "category": "History",
+   "question": "Which French military leader crowned himself Emperor in 1804?",
+   "answer": "Napoleon Bonaparte",
+   "options": [
+    "Napoleon Bonaparte",
+    "Louis XIV",
+    "Charles de Gaulle",
+    "Louis XVI"
+   ]
+  },
+  {
+   "id": "c080",
+   "type": "choice",
+   "category": "History",
+   "question": "Which Roman emperor gave his name to a wall across northern England?",
+   "answer": "Hadrian",
+   "options": [
+    "Hadrian",
+    "Augustus",
+    "Trajan",
+    "Nero"
+   ]
+  },
+  {
+   "id": "c081",
+   "type": "choice",
+   "category": "History",
+   "question": "What was the first artificial satellite, launched in 1957?",
+   "answer": "Sputnik 1",
+   "options": [
+    "Sputnik 1",
+    "Explorer 1",
+    "Vostok 1",
+    "Apollo 1"
+   ]
+  },
+  {
+   "id": "c082",
+   "type": "choice",
+   "category": "History",
+   "question": "From which country did the United States buy Alaska?",
+   "answer": "Russia",
+   "options": [
+    "Russia",
+    "Canada",
+    "United Kingdom",
+    "Spain"
+   ]
+  },
+  {
+   "id": "c083",
+   "type": "choice",
+   "category": "History",
+   "question": "In which country did the Renaissance begin?",
+   "answer": "Italy",
+   "options": [
+    "Italy",
+    "France",
+    "England",
+    "Germany"
+   ]
+  },
+  {
+   "id": "c084",
+   "type": "choice",
+   "category": "History",
+   "question": "Who is the longest-reigning British monarch?",
+   "answer": "Elizabeth II",
+   "options": [
+    "Elizabeth II",
+    "Victoria",
+    "George III",
+    "Henry VIII"
+   ]
+  },
+  {
+   "id": "c085",
+   "type": "choice",
+   "category": "History",
+   "question": "Whose nearly intact tomb did Howard Carter discover in 1922?",
+   "answer": "Tutankhamun",
+   "options": [
+    "Tutankhamun",
+    "Ramesses II",
+    "Khufu",
+    "Akhenaten"
+   ]
+  },
+  {
+   "id": "c086",
+   "type": "choice",
+   "category": "History",
+   "question": "The Cold War was mainly a rivalry between the United States and which country?",
+   "answer": "Soviet Union",
+   "options": [
+    "Soviet Union",
+    "China",
+    "Germany",
+    "Cuba"
+   ]
+  },
+  {
+   "id": "c087",
+   "type": "choice",
+   "category": "History",
+   "question": "Who gave the \"I Have a Dream\" speech in 1963?",
+   "answer": "Martin Luther King Jr.",
+   "options": [
+    "Martin Luther King Jr.",
+    "Malcolm X",
+    "John F. Kennedy",
+    "Rosa Parks"
+   ]
+  },
+  {
+   "id": "c088",
+   "type": "choice",
+   "category": "History",
+   "question": "What was the name of the ship that carried the Pilgrims to America in 1620?",
+   "answer": "Mayflower",
+   "options": [
+    "Mayflower",
+    "Santa Maria",
+    "Endeavour",
+    "Beagle"
+   ]
+  },
+  {
+   "id": "c089",
+   "type": "choice",
+   "category": "History",
+   "question": "Which Indian independence leader was famous for nonviolent resistance?",
+   "answer": "Mahatma Gandhi",
+   "options": [
+    "Mahatma Gandhi",
+    "Jawaharlal Nehru",
+    "Subhas Chandra Bose",
+    "Indira Gandhi"
+   ]
+  },
+  {
+   "id": "c090",
+   "type": "choice",
+   "category": "History",
+   "question": "Which empire captured Constantinople in 1453?",
+   "answer": "Ottoman Empire",
+   "options": [
+    "Ottoman Empire",
+    "Byzantine Empire",
+    "Holy Roman Empire",
+    "Persian Empire"
+   ]
+  },
+  {
+   "id": "c091",
+   "type": "choice",
+   "category": "History",
+   "question": "In which year did the United States declare independence?",
+   "answer": "1776",
+   "options": [
+    "1776",
+    "1783",
+    "1789",
+    "1754"
+   ]
+  },
+  {
+   "id": "c092",
+   "type": "choice",
+   "category": "History",
+   "question": "Who made the first solo nonstop flight across the Atlantic in 1927?",
+   "answer": "Charles Lindbergh",
+   "options": [
+    "Charles Lindbergh",
+    "Amelia Earhart",
+    "Howard Hughes",
+    "Louis Blériot"
+   ]
+  },
+  {
+   "id": "c093",
+   "type": "choice",
+   "category": "History",
+   "question": "In 1893, which country became the first to give women the vote in national elections?",
+   "answer": "New Zealand",
+   "options": [
+    "New Zealand",
+    "United Kingdom",
+    "United States",
+    "Finland"
+   ]
+  },
+  {
+   "id": "c094",
+   "type": "choice",
+   "category": "History",
+   "question": "Which ancient Greek city-state was famous for its warrior culture?",
+   "answer": "Sparta",
+   "options": [
+    "Sparta",
+    "Athens",
+    "Corinth",
+    "Thebes"
+   ]
+  },
+  {
+   "id": "c095",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the chemical symbol for gold?",
+   "answer": "Au",
+   "options": [
+    "Au",
+    "Ag",
+    "Gd",
+    "Go"
+   ]
+  },
+  {
+   "id": "c096",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which planet is known as the Red Planet?",
+   "answer": "Mars",
+   "options": [
+    "Mars",
+    "Jupiter",
+    "Venus",
+    "Mercury"
+   ]
+  },
+  {
+   "id": "c097",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which gas do plants absorb from the air for photosynthesis?",
+   "answer": "Carbon dioxide",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ]
+  },
+  {
+   "id": "c098",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the hardest natural substance?",
+   "answer": "Diamond",
+   "options": [
+    "Diamond",
+    "Quartz",
+    "Iron",
+    "Granite"
+   ]
+  },
+  {
+   "id": "c099",
+   "type": "choice",
+   "category": "Science",
+   "question": "How many bones are in the adult human body?",
+   "answer": "206",
+   "options": [
+    "206",
+    "212",
+    "198",
+    "186"
+   ]
+  },
+  {
+   "id": "c100",
+   "type": "choice",
+   "category": "Science",
+   "question": "At sea level, water boils at how many degrees Celsius?",
+   "answer": "100",
+   "options": [
+    "100",
+    "90",
+    "110",
+    "212"
+   ]
+  },
+  {
+   "id": "c101",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which element has atomic number 1?",
+   "answer": "Hydrogen",
+   "options": [
+    "Hydrogen",
+    "Helium",
+    "Oxygen",
+    "Carbon"
+   ]
+  },
+  {
+   "id": "c102",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the largest planet in our solar system?",
+   "answer": "Jupiter",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Neptune",
+    "Uranus"
+   ]
+  },
+  {
+   "id": "c103",
+   "type": "choice",
+   "category": "Science",
+   "question": "In plant and animal cells, which structure holds most of the DNA?",
+   "answer": "Nucleus",
+   "options": [
+    "Nucleus",
+    "Mitochondria",
+    "Ribosome",
+    "Cell membrane"
+   ]
+  },
+  {
+   "id": "c104",
+   "type": "choice",
+   "category": "Science",
+   "question": "Roughly how fast does light travel in a vacuum?",
+   "answer": "300,000 km/s",
+   "options": [
+    "300,000 km/s",
+    "150,000 km/s",
+    "30,000 km/s",
+    "3,000,000 km/s"
+   ]
+  },
+  {
+   "id": "c105",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which force keeps the planets in orbit around the Sun?",
+   "answer": "Gravity",
+   "options": [
+    "Gravity",
+    "Magnetism",
+    "Friction",
+    "Inertia"
+   ]
+  },
+  {
+   "id": "c106",
+   "type": "choice",
+   "category": "Science",
+   "question": "Who developed the theory of general relativity?",
+   "answer": "Albert Einstein",
+   "options": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Niels Bohr",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "id": "c107",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the chemical formula for table salt?",
+   "answer": "NaCl",
+   "options": [
+    "NaCl",
+    "KCl",
+    "NaOH",
+    "CaCO3"
+   ]
+  },
+  {
+   "id": "c108",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which organ produces insulin?",
+   "answer": "Pancreas",
+   "options": [
+    "Pancreas",
+    "Liver",
+    "Kidney",
+    "Stomach"
+   ]
+  },
+  {
+   "id": "c109",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the most abundant gas in Earth's atmosphere?",
+   "answer": "Nitrogen",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Argon"
+   ]
+  },
+  {
+   "id": "c110",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which part of the cell is called its powerhouse?",
+   "answer": "Mitochondria",
+   "options": [
+    "Mitochondria",
+    "Nucleus",
+    "Golgi apparatus",
+    "Ribosome"
+   ]
+  },
+  {
+   "id": "c111",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the dense center of an atom called?",
+   "answer": "Nucleus",
+   "options": [
+    "Nucleus",
+    "Electron cloud",
+    "Orbital",
+    "Shell"
+   ]
+  },
+  {
+   "id": "c112",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which planet has the most prominent ring system?",
+   "answer": "Saturn",
+   "options": [
+    "Saturn",
+    "Jupiter",
+    "Uranus",
+    "Neptune"
+   ]
+  },
+  {
+   "id": "c113",
+   "type": "choice",
+   "category": "Science",
+   "question": "What kind of animal is a Komodo dragon?",
+   "answer": "Lizard",
+   "options": [
+    "Lizard",
+    "Snake",
+    "Crocodile",
+    "Turtle"
+   ]
+  },
+  {
+   "id": "c114",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which vitamin does your skin make when exposed to sunlight?",
+   "answer": "Vitamin D",
+   "options": [
+    "Vitamin D",
+    "Vitamin C",
+    "Vitamin A",
+    "Vitamin K"
+   ]
+  },
+  {
+   "id": "c115",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the chemical symbol for iron?",
+   "answer": "Fe",
+   "options": [
+    "Fe",
+    "Ir",
+    "In",
+    "I"
+   ]
+  },
+  {
+   "id": "c116",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which blood cells fight infection?",
+   "answer": "White blood cells",
+   "options": [
+    "White blood cells",
+    "Red blood cells",
+    "Platelets",
+    "Plasma"
+   ]
+  },
+  {
+   "id": "c117",
+   "type": "choice",
+   "category": "Science",
+   "question": "Who proposed the theory of evolution by natural selection in On the Origin of Species?",
+   "answer": "Charles Darwin",
+   "options": [
+    "Charles Darwin",
+    "Gregor Mendel",
+    "Louis Pasteur",
+    "Alfred Nobel"
+   ]
+  },
+  {
+   "id": "c118",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the common name for H2O2?",
+   "answer": "Hydrogen peroxide",
+   "options": [
+    "Hydrogen peroxide",
+    "Water",
+    "Ammonia",
+    "Bleach"
+   ]
+  },
+  {
+   "id": "c119",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the closest star to Earth?",
+   "answer": "The Sun",
+   "options": [
+    "The Sun",
+    "Proxima Centauri",
+    "Sirius",
+    "Polaris"
+   ]
+  },
+  {
+   "id": "c120",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which planet is closest to the Sun?",
+   "answer": "Mercury",
+   "options": [
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Earth"
+   ]
+  },
+  {
+   "id": "c121",
+   "type": "choice",
+   "category": "Science",
+   "question": "What unit measures electrical resistance?",
+   "answer": "Ohm",
+   "options": [
+    "Ohm",
+    "Volt",
+    "Ampere",
+    "Watt"
+   ]
+  },
+  {
+   "id": "c122",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the freezing point of water in Fahrenheit?",
+   "answer": "32°F",
+   "options": [
+    "32°F",
+    "0°F",
+    "100°F",
+    "212°F"
+   ]
+  },
+  {
+   "id": "c123",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the largest organ of the human body?",
+   "answer": "Skin",
+   "options": [
+    "Skin",
+    "Liver",
+    "Brain",
+    "Lungs"
+   ]
+  },
+  {
+   "id": "c124",
+   "type": "choice",
+   "category": "Science",
+   "question": "How many chambers does the human heart have?",
+   "answer": "4",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "id": "c125",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which element has the chemical symbol O?",
+   "answer": "Oxygen",
+   "options": [
+    "Oxygen",
+    "Osmium",
+    "Oganesson",
+    "Gold"
+   ]
+  },
+  {
+   "id": "c126",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the study of earthquakes called?",
+   "answer": "Seismology",
+   "options": [
+    "Seismology",
+    "Volcanology",
+    "Meteorology",
+    "Hydrology"
+   ]
+  },
+  {
+   "id": "c127",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which metal is liquid at room temperature?",
+   "answer": "Mercury",
+   "options": [
+    "Mercury",
+    "Lead",
+    "Tin",
+    "Sodium"
+   ]
+  },
+  {
+   "id": "c128",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the pH of pure water?",
+   "answer": "7",
+   "options": [
+    "7",
+    "0",
+    "14",
+    "5"
+   ]
+  },
+  {
+   "id": "c129",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which planet rotates on its side, with an axis tilted about 98 degrees?",
+   "answer": "Uranus",
+   "options": [
+    "Uranus",
+    "Neptune",
+    "Venus",
+    "Saturn"
+   ]
+  },
+  {
+   "id": "c130",
+   "type": "choice",
+   "category": "Science",
+   "question": "Who formulated the three laws of motion?",
+   "answer": "Isaac Newton",
+   "options": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Galileo Galilei",
+    "Johannes Kepler"
+   ]
+  },
+  {
+   "id": "c131",
+   "type": "choice",
+   "category": "Science",
+   "question": "What does DNA stand for?",
+   "answer": "Deoxyribonucleic acid",
+   "options": [
+    "Deoxyribonucleic acid",
+    "Dinitrogen acid",
+    "Deoxyribose nitrate",
+    "Dynamic nucleic acid"
+   ]
+  },
+  {
+   "id": "c132",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the Sun mostly made of?",
+   "answer": "Hydrogen",
+   "options": [
+    "Hydrogen",
+    "Helium",
+    "Oxygen",
+    "Carbon"
+   ]
+  },
+  {
+   "id": "c133",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the longest bone in the human body?",
+   "answer": "Femur",
+   "options": [
+    "Femur",
+    "Tibia",
+    "Humerus",
+    "Fibula"
+   ]
+  },
+  {
+   "id": "c134",
+   "type": "choice",
+   "category": "Science",
+   "question": "In which galaxy is our solar system?",
+   "answer": "Milky Way",
+   "options": [
+    "Milky Way",
+    "Andromeda",
+    "Triangulum",
+    "Sombrero"
+   ]
+  },
+  {
+   "id": "c135",
+   "type": "choice",
+   "category": "Science",
+   "question": "What does a barometer measure?",
+   "answer": "Air pressure",
+   "options": [
+    "Air pressure",
+    "Temperature",
+    "Humidity",
+    "Wind speed"
+   ]
+  },
+  {
+   "id": "c136",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which part of a plant does most of the photosynthesis?",
+   "answer": "Leaves",
+   "options": [
+    "Leaves",
+    "Roots",
+    "Stem",
+    "Flowers"
+   ]
+  },
+  {
+   "id": "c137",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the chemical symbol for sodium?",
+   "answer": "Na",
+   "options": [
+    "Na",
+    "S",
+    "So",
+    "Sd"
+   ]
+  },
+  {
+   "id": "c138",
+   "type": "choice",
+   "category": "Science",
+   "question": "Sound travels fastest through which of these?",
+   "answer": "Steel",
+   "options": [
+    "Steel",
+    "Water",
+    "Air",
+    "A vacuum"
+   ]
+  },
+  {
+   "id": "c139",
+   "type": "choice",
+   "category": "Science",
+   "question": "How many planets are in our solar system?",
+   "answer": "8",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "10"
+   ]
+  },
+  {
+   "id": "c140",
+   "type": "choice",
+   "category": "Science",
+   "question": "What is the hottest planet in our solar system?",
+   "answer": "Venus",
+   "options": [
+    "Venus",
+    "Mercury",
+    "Mars",
+    "Jupiter"
+   ]
+  },
+  {
+   "id": "c141",
+   "type": "choice",
+   "category": "Science",
+   "question": "Which gland is often called the master gland?",
+   "answer": "Pituitary",
+   "options": [
+    "Pituitary",
+    "Thyroid",
+    "Adrenal",
+    "Pineal"
+   ]
+  },
+  {
+   "id": "c142",
+   "type": "choice",
+   "category": "Science",
+   "question": "Absolute zero is approximately how many degrees Celsius?",
+   "answer": "-273°C",
+   "options": [
+    "-273°C",
+    "-100°C",
+    "-459°C",
+    "-180°C"
+   ]
+  },
+  {
+   "id": "c143",
+   "type": "choice",
+   "category": "Science",
+   "question": "What color does blue litmus paper turn in acid?",
+   "answer": "Red",
+   "options": [
+    "Red",
+    "Green",
+    "Yellow",
+    "Purple"
+   ]
+  },
+  {
+   "id": "c144",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the largest animal that has ever lived?",
+   "answer": "Blue whale",
+   "options": [
+    "Blue whale",
+    "African elephant",
+    "Argentinosaurus",
+    "Sperm whale"
+   ]
+  },
+  {
+   "id": "c145",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the fastest land animal?",
+   "answer": "Cheetah",
+   "options": [
+    "Cheetah",
+    "Lion",
+    "Pronghorn",
+    "Greyhound"
+   ]
+  },
+  {
+   "id": "c146",
+   "type": "choice",
+   "category": "Nature",
+   "question": "How many legs does a spider have?",
+   "answer": "8",
+   "options": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "id": "c147",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What do giant pandas mainly eat?",
+   "answer": "Bamboo",
+   "options": [
+    "Bamboo",
+    "Eucalyptus",
+    "Fish",
+    "Berries"
+   ]
+  },
+  {
+   "id": "c148",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which of these birds is best known for mimicking human speech?",
+   "answer": "Parrot",
+   "options": [
+    "Parrot",
+    "Penguin",
+    "Pigeon",
+    "Flamingo"
+   ]
+  },
+  {
+   "id": "c149",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is a group of lions called?",
+   "answer": "Pride",
+   "options": [
+    "Pride",
+    "Pack",
+    "Herd",
+    "Flock"
+   ]
+  },
+  {
+   "id": "c150",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which animal is called the ship of the desert?",
+   "answer": "Camel",
+   "options": [
+    "Camel",
+    "Horse",
+    "Elephant",
+    "Donkey"
+   ]
+  },
+  {
+   "id": "c151",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the tallest animal?",
+   "answer": "Giraffe",
+   "options": [
+    "Giraffe",
+    "Elephant",
+    "Ostrich",
+    "Moose"
+   ]
+  },
+  {
+   "id": "c152",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is a baby kangaroo called?",
+   "answer": "Joey",
+   "options": [
+    "Joey",
+    "Kit",
+    "Cub",
+    "Calf"
+   ]
+  },
+  {
+   "id": "c153",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the largest species of fish?",
+   "answer": "Whale shark",
+   "options": [
+    "Whale shark",
+    "Great white shark",
+    "Blue marlin",
+    "Manta ray"
+   ]
+  },
+  {
+   "id": "c154",
+   "type": "choice",
+   "category": "Nature",
+   "question": "How many hearts does an octopus have?",
+   "answer": "3",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "id": "c155",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the national animal of Scotland?",
+   "answer": "Unicorn",
+   "options": [
+    "Unicorn",
+    "Lion",
+    "Stag",
+    "Golden eagle"
+   ]
+  },
+  {
+   "id": "c156",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which is the only mammal capable of true flight?",
+   "answer": "Bat",
+   "options": [
+    "Bat",
+    "Flying squirrel",
+    "Sugar glider",
+    "Colugo"
+   ]
+  },
+  {
+   "id": "c157",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which bird lays the largest eggs?",
+   "answer": "Ostrich",
+   "options": [
+    "Ostrich",
+    "Emu",
+    "Eagle",
+    "Albatross"
+   ]
+  },
+  {
+   "id": "c158",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which flower is most associated with the Netherlands?",
+   "answer": "Tulip",
+   "options": [
+    "Tulip",
+    "Rose",
+    "Lily",
+    "Daisy"
+   ]
+  },
+  {
+   "id": "c159",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is a group of crows called?",
+   "answer": "Murder",
+   "options": [
+    "Murder",
+    "Parliament",
+    "Gaggle",
+    "Pod"
+   ]
+  },
+  {
+   "id": "c160",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the largest of the big cats?",
+   "answer": "Tiger",
+   "options": [
+    "Tiger",
+    "Lion",
+    "Jaguar",
+    "Leopard"
+   ]
+  },
+  {
+   "id": "c161",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which tree produces acorns?",
+   "answer": "Oak",
+   "options": [
+    "Oak",
+    "Maple",
+    "Pine",
+    "Birch"
+   ]
+  },
+  {
+   "id": "c162",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which mammal lays eggs?",
+   "answer": "Platypus",
+   "options": [
+    "Platypus",
+    "Kangaroo",
+    "Koala",
+    "Opossum"
+   ]
+  },
+  {
+   "id": "c163",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the largest species of penguin?",
+   "answer": "Emperor penguin",
+   "options": [
+    "Emperor penguin",
+    "King penguin",
+    "Adélie penguin",
+    "Gentoo penguin"
+   ]
+  },
+  {
+   "id": "c164",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which reptile is famous for changing color?",
+   "answer": "Chameleon",
+   "options": [
+    "Chameleon",
+    "Iguana",
+    "Gecko",
+    "Monitor lizard"
+   ]
+  },
+  {
+   "id": "c165",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is a female deer called?",
+   "answer": "Doe",
+   "options": [
+    "Doe",
+    "Mare",
+    "Ewe",
+    "Sow"
+   ]
+  },
+  {
+   "id": "c166",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is the largest tropical rainforest in the world?",
+   "answer": "Amazon",
+   "options": [
+    "Amazon",
+    "Congo",
+    "Daintree",
+    "Borneo"
+   ]
+  },
+  {
+   "id": "c167",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which of these is the largest bear species?",
+   "answer": "Polar bear",
+   "options": [
+    "Polar bear",
+    "Black bear",
+    "Sun bear",
+    "Giant panda"
+   ]
+  },
+  {
+   "id": "c168",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Koalas are native to which country?",
+   "answer": "Australia",
+   "options": [
+    "Australia",
+    "New Zealand",
+    "South Africa",
+    "Indonesia"
+   ]
+  },
+  {
+   "id": "c169",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which tree-dwelling mammal is famous for moving extremely slowly?",
+   "answer": "Sloth",
+   "options": [
+    "Sloth",
+    "Koala",
+    "Lemur",
+    "Orangutan"
+   ]
+  },
+  {
+   "id": "c170",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What material do spiders spin webs from?",
+   "answer": "Silk",
+   "options": [
+    "Silk",
+    "Wax",
+    "Saliva",
+    "Hair"
+   ]
+  },
+  {
+   "id": "c171",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What is a baby swan called?",
+   "answer": "Cygnet",
+   "options": [
+    "Cygnet",
+    "Gosling",
+    "Duckling",
+    "Eaglet"
+   ]
+  },
+  {
+   "id": "c172",
+   "type": "choice",
+   "category": "Nature",
+   "question": "What does a herbivore eat?",
+   "answer": "Plants",
+   "options": [
+    "Plants",
+    "Meat",
+    "Insects",
+    "Fish"
+   ]
+  },
+  {
+   "id": "c173",
+   "type": "choice",
+   "category": "Nature",
+   "question": "Which bird is a symbol of peace?",
+   "answer": "Dove",
+   "options": [
+    "Dove",
+    "Eagle",
+    "Swan",
+    "Robin"
+   ]
+  },
+  {
+   "id": "c174",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Romeo and Juliet?",
+   "answer": "William Shakespeare",
+   "options": [
+    "William Shakespeare",
+    "Charles Dickens",
+    "Christopher Marlowe",
+    "Jane Austen"
+   ]
+  },
+  {
+   "id": "c175",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who painted the Mona Lisa?",
+   "answer": "Leonardo da Vinci",
+   "options": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Raphael",
+    "Vincent van Gogh"
+   ]
+  },
+  {
+   "id": "c176",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Pride and Prejudice?",
+   "answer": "Jane Austen",
+   "options": [
+    "Jane Austen",
+    "Charlotte Brontë",
+    "Emily Brontë",
+    "Mary Shelley"
+   ]
+  },
+  {
+   "id": "c177",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who painted The Starry Night?",
+   "answer": "Vincent van Gogh",
+   "options": [
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Pablo Picasso",
+    "Salvador Dalí"
+   ]
+  },
+  {
+   "id": "c178",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote the novel 1984?",
+   "answer": "George Orwell",
+   "options": [
+    "George Orwell",
+    "Aldous Huxley",
+    "Ray Bradbury",
+    "H. G. Wells"
+   ]
+  },
+  {
+   "id": "c179",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which ancient Greek poet is credited with The Odyssey?",
+   "answer": "Homer",
+   "options": [
+    "Homer",
+    "Virgil",
+    "Sophocles",
+    "Plato"
+   ]
+  },
+  {
+   "id": "c180",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who painted the ceiling of the Sistine Chapel?",
+   "answer": "Michelangelo",
+   "options": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raphael",
+    "Donatello"
+   ]
+  },
+  {
+   "id": "c181",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which novel opens with the line \"Call me Ishmael\"?",
+   "answer": "Moby-Dick",
+   "options": [
+    "Moby-Dick",
+    "Treasure Island",
+    "The Old Man and the Sea",
+    "Robinson Crusoe"
+   ]
+  },
+  {
+   "id": "c182",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote the Harry Potter books?",
+   "answer": "J. K. Rowling",
+   "options": [
+    "J. K. Rowling",
+    "J. R. R. Tolkien",
+    "C. S. Lewis",
+    "Roald Dahl"
+   ]
+  },
+  {
+   "id": "c183",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Lord of the Rings?",
+   "answer": "J. R. R. Tolkien",
+   "options": [
+    "J. R. R. Tolkien",
+    "C. S. Lewis",
+    "George R. R. Martin",
+    "Terry Pratchett"
+   ]
+  },
+  {
+   "id": "c184",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which artist painted the melting clocks of The Persistence of Memory?",
+   "answer": "Salvador Dalí",
+   "options": [
+    "Salvador Dalí",
+    "René Magritte",
+    "Pablo Picasso",
+    "Joan Miró"
+   ]
+  },
+  {
+   "id": "c185",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote War and Peace?",
+   "answer": "Leo Tolstoy",
+   "options": [
+    "Leo Tolstoy",
+    "Fyodor Dostoevsky",
+    "Anton Chekhov",
+    "Ivan Turgenev"
+   ]
+  },
+  {
+   "id": "c186",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Great Gatsby?",
+   "answer": "F. Scott Fitzgerald",
+   "options": [
+    "F. Scott Fitzgerald",
+    "Ernest Hemingway",
+    "John Steinbeck",
+    "William Faulkner"
+   ]
+  },
+  {
+   "id": "c187",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Claude Monet was a founder of which art movement?",
+   "answer": "Impressionism",
+   "options": [
+    "Impressionism",
+    "Cubism",
+    "Surrealism",
+    "Baroque"
+   ]
+  },
+  {
+   "id": "c188",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Don Quixote?",
+   "answer": "Miguel de Cervantes",
+   "options": [
+    "Miguel de Cervantes",
+    "Gabriel García Márquez",
+    "Jorge Luis Borges",
+    "Lope de Vega"
+   ]
+  },
+  {
+   "id": "c189",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who sculpted The Thinker?",
+   "answer": "Auguste Rodin",
+   "options": [
+    "Auguste Rodin",
+    "Michelangelo",
+    "Donatello",
+    "Gian Lorenzo Bernini"
+   ]
+  },
+  {
+   "id": "c190",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Frankenstein?",
+   "answer": "Mary Shelley",
+   "options": [
+    "Mary Shelley",
+    "Bram Stoker",
+    "Edgar Allan Poe",
+    "Robert Louis Stevenson"
+   ]
+  },
+  {
+   "id": "c191",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which Dutch artist painted Girl with a Pearl Earring?",
+   "answer": "Johannes Vermeer",
+   "options": [
+    "Johannes Vermeer",
+    "Rembrandt",
+    "Vincent van Gogh",
+    "Frans Hals"
+   ]
+  },
+  {
+   "id": "c192",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Hamlet?",
+   "answer": "William Shakespeare",
+   "options": [
+    "William Shakespeare",
+    "Ben Jonson",
+    "Christopher Marlowe",
+    "John Milton"
+   ]
+  },
+  {
+   "id": "c193",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which author created Sherlock Holmes?",
+   "answer": "Arthur Conan Doyle",
+   "options": [
+    "Arthur Conan Doyle",
+    "Agatha Christie",
+    "Edgar Allan Poe",
+    "Raymond Chandler"
+   ]
+  },
+  {
+   "id": "c194",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote To Kill a Mockingbird?",
+   "answer": "Harper Lee",
+   "options": [
+    "Harper Lee",
+    "Truman Capote",
+    "John Steinbeck",
+    "Toni Morrison"
+   ]
+  },
+  {
+   "id": "c195",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Pablo Picasso co-founded which art movement?",
+   "answer": "Cubism",
+   "options": [
+    "Cubism",
+    "Impressionism",
+    "Fauvism",
+    "Dadaism"
+   ]
+  },
+  {
+   "id": "c196",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Divine Comedy?",
+   "answer": "Dante Alighieri",
+   "options": [
+    "Dante Alighieri",
+    "Petrarch",
+    "Giovanni Boccaccio",
+    "Virgil"
+   ]
+  },
+  {
+   "id": "c197",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Crime and Punishment?",
+   "answer": "Fyodor Dostoevsky",
+   "options": [
+    "Fyodor Dostoevsky",
+    "Leo Tolstoy",
+    "Nikolai Gogol",
+    "Alexander Pushkin"
+   ]
+  },
+  {
+   "id": "c198",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who painted The Last Supper in Milan?",
+   "answer": "Leonardo da Vinci",
+   "options": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Caravaggio",
+    "Titian"
+   ]
+  },
+  {
+   "id": "c199",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote A Christmas Carol?",
+   "answer": "Charles Dickens",
+   "options": [
+    "Charles Dickens",
+    "Thomas Hardy",
+    "Lewis Carroll",
+    "Oscar Wilde"
+   ]
+  },
+  {
+   "id": "c200",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Alice's Adventures in Wonderland?",
+   "answer": "Lewis Carroll",
+   "options": [
+    "Lewis Carroll",
+    "J. M. Barrie",
+    "Roald Dahl",
+    "Beatrix Potter"
+   ]
+  },
+  {
+   "id": "c201",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Old Man and the Sea?",
+   "answer": "Ernest Hemingway",
+   "options": [
+    "Ernest Hemingway",
+    "Herman Melville",
+    "Jack London",
+    "Mark Twain"
+   ]
+  },
+  {
+   "id": "c202",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which Norwegian artist painted The Scream?",
+   "answer": "Edvard Munch",
+   "options": [
+    "Edvard Munch",
+    "Gustav Klimt",
+    "Egon Schiele",
+    "Wassily Kandinsky"
+   ]
+  },
+  {
+   "id": "c203",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Adventures of Huckleberry Finn?",
+   "answer": "Mark Twain",
+   "options": [
+    "Mark Twain",
+    "Jack London",
+    "Washington Irving",
+    "Nathaniel Hawthorne"
+   ]
+  },
+  {
+   "id": "c204",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "In which city is the Louvre museum?",
+   "answer": "Paris",
+   "options": [
+    "Paris",
+    "London",
+    "Rome",
+    "Madrid"
+   ]
+  },
+  {
+   "id": "c205",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote the poem The Raven?",
+   "answer": "Edgar Allan Poe",
+   "options": [
+    "Edgar Allan Poe",
+    "Walt Whitman",
+    "Robert Frost",
+    "Emily Dickinson"
+   ]
+  },
+  {
+   "id": "c206",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Jane Eyre?",
+   "answer": "Charlotte Brontë",
+   "options": [
+    "Charlotte Brontë",
+    "Emily Brontë",
+    "Anne Brontë",
+    "George Eliot"
+   ]
+  },
+  {
+   "id": "c207",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Which Greek epic poem is set during the Trojan War?",
+   "answer": "The Iliad",
+   "options": [
+    "The Iliad",
+    "The Aeneid",
+    "Beowulf",
+    "The Argonautica"
+   ]
+  },
+  {
+   "id": "c208",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who painted Guernica?",
+   "answer": "Pablo Picasso",
+   "options": [
+    "Pablo Picasso",
+    "Salvador Dalí",
+    "Francisco Goya",
+    "Joan Miró"
+   ]
+  },
+  {
+   "id": "c209",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Of Mice and Men?",
+   "answer": "John Steinbeck",
+   "options": [
+    "John Steinbeck",
+    "William Faulkner",
+    "Ernest Hemingway",
+    "J. D. Salinger"
+   ]
+  },
+  {
+   "id": "c210",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Catcher in the Rye?",
+   "answer": "J. D. Salinger",
+   "options": [
+    "J. D. Salinger",
+    "Jack Kerouac",
+    "Kurt Vonnegut",
+    "Ken Kesey"
+   ]
+  },
+  {
+   "id": "c211",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "In C. S. Lewis's Narnia books, what is the name of the great lion?",
+   "answer": "Aslan",
+   "options": [
+    "Aslan",
+    "Simba",
+    "Leo",
+    "Mufasa"
+   ]
+  },
+  {
+   "id": "c212",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Brave New World?",
+   "answer": "Aldous Huxley",
+   "options": [
+    "Aldous Huxley",
+    "George Orwell",
+    "Ray Bradbury",
+    "Isaac Asimov"
+   ]
+  },
+  {
+   "id": "c213",
+   "type": "choice",
+   "category": "Arts & Literature",
+   "question": "Who wrote Wuthering Heights?",
+   "answer": "Emily Brontë",
+   "options": [
+    "Emily Brontë",
+    "Charlotte Brontë",
+    "Jane Austen",
+    "Mary Shelley"
+   ]
+  },
+  {
+   "id": "c214",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which film series features the phrase \"May the Force be with you\"?",
+   "answer": "Star Wars",
+   "options": [
+    "Star Wars",
+    "Star Trek",
+    "Dune",
+    "The Matrix"
+   ]
+  },
+  {
+   "id": "c215",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Who directed Jurassic Park (1993)?",
+   "answer": "Steven Spielberg",
+   "options": [
+    "Steven Spielberg",
+    "James Cameron",
+    "George Lucas",
+    "Ridley Scott"
+   ]
+  },
+  {
+   "id": "c216",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the cowboy doll in Toy Story?",
+   "answer": "Woody",
+   "options": [
+    "Woody",
+    "Buzz",
+    "Jessie",
+    "Rex"
+   ]
+  },
+  {
+   "id": "c217",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which film won the first Academy Award for Best Picture?",
+   "answer": "Wings",
+   "options": [
+    "Wings",
+    "Sunrise",
+    "The Jazz Singer",
+    "Metropolis"
+   ]
+  },
+  {
+   "id": "c218",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the kingdom in Disney's Frozen?",
+   "answer": "Arendelle",
+   "options": [
+    "Arendelle",
+    "Corona",
+    "Agrabah",
+    "Atlantica"
+   ]
+  },
+  {
+   "id": "c219",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Who played Jack Dawson in Titanic (1997)?",
+   "answer": "Leonardo DiCaprio",
+   "options": [
+    "Leonardo DiCaprio",
+    "Brad Pitt",
+    "Matt Damon",
+    "Johnny Depp"
+   ]
+  },
+  {
+   "id": "c220",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "In the 1939 film The Wizard of Oz, what color are Dorothy's slippers?",
+   "answer": "Ruby red",
+   "options": [
+    "Ruby red",
+    "Silver",
+    "Gold",
+    "Emerald green"
+   ]
+  },
+  {
+   "id": "c221",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which fictional city is Batman's home?",
+   "answer": "Gotham City",
+   "options": [
+    "Gotham City",
+    "Metropolis",
+    "Star City",
+    "Central City"
+   ]
+  },
+  {
+   "id": "c222",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is Superman's home planet?",
+   "answer": "Krypton",
+   "options": [
+    "Krypton",
+    "Vulcan",
+    "Tatooine",
+    "Gallifrey"
+   ]
+  },
+  {
+   "id": "c223",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which TV series features the Stark, Lannister and Targaryen families?",
+   "answer": "Game of Thrones",
+   "options": [
+    "Game of Thrones",
+    "The Witcher",
+    "Vikings",
+    "The Last Kingdom"
+   ]
+  },
+  {
+   "id": "c224",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What kind of fish is Nemo in Finding Nemo?",
+   "answer": "Clownfish",
+   "options": [
+    "Clownfish",
+    "Blue tang",
+    "Goldfish",
+    "Angelfish"
+   ]
+  },
+  {
+   "id": "c225",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Who is the villain in The Lion King (1994)?",
+   "answer": "Scar",
+   "options": [
+    "Scar",
+    "Mufasa",
+    "Jafar",
+    "Shere Khan"
+   ]
+  },
+  {
+   "id": "c226",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which school of witchcraft and wizardry does Harry Potter attend?",
+   "answer": "Hogwarts",
+   "options": [
+    "Hogwarts",
+    "Durmstrang",
+    "Beauxbatons",
+    "Ilvermorny"
+   ]
+  },
+  {
+   "id": "c227",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the town where The Simpsons live?",
+   "answer": "Springfield",
+   "options": [
+    "Springfield",
+    "Shelbyville",
+    "Quahog",
+    "South Park"
+   ]
+  },
+  {
+   "id": "c228",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which hobbit did Elijah Wood play in The Lord of the Rings films?",
+   "answer": "Frodo Baggins",
+   "options": [
+    "Frodo Baggins",
+    "Bilbo Baggins",
+    "Samwise Gamgee",
+    "Pippin Took"
+   ]
+  },
+  {
+   "id": "c229",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "In which Disney film does Elsa sing \"Let It Go\"?",
+   "answer": "Frozen",
+   "options": [
+    "Frozen",
+    "Tangled",
+    "Moana",
+    "Brave"
+   ]
+  },
+  {
+   "id": "c230",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which fictional detective lives at 221B Baker Street?",
+   "answer": "Sherlock Holmes",
+   "options": [
+    "Sherlock Holmes",
+    "Hercule Poirot",
+    "Miss Marple",
+    "Inspector Morse"
+   ]
+  },
+  {
+   "id": "c231",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the coffee shop in Friends?",
+   "answer": "Central Perk",
+   "options": [
+    "Central Perk",
+    "Monk's Café",
+    "The Max",
+    "MacLaren's"
+   ]
+  },
+  {
+   "id": "c232",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which Nintendo character is a plumber in a red cap?",
+   "answer": "Mario",
+   "options": [
+    "Mario",
+    "Luigi",
+    "Wario",
+    "Link"
+   ]
+  },
+  {
+   "id": "c233",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "In which film does Arnold Schwarzenegger first say \"I'll be back\"?",
+   "answer": "The Terminator",
+   "options": [
+    "The Terminator",
+    "Total Recall",
+    "Predator",
+    "Commando"
+   ]
+  },
+  {
+   "id": "c234",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which superhero is secretly Peter Parker?",
+   "answer": "Spider-Man",
+   "options": [
+    "Spider-Man",
+    "Batman",
+    "Iron Man",
+    "Superman"
+   ]
+  },
+  {
+   "id": "c235",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the ogre in the 2001 DreamWorks film?",
+   "answer": "Shrek",
+   "options": [
+    "Shrek",
+    "Fiona",
+    "Farquaad",
+    "Gingy"
+   ]
+  },
+  {
+   "id": "c236",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Who played Tony Stark in the Marvel Cinematic Universe?",
+   "answer": "Robert Downey Jr.",
+   "options": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Mark Ruffalo"
+   ]
+  },
+  {
+   "id": "c237",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "Which yellow electric Pokémon is Ash's partner?",
+   "answer": "Pikachu",
+   "options": [
+    "Pikachu",
+    "Raichu",
+    "Psyduck",
+    "Meowth"
+   ]
+  },
+  {
+   "id": "c238",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "In Star Wars, who is Luke Skywalker's father?",
+   "answer": "Darth Vader",
+   "options": [
+    "Darth Vader",
+    "Obi-Wan Kenobi",
+    "Yoda",
+    "Emperor Palpatine"
+   ]
+  },
+  {
+   "id": "c239",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the snowman in Frozen?",
+   "answer": "Olaf",
+   "options": [
+    "Olaf",
+    "Sven",
+    "Kristoff",
+    "Hans"
+   ]
+  },
+  {
+   "id": "c240",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "In which game do players mine blocks and avoid Creepers?",
+   "answer": "Minecraft",
+   "options": [
+    "Minecraft",
+    "Roblox",
+    "Fortnite",
+    "Terraria"
+   ]
+  },
+  {
+   "id": "c241",
+   "type": "choice",
+   "category": "Entertainment",
+   "question": "What is the name of the chemistry teacher in Breaking Bad?",
+   "answer": "Walter White",
+   "options": [
+    "Walter White",
+    "Jesse Pinkman",
+    "Saul Goodman",
+    "Hank Schrader"
+   ]
+  },
+  {
+   "id": "c242",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which band released the album Abbey Road?",
+   "answer": "The Beatles",
+   "options": [
+    "The Beatles",
+    "The Rolling Stones",
+    "Pink Floyd",
+    "Queen"
+   ]
+  },
+  {
+   "id": "c243",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who is known as the King of Pop?",
+   "answer": "Michael Jackson",
+   "options": [
+    "Michael Jackson",
+    "Elvis Presley",
+    "Prince",
+    "Justin Timberlake"
+   ]
+  },
+  {
+   "id": "c244",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who is known as the King of Rock and Roll?",
+   "answer": "Elvis Presley",
+   "options": [
+    "Elvis Presley",
+    "Chuck Berry",
+    "Little Richard",
+    "Buddy Holly"
+   ]
+  },
+  {
+   "id": "c245",
+   "type": "choice",
+   "category": "Music",
+   "question": "How many keys does a standard piano have?",
+   "answer": "88",
+   "options": [
+    "88",
+    "76",
+    "92",
+    "64"
+   ]
+  },
+  {
+   "id": "c246",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who composed the Moonlight Sonata?",
+   "answer": "Ludwig van Beethoven",
+   "options": [
+    "Ludwig van Beethoven",
+    "Wolfgang Amadeus Mozart",
+    "Johann Sebastian Bach",
+    "Frédéric Chopin"
+   ]
+  },
+  {
+   "id": "c247",
+   "type": "choice",
+   "category": "Music",
+   "question": "Mick Jagger is the lead singer of which band?",
+   "answer": "The Rolling Stones",
+   "options": [
+    "The Rolling Stones",
+    "The Who",
+    "The Kinks",
+    "The Beatles"
+   ]
+  },
+  {
+   "id": "c248",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who composed The Four Seasons?",
+   "answer": "Antonio Vivaldi",
+   "options": [
+    "Antonio Vivaldi",
+    "Johann Sebastian Bach",
+    "George Frideric Handel",
+    "Joseph Haydn"
+   ]
+  },
+  {
+   "id": "c249",
+   "type": "choice",
+   "category": "Music",
+   "question": "How many strings does a standard violin have?",
+   "answer": "4",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ]
+  },
+  {
+   "id": "c250",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which country is the pop group ABBA from?",
+   "answer": "Sweden",
+   "options": [
+    "Sweden",
+    "Norway",
+    "Denmark",
+    "Finland"
+   ]
+  },
+  {
+   "id": "c251",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who composed the opera The Magic Flute?",
+   "answer": "Wolfgang Amadeus Mozart",
+   "options": [
+    "Wolfgang Amadeus Mozart",
+    "Ludwig van Beethoven",
+    "Richard Wagner",
+    "Giuseppe Verdi"
+   ]
+  },
+  {
+   "id": "c252",
+   "type": "choice",
+   "category": "Music",
+   "question": "What is the highest standard female singing voice?",
+   "answer": "Soprano",
+   "options": [
+    "Soprano",
+    "Alto",
+    "Mezzo-soprano",
+    "Contralto"
+   ]
+  },
+  {
+   "id": "c253",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which singer is known as the Queen of Soul?",
+   "answer": "Aretha Franklin",
+   "options": [
+    "Aretha Franklin",
+    "Whitney Houston",
+    "Diana Ross",
+    "Etta James"
+   ]
+  },
+  {
+   "id": "c254",
+   "type": "choice",
+   "category": "Music",
+   "question": "Bob Marley is most associated with which music genre?",
+   "answer": "Reggae",
+   "options": [
+    "Reggae",
+    "Ska",
+    "Calypso",
+    "Blues"
+   ]
+  },
+  {
+   "id": "c255",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which brass instrument uses a slide to change pitch?",
+   "answer": "Trombone",
+   "options": [
+    "Trombone",
+    "Trumpet",
+    "Tuba",
+    "French horn"
+   ]
+  },
+  {
+   "id": "c256",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which musician is nicknamed The Boss?",
+   "answer": "Bruce Springsteen",
+   "options": [
+    "Bruce Springsteen",
+    "Bob Dylan",
+    "Jon Bon Jovi",
+    "Tom Petty"
+   ]
+  },
+  {
+   "id": "c257",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which rapper's real name is Marshall Mathers?",
+   "answer": "Eminem",
+   "options": [
+    "Eminem",
+    "Dr. Dre",
+    "50 Cent",
+    "Jay-Z"
+   ]
+  },
+  {
+   "id": "c258",
+   "type": "choice",
+   "category": "Music",
+   "question": "Who composed the music for The Nutcracker ballet?",
+   "answer": "Pyotr Ilyich Tchaikovsky",
+   "options": [
+    "Pyotr Ilyich Tchaikovsky",
+    "Sergei Rachmaninoff",
+    "Igor Stravinsky",
+    "Nikolai Rimsky-Korsakov"
+   ]
+  },
+  {
+   "id": "c259",
+   "type": "choice",
+   "category": "Music",
+   "question": "Which band recorded Bohemian Rhapsody?",
+   "answer": "Queen",
+   "options": [
+    "Queen",
+    "Led Zeppelin",
+    "The Rolling Stones",
+    "Pink Floyd"
+   ]
+  },
+  {
+   "id": "c260",
+   "type": "choice",
+   "category": "Music",
+   "question": "How many musicians play in a quartet?",
+   "answer": "4",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "id": "c261",
+   "type": "choice",
+   "category": "Music",
+   "question": "Jimi Hendrix was famous for playing which instrument?",
+   "answer": "Electric guitar",
+   "options": [
+    "Electric guitar",
+    "Drums",
+    "Bass guitar",
+    "Keyboard"
+   ]
+  },
+  {
+   "id": "c262",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many players does each team have on the field in soccer?",
+   "answer": "11",
+   "options": [
+    "11",
+    "10",
+    "9",
+    "12"
+   ]
+  },
+  {
+   "id": "c263",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In which sport would you perform a slam dunk?",
+   "answer": "Basketball",
+   "options": [
+    "Basketball",
+    "Volleyball",
+    "Tennis",
+    "Handball"
+   ]
+  },
+  {
+   "id": "c264",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How often are the Summer Olympic Games normally held?",
+   "answer": "Every 4 years",
+   "options": [
+    "Every 4 years",
+    "Every 2 years",
+    "Every 3 years",
+    "Every 5 years"
+   ]
+  },
+  {
+   "id": "c265",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In which country did judo originate?",
+   "answer": "Japan",
+   "options": [
+    "Japan",
+    "China",
+    "South Korea",
+    "Brazil"
+   ]
+  },
+  {
+   "id": "c266",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many holes are played in a standard round of golf?",
+   "answer": "18",
+   "options": [
+    "18",
+    "9",
+    "12",
+    "21"
+   ]
+  },
+  {
+   "id": "c267",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In tennis, what is a score of zero called?",
+   "answer": "Love",
+   "options": [
+    "Love",
+    "Nil",
+    "Duck",
+    "Blank"
+   ]
+  },
+  {
+   "id": "c268",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Which country won the first FIFA World Cup in 1930?",
+   "answer": "Uruguay",
+   "options": [
+    "Uruguay",
+    "Brazil",
+    "Argentina",
+    "Italy"
+   ]
+  },
+  {
+   "id": "c269",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many rings are on the Olympic flag?",
+   "answer": "5",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "id": "c270",
+   "type": "choice",
+   "category": "Sports",
+   "question": "What is a perfect score in a game of ten-pin bowling?",
+   "answer": "300",
+   "options": [
+    "300",
+    "200",
+    "250",
+    "400"
+   ]
+  },
+  {
+   "id": "c271",
+   "type": "choice",
+   "category": "Sports",
+   "question": "The Stanley Cup is awarded in which sport?",
+   "answer": "Ice hockey",
+   "options": [
+    "Ice hockey",
+    "Baseball",
+    "American football",
+    "Basketball"
+   ]
+  },
+  {
+   "id": "c272",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How long is a marathon?",
+   "answer": "42.195 km",
+   "options": [
+    "42.195 km",
+    "26.2 km",
+    "40 km",
+    "50 km"
+   ]
+  },
+  {
+   "id": "c273",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Wimbledon is a famous tournament in which sport?",
+   "answer": "Tennis",
+   "options": [
+    "Tennis",
+    "Cricket",
+    "Golf",
+    "Polo"
+   ]
+  },
+  {
+   "id": "c274",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Where were the first modern Olympic Games held in 1896?",
+   "answer": "Athens",
+   "options": [
+    "Athens",
+    "Paris",
+    "London",
+    "Rome"
+   ]
+  },
+  {
+   "id": "c275",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many players per team are on a basketball court at once?",
+   "answer": "5",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "id": "c276",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In cricket, how many legal balls make up an over?",
+   "answer": "6",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "id": "c277",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Which martial art's name means \"empty hand\"?",
+   "answer": "Karate",
+   "options": [
+    "Karate",
+    "Judo",
+    "Taekwondo",
+    "Kung fu"
+   ]
+  },
+  {
+   "id": "c278",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Which sport uses a shuttlecock?",
+   "answer": "Badminton",
+   "options": [
+    "Badminton",
+    "Squash",
+    "Table tennis",
+    "Tennis"
+   ]
+  },
+  {
+   "id": "c279",
+   "type": "choice",
+   "category": "Sports",
+   "question": "What color is the center ring of an Olympic archery target?",
+   "answer": "Gold",
+   "options": [
+    "Gold",
+    "Red",
+    "Blue",
+    "Black"
+   ]
+  },
+  {
+   "id": "c280",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Usain Bolt is famous for which event?",
+   "answer": "Sprinting",
+   "options": [
+    "Sprinting",
+    "Swimming",
+    "Long jump",
+    "Cycling"
+   ]
+  },
+  {
+   "id": "c281",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In which country is the Tour de France mainly held?",
+   "answer": "France",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Belgium"
+   ]
+  },
+  {
+   "id": "c282",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many points is a touchdown worth in American football?",
+   "answer": "6",
+   "options": [
+    "6",
+    "7",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "id": "c283",
+   "type": "choice",
+   "category": "Sports",
+   "question": "Which swimmer has won the most Olympic gold medals?",
+   "answer": "Michael Phelps",
+   "options": [
+    "Michael Phelps",
+    "Mark Spitz",
+    "Ian Thorpe",
+    "Ryan Lochte"
+   ]
+  },
+  {
+   "id": "c284",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In which sport is a puck used?",
+   "answer": "Ice hockey",
+   "options": [
+    "Ice hockey",
+    "Curling",
+    "Lacrosse",
+    "Polo"
+   ]
+  },
+  {
+   "id": "c285",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In chess, which piece moves only diagonally?",
+   "answer": "Bishop",
+   "options": [
+    "Bishop",
+    "Rook",
+    "Knight",
+    "King"
+   ]
+  },
+  {
+   "id": "c286",
+   "type": "choice",
+   "category": "Sports",
+   "question": "How many squares are on a chessboard?",
+   "answer": "64",
+   "options": [
+    "64",
+    "81",
+    "100",
+    "49"
+   ]
+  },
+  {
+   "id": "c287",
+   "type": "choice",
+   "category": "Sports",
+   "question": "In soccer, how many goals by one player make a hat-trick?",
+   "answer": "3",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "c288",
+   "type": "choice",
+   "category": "Sports",
+   "question": "What is Canada's official national summer sport?",
+   "answer": "Lacrosse",
+   "options": [
+    "Lacrosse",
+    "Ice hockey",
+    "Baseball",
+    "Curling"
+   ]
+  },
+  {
+   "id": "c289",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Sushi originated in which country?",
+   "answer": "Japan",
+   "options": [
+    "Japan",
+    "China",
+    "South Korea",
+    "Thailand"
+   ]
+  },
+  {
+   "id": "c290",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What is the main ingredient of guacamole?",
+   "answer": "Avocado",
+   "options": [
+    "Avocado",
+    "Tomato",
+    "Lime",
+    "Pea"
+   ]
+  },
+  {
+   "id": "c291",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Marzipan is made mainly from which nut?",
+   "answer": "Almond",
+   "options": [
+    "Almond",
+    "Cashew",
+    "Walnut",
+    "Hazelnut"
+   ]
+  },
+  {
+   "id": "c292",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which pasta's name means \"little ears\"?",
+   "answer": "Orecchiette",
+   "options": [
+    "Orecchiette",
+    "Farfalle",
+    "Penne",
+    "Rigatoni"
+   ]
+  },
+  {
+   "id": "c293",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What is the most expensive spice by weight?",
+   "answer": "Saffron",
+   "options": [
+    "Saffron",
+    "Vanilla",
+    "Cardamom",
+    "Cinnamon"
+   ]
+  },
+  {
+   "id": "c294",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What is the main ingredient in hummus?",
+   "answer": "Chickpeas",
+   "options": [
+    "Chickpeas",
+    "Lentils",
+    "Black beans",
+    "Peas"
+   ]
+  },
+  {
+   "id": "c295",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Paella is a traditional dish from which country?",
+   "answer": "Spain",
+   "options": [
+    "Spain",
+    "Italy",
+    "Portugal",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "c296",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What is tofu made from?",
+   "answer": "Soybeans",
+   "options": [
+    "Soybeans",
+    "Rice",
+    "Wheat",
+    "Peanuts"
+   ]
+  },
+  {
+   "id": "c297",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which spiky, strong-smelling fruit is called the king of fruits in Southeast Asia?",
+   "answer": "Durian",
+   "options": [
+    "Durian",
+    "Mango",
+    "Jackfruit",
+    "Pineapple"
+   ]
+  },
+  {
+   "id": "c298",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which country produces the most coffee?",
+   "answer": "Brazil",
+   "options": [
+    "Brazil",
+    "Colombia",
+    "Vietnam",
+    "Ethiopia"
+   ]
+  },
+  {
+   "id": "c299",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which drink is made from fermented grapes?",
+   "answer": "Wine",
+   "options": [
+    "Wine",
+    "Beer",
+    "Sake",
+    "Cider"
+   ]
+  },
+  {
+   "id": "c300",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which cheese is used on a classic pizza Margherita?",
+   "answer": "Mozzarella",
+   "options": [
+    "Mozzarella",
+    "Cheddar",
+    "Parmesan",
+    "Gouda"
+   ]
+  },
+  {
+   "id": "c301",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Kimchi is a traditional dish from which country?",
+   "answer": "Korea",
+   "options": [
+    "Korea",
+    "Japan",
+    "China",
+    "Vietnam"
+   ]
+  },
+  {
+   "id": "c302",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What makes bread dough rise?",
+   "answer": "Yeast",
+   "options": [
+    "Yeast",
+    "Salt",
+    "Sugar",
+    "Oil"
+   ]
+  },
+  {
+   "id": "c303",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which vegetable gives borscht its deep red color?",
+   "answer": "Beetroot",
+   "options": [
+    "Beetroot",
+    "Red cabbage",
+    "Tomato",
+    "Red pepper"
+   ]
+  },
+  {
+   "id": "c304",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which fruit carries its seeds on the outside?",
+   "answer": "Strawberry",
+   "options": [
+    "Strawberry",
+    "Raspberry",
+    "Blueberry",
+    "Kiwi"
+   ]
+  },
+  {
+   "id": "c305",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "True Champagne must come from a region in which country?",
+   "answer": "France",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Germany"
+   ]
+  },
+  {
+   "id": "c306",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Risotto is made with which grain?",
+   "answer": "Rice",
+   "options": [
+    "Rice",
+    "Barley",
+    "Quinoa",
+    "Oats"
+   ]
+  },
+  {
+   "id": "c307",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Feta cheese is most associated with which country?",
+   "answer": "Greece",
+   "options": [
+    "Greece",
+    "Italy",
+    "Turkey",
+    "France"
+   ]
+  },
+  {
+   "id": "c308",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What does the Scoville scale measure?",
+   "answer": "Spiciness",
+   "options": [
+    "Spiciness",
+    "Sweetness",
+    "Acidity",
+    "Saltiness"
+   ]
+  },
+  {
+   "id": "c309",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Earl Grey tea is flavored with oil from which citrus fruit?",
+   "answer": "Bergamot orange",
+   "options": [
+    "Bergamot orange",
+    "Lemon",
+    "Lime",
+    "Grapefruit"
+   ]
+  },
+  {
+   "id": "c310",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "What is the main herb in traditional Genovese pesto?",
+   "answer": "Basil",
+   "options": [
+    "Basil",
+    "Parsley",
+    "Coriander",
+    "Mint"
+   ]
+  },
+  {
+   "id": "c311",
+   "type": "choice",
+   "category": "Food & Drink",
+   "question": "Which country is the origin of the dish pad thai?",
+   "answer": "Thailand",
+   "options": [
+    "Thailand",
+    "Vietnam",
+    "China",
+    "Malaysia"
+   ]
+  },
+  {
+   "id": "c312",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What does CPU stand for?",
+   "answer": "Central Processing Unit",
+   "options": [
+    "Central Processing Unit",
+    "Computer Personal Unit",
+    "Central Program Utility",
+    "Core Processing Unit"
+   ]
+  },
+  {
+   "id": "c313",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Who co-founded Microsoft with Paul Allen?",
+   "answer": "Bill Gates",
+   "options": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Steve Wozniak",
+    "Larry Page"
+   ]
+  },
+  {
+   "id": "c314",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What does WWW stand for?",
+   "answer": "World Wide Web",
+   "options": [
+    "World Wide Web",
+    "World Web Wide",
+    "Wide World Web",
+    "Web World Wide"
+   ]
+  },
+  {
+   "id": "c315",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Who invented the World Wide Web?",
+   "answer": "Tim Berners-Lee",
+   "options": [
+    "Tim Berners-Lee",
+    "Vint Cerf",
+    "Bill Gates",
+    "Alan Turing"
+   ]
+  },
+  {
+   "id": "c316",
+   "type": "choice",
+   "category": "Technology",
+   "question": "In which year was the first iPhone released?",
+   "answer": "2007",
+   "options": [
+    "2007",
+    "2005",
+    "2008",
+    "2010"
+   ]
+  },
+  {
+   "id": "c317",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What does HTML stand for?",
+   "answer": "HyperText Markup Language",
+   "options": [
+    "HyperText Markup Language",
+    "High Tech Modern Language",
+    "HyperTransfer Markup Language",
+    "Home Tool Markup Language"
+   ]
+  },
+  {
+   "id": "c318",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Which company makes the PlayStation?",
+   "answer": "Sony",
+   "options": [
+    "Sony",
+    "Nintendo",
+    "Microsoft",
+    "Sega"
+   ]
+  },
+  {
+   "id": "c319",
+   "type": "choice",
+   "category": "Technology",
+   "question": "How many bits are in a byte?",
+   "answer": "8",
+   "options": [
+    "8",
+    "4",
+    "16",
+    "10"
+   ]
+  },
+  {
+   "id": "c320",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Who was granted the first US patent for the telephone in 1876?",
+   "answer": "Alexander Graham Bell",
+   "options": [
+    "Alexander Graham Bell",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Guglielmo Marconi"
+   ]
+  },
+  {
+   "id": "c321",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What does USB stand for?",
+   "answer": "Universal Serial Bus",
+   "options": [
+    "Universal Serial Bus",
+    "United System Board",
+    "Universal Signal Bridge",
+    "Ultra Speed Bus"
+   ]
+  },
+  {
+   "id": "c322",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Which programming language is named after a type of snake?",
+   "answer": "Python",
+   "options": [
+    "Python",
+    "Java",
+    "Ruby",
+    "Rust"
+   ]
+  },
+  {
+   "id": "c323",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What is the name of Apple's voice assistant?",
+   "answer": "Siri",
+   "options": [
+    "Siri",
+    "Alexa",
+    "Cortana",
+    "Bixby"
+   ]
+  },
+  {
+   "id": "c324",
+   "type": "choice",
+   "category": "Technology",
+   "question": "In which year did the Wright brothers make their first powered flight?",
+   "answer": "1903",
+   "options": [
+    "1903",
+    "1899",
+    "1908",
+    "1912"
+   ]
+  },
+  {
+   "id": "c325",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Who is often called the first computer programmer?",
+   "answer": "Ada Lovelace",
+   "options": [
+    "Ada Lovelace",
+    "Charles Babbage",
+    "Alan Turing",
+    "Grace Hopper"
+   ]
+  },
+  {
+   "id": "c326",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Which company makes the Windows operating system?",
+   "answer": "Microsoft",
+   "options": [
+    "Microsoft",
+    "Apple",
+    "IBM",
+    "Google"
+   ]
+  },
+  {
+   "id": "c327",
+   "type": "choice",
+   "category": "Technology",
+   "question": "What does GPS stand for?",
+   "answer": "Global Positioning System",
+   "options": [
+    "Global Positioning System",
+    "General Positioning Satellite",
+    "Global Path Service",
+    "Geo Position Signal"
+   ]
+  },
+  {
+   "id": "c328",
+   "type": "choice",
+   "category": "Technology",
+   "question": "Which mathematician helped break the Enigma code during World War II?",
+   "answer": "Alan Turing",
+   "options": [
+    "Alan Turing",
+    "John von Neumann",
+    "Claude Shannon",
+    "Charles Babbage"
+   ]
+  },
+  {
+   "id": "c329",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Who is the king of the gods in Greek mythology?",
+   "answer": "Zeus",
+   "options": [
+    "Zeus",
+    "Poseidon",
+    "Hades",
+    "Apollo"
+   ]
+  },
+  {
+   "id": "c330",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "What is the name of Thor's hammer in Norse mythology?",
+   "answer": "Mjölnir",
+   "options": [
+    "Mjölnir",
+    "Gungnir",
+    "Excalibur",
+    "Gram"
+   ]
+  },
+  {
+   "id": "c331",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Who is the Roman god of war?",
+   "answer": "Mars",
+   "options": [
+    "Mars",
+    "Jupiter",
+    "Mercury",
+    "Neptune"
+   ]
+  },
+  {
+   "id": "c332",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Which Greek hero performed twelve labors?",
+   "answer": "Heracles",
+   "options": [
+    "Heracles",
+    "Achilles",
+    "Perseus",
+    "Theseus"
+   ]
+  },
+  {
+   "id": "c333",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Who is the Greek goddess of wisdom?",
+   "answer": "Athena",
+   "options": [
+    "Athena",
+    "Aphrodite",
+    "Hera",
+    "Artemis"
+   ]
+  },
+  {
+   "id": "c334",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Which creature from Egyptian lore has a lion's body and a human head?",
+   "answer": "Sphinx",
+   "options": [
+    "Sphinx",
+    "Griffin",
+    "Chimera",
+    "Minotaur"
+   ]
+  },
+  {
+   "id": "c335",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "In Greek myth, who flew too close to the Sun on wings of wax?",
+   "answer": "Icarus",
+   "options": [
+    "Icarus",
+    "Daedalus",
+    "Perseus",
+    "Orpheus"
+   ]
+  },
+  {
+   "id": "c336",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Who is the Norse god of mischief?",
+   "answer": "Loki",
+   "options": [
+    "Loki",
+    "Odin",
+    "Baldur",
+    "Freyr"
+   ]
+  },
+  {
+   "id": "c337",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Who is the Greek god of the sea?",
+   "answer": "Poseidon",
+   "options": [
+    "Poseidon",
+    "Zeus",
+    "Hermes",
+    "Ares"
+   ]
+  },
+  {
+   "id": "c338",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Which hero killed Medusa?",
+   "answer": "Perseus",
+   "options": [
+    "Perseus",
+    "Theseus",
+    "Jason",
+    "Odysseus"
+   ]
+  },
+  {
+   "id": "c339",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Which jackal-headed Egyptian god is linked with mummification and the dead?",
+   "answer": "Anubis",
+   "options": [
+    "Anubis",
+    "Ra",
+    "Horus",
+    "Thoth"
+   ]
+  },
+  {
+   "id": "c340",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "In Norse myth, what is the hall where slain warriors feast?",
+   "answer": "Valhalla",
+   "options": [
+    "Valhalla",
+    "Asgard",
+    "Midgard",
+    "Bifröst"
+   ]
+  },
+  {
+   "id": "c341",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "Which Greek god is the messenger of the gods?",
+   "answer": "Hermes",
+   "options": [
+    "Hermes",
+    "Apollo",
+    "Ares",
+    "Dionysus"
+   ]
+  },
+  {
+   "id": "c342",
+   "type": "choice",
+   "category": "Mythology",
+   "question": "How did the Greeks sneak soldiers into Troy?",
+   "answer": "A wooden horse",
+   "options": [
+    "A wooden horse",
+    "A tunnel",
+    "A wooden bull",
+    "A siege tower"
+   ]
+  },
+  {
+   "id": "c343",
+   "type": "choice",
+   "category": "Language",
+   "question": "Which language has the most native speakers?",
+   "answer": "Mandarin Chinese",
+   "options": [
+    "Mandarin Chinese",
+    "English",
+    "Spanish",
+    "Hindi"
+   ]
+  },
+  {
+   "id": "c344",
+   "type": "choice",
+   "category": "Language",
+   "question": "What is the plural of \"mouse\" (the animal)?",
+   "answer": "Mice",
+   "options": [
+    "Mice",
+    "Mouses",
+    "Meese",
+    "Mousen"
+   ]
+  },
+  {
+   "id": "c345",
+   "type": "choice",
+   "category": "Language",
+   "question": "What is the official language of Brazil?",
+   "answer": "Portuguese",
+   "options": [
+    "Portuguese",
+    "Spanish",
+    "French",
+    "Italian"
+   ]
+  },
+  {
+   "id": "c346",
+   "type": "choice",
+   "category": "Language",
+   "question": "What is a word with the opposite meaning of another called?",
+   "answer": "Antonym",
+   "options": [
+    "Antonym",
+    "Synonym",
+    "Homonym",
+    "Acronym"
+   ]
+  },
+  {
+   "id": "c347",
+   "type": "choice",
+   "category": "Language",
+   "question": "How many letters are in the English alphabet?",
+   "answer": "26",
+   "options": [
+    "26",
+    "24",
+    "28",
+    "25"
+   ]
+  },
+  {
+   "id": "c348",
+   "type": "choice",
+   "category": "Language",
+   "question": "\"Bonjour\" means hello in which language?",
+   "answer": "French",
+   "options": [
+    "French",
+    "Italian",
+    "Spanish",
+    "Portuguese"
+   ]
+  },
+  {
+   "id": "c349",
+   "type": "choice",
+   "category": "Language",
+   "question": "What is the official language of Argentina?",
+   "answer": "Spanish",
+   "options": [
+    "Spanish",
+    "Portuguese",
+    "Italian",
+    "English"
+   ]
+  },
+  {
+   "id": "c350",
+   "type": "choice",
+   "category": "Language",
+   "question": "A word that reads the same forwards and backwards is called a what?",
+   "answer": "Palindrome",
+   "options": [
+    "Palindrome",
+    "Anagram",
+    "Oxymoron",
+    "Homophone"
+   ]
+  },
+  {
+   "id": "c351",
+   "type": "choice",
+   "category": "Language",
+   "question": "What does the Latin phrase \"carpe diem\" mean?",
+   "answer": "Seize the day",
+   "options": [
+    "Seize the day",
+    "Live forever",
+    "Know yourself",
+    "Love conquers all"
+   ]
+  },
+  {
+   "id": "c352",
+   "type": "choice",
+   "category": "Language",
+   "question": "Which alphabet is used to write Russian?",
+   "answer": "Cyrillic",
+   "options": [
+    "Cyrillic",
+    "Latin",
+    "Greek",
+    "Arabic"
+   ]
+  },
+  {
+   "id": "c353",
+   "type": "choice",
+   "category": "Language",
+   "question": "What is the official language of Austria?",
+   "answer": "German",
+   "options": [
+    "German",
+    "Austrian",
+    "French",
+    "Hungarian"
+   ]
+  },
+  {
+   "id": "c354",
+   "type": "choice",
+   "category": "Space",
+   "question": "Which planet has the Great Red Spot?",
+   "answer": "Jupiter",
+   "options": [
+    "Jupiter",
+    "Mars",
+    "Saturn",
+    "Neptune"
+   ]
+  },
+  {
+   "id": "c355",
+   "type": "choice",
+   "category": "Space",
+   "question": "Who was the first human in space?",
+   "answer": "Yuri Gagarin",
+   "options": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "Alan Shepard",
+    "John Glenn"
+   ]
+  },
+  {
+   "id": "c356",
+   "type": "choice",
+   "category": "Space",
+   "question": "Which space telescope was launched in 1990?",
+   "answer": "Hubble",
+   "options": [
+    "Hubble",
+    "James Webb",
+    "Kepler",
+    "Spitzer"
+   ]
+  },
+  {
+   "id": "c357",
+   "type": "choice",
+   "category": "Space",
+   "question": "What is the largest moon of Saturn?",
+   "answer": "Titan",
+   "options": [
+    "Titan",
+    "Europa",
+    "Ganymede",
+    "Enceladus"
+   ]
+  },
+  {
+   "id": "c358",
+   "type": "choice",
+   "category": "Space",
+   "question": "Which body was reclassified as a dwarf planet in 2006?",
+   "answer": "Pluto",
+   "options": [
+    "Pluto",
+    "Ceres",
+    "Eris",
+    "Makemake"
+   ]
+  },
+  {
+   "id": "c359",
+   "type": "choice",
+   "category": "Space",
+   "question": "What is a named pattern of stars in the night sky called?",
+   "answer": "Constellation",
+   "options": [
+    "Constellation",
+    "Galaxy",
+    "Nebula",
+    "Comet"
+   ]
+  },
+  {
+   "id": "c360",
+   "type": "choice",
+   "category": "Space",
+   "question": "About how long does sunlight take to reach Earth?",
+   "answer": "8 minutes",
+   "options": [
+    "8 minutes",
+    "8 seconds",
+    "1 hour",
+    "1 day"
+   ]
+  },
+  {
+   "id": "c361",
+   "type": "choice",
+   "category": "Space",
+   "question": "Which Apollo mission first landed people on the Moon?",
+   "answer": "Apollo 11",
+   "options": [
+    "Apollo 11",
+    "Apollo 13",
+    "Apollo 8",
+    "Apollo 12"
+   ]
+  },
+  {
+   "id": "c362",
+   "type": "choice",
+   "category": "Space",
+   "question": "Phobos and Deimos are moons of which planet?",
+   "answer": "Mars",
+   "options": [
+    "Mars",
+    "Jupiter",
+    "Saturn",
+    "Neptune"
+   ]
+  },
+  {
+   "id": "c363",
+   "type": "choice",
+   "category": "Space",
+   "question": "What is the largest moon in the solar system?",
+   "answer": "Ganymede",
+   "options": [
+    "Ganymede",
+    "Titan",
+    "Callisto",
+    "The Moon"
+   ]
+  },
+  {
+   "id": "c364",
+   "type": "choice",
+   "category": "Space",
+   "question": "About how often does Halley's Comet return to Earth's skies?",
+   "answer": "Every 76 years",
+   "options": [
+    "Every 76 years",
+    "Every 50 years",
+    "Every 100 years",
+    "Every 25 years"
+   ]
+  },
+  {
+   "id": "c365",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "Which blood type is known as the universal donor?",
+   "answer": "O negative",
+   "options": [
+    "O negative",
+    "AB positive",
+    "A positive",
+    "B negative"
+   ]
+  },
+  {
+   "id": "c366",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "What is the smallest bone in the human body?",
+   "answer": "Stapes",
+   "options": [
+    "Stapes",
+    "Femur",
+    "Patella",
+    "Clavicle"
+   ]
+  },
+  {
+   "id": "c367",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "How many teeth does a typical adult have, including wisdom teeth?",
+   "answer": "32",
+   "options": [
+    "32",
+    "28",
+    "30",
+    "36"
+   ]
+  },
+  {
+   "id": "c368",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "Which colored part of the eye controls how much light enters?",
+   "answer": "Iris",
+   "options": [
+    "Iris",
+    "Retina",
+    "Cornea",
+    "Lens"
+   ]
+  },
+  {
+   "id": "c369",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "The cerebellum is part of which organ?",
+   "answer": "Brain",
+   "options": [
+    "Brain",
+    "Heart",
+    "Spine",
+    "Kidney"
+   ]
+  },
+  {
+   "id": "c370",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "What is the medical name for the kneecap?",
+   "answer": "Patella",
+   "options": [
+    "Patella",
+    "Tibia",
+    "Fibula",
+    "Scapula"
+   ]
+  },
+  {
+   "id": "c371",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "Which organs filter blood to make urine?",
+   "answer": "Kidneys",
+   "options": [
+    "Kidneys",
+    "Liver",
+    "Bladder",
+    "Spleen"
+   ]
+  },
+  {
+   "id": "c372",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "Which protein in red blood cells carries oxygen?",
+   "answer": "Hemoglobin",
+   "options": [
+    "Hemoglobin",
+    "Insulin",
+    "Keratin",
+    "Collagen"
+   ]
+  },
+  {
+   "id": "c373",
+   "type": "choice",
+   "category": "Human Body",
+   "question": "What is the largest muscle in the human body?",
+   "answer": "Gluteus maximus",
+   "options": [
+    "Gluteus maximus",
+    "Quadriceps",
+    "Biceps",
+    "Latissimus dorsi"
+   ]
+  },
+  {
+   "id": "c374",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is the square root of 144?",
+   "answer": "12",
+   "options": [
+    "12",
+    "14",
+    "11",
+    "16"
+   ]
+  },
+  {
+   "id": "c375",
+   "type": "choice",
+   "category": "Math",
+   "question": "How many sides does a hexagon have?",
+   "answer": "6",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "id": "c376",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is pi to two decimal places?",
+   "answer": "3.14",
+   "options": [
+    "3.14",
+    "3.16",
+    "3.12",
+    "3.41"
+   ]
+  },
+  {
+   "id": "c377",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is 15% of 200?",
+   "answer": "30",
+   "options": [
+    "30",
+    "15",
+    "20",
+    "35"
+   ]
+  },
+  {
+   "id": "c378",
+   "type": "choice",
+   "category": "Math",
+   "question": "How many degrees are in a right angle?",
+   "answer": "90",
+   "options": [
+    "90",
+    "180",
+    "45",
+    "360"
+   ]
+  },
+  {
+   "id": "c379",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is the only even prime number?",
+   "answer": "2",
+   "options": [
+    "2",
+    "0",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "id": "c380",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is 50 in Roman numerals?",
+   "answer": "L",
+   "options": [
+    "L",
+    "C",
+    "D",
+    "X"
+   ]
+  },
+  {
+   "id": "c381",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is 7 × 8?",
+   "answer": "56",
+   "options": [
+    "56",
+    "54",
+    "48",
+    "64"
+   ]
+  },
+  {
+   "id": "c382",
+   "type": "choice",
+   "category": "Math",
+   "question": "What do you call a triangle with three equal sides?",
+   "answer": "Equilateral",
+   "options": [
+    "Equilateral",
+    "Isosceles",
+    "Scalene",
+    "Right-angled"
+   ]
+  },
+  {
+   "id": "c383",
+   "type": "choice",
+   "category": "Math",
+   "question": "How many minutes are in a day?",
+   "answer": "1,440",
+   "options": [
+    "1,440",
+    "1,200",
+    "2,400",
+    "1,000"
+   ]
+  },
+  {
+   "id": "c384",
+   "type": "choice",
+   "category": "Math",
+   "question": "What do the angles inside a triangle add up to?",
+   "answer": "180°",
+   "options": [
+    "180°",
+    "360°",
+    "90°",
+    "270°"
+   ]
+  },
+  {
+   "id": "c385",
+   "type": "choice",
+   "category": "Math",
+   "question": "What is 2 to the power of 10?",
+   "answer": "1,024",
+   "options": [
+    "1,024",
+    "1,000",
+    "512",
+    "2,048"
+   ]
+  },
+  {
+   "id": "c386",
+   "type": "choice",
+   "category": "Math",
+   "question": "How many zeros are in one million?",
+   "answer": "6",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "id": "o001",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of France?",
+   "answer": "Paris",
+   "accept": []
+  },
+  {
+   "id": "o002",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Japan?",
+   "answer": "Tokyo",
+   "accept": []
+  },
+  {
+   "id": "o003",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Italy?",
+   "answer": "Rome",
+   "accept": [
+    "Roma"
+   ]
+  },
+  {
+   "id": "o004",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Germany?",
+   "answer": "Berlin",
+   "accept": []
+  },
+  {
+   "id": "o005",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Russia?",
+   "answer": "Moscow",
+   "accept": [
+    "Moskva"
+   ]
+  },
+  {
+   "id": "o006",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of China?",
+   "answer": "Beijing",
+   "accept": [
+    "Peking"
+   ]
+  },
+  {
+   "id": "o007",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of India?",
+   "answer": "New Delhi",
+   "accept": [
+    "Delhi"
+   ]
+  },
+  {
+   "id": "o008",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Ireland?",
+   "answer": "Dublin",
+   "accept": []
+  },
+  {
+   "id": "o009",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Greece?",
+   "answer": "Athens",
+   "accept": []
+  },
+  {
+   "id": "o010",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Mexico?",
+   "answer": "Mexico City",
+   "accept": []
+  },
+  {
+   "id": "o011",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Peru?",
+   "answer": "Lima",
+   "accept": []
+  },
+  {
+   "id": "o012",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Sweden?",
+   "answer": "Stockholm",
+   "accept": []
+  },
+  {
+   "id": "o013",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Poland?",
+   "answer": "Warsaw",
+   "accept": [
+    "Warszawa"
+   ]
+  },
+  {
+   "id": "o014",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Austria?",
+   "answer": "Vienna",
+   "accept": [
+    "Wien"
+   ]
+  },
+  {
+   "id": "o015",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of the Netherlands?",
+   "answer": "Amsterdam",
+   "accept": []
+  },
+  {
+   "id": "o016",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Cuba?",
+   "answer": "Havana",
+   "accept": [
+    "La Habana"
+   ]
+  },
+  {
+   "id": "o017",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Hungary?",
+   "answer": "Budapest",
+   "accept": []
+  },
+  {
+   "id": "o018",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Denmark?",
+   "answer": "Copenhagen",
+   "accept": []
+  },
+  {
+   "id": "o019",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Finland?",
+   "answer": "Helsinki",
+   "accept": []
+  },
+  {
+   "id": "o020",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Belgium?",
+   "answer": "Brussels",
+   "accept": [
+    "Bruxelles"
+   ]
+  },
+  {
+   "id": "o021",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the longest river in Africa?",
+   "answer": "Nile",
+   "accept": [
+    "River Nile",
+    "Nile River"
+   ]
+  },
+  {
+   "id": "o022",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the highest mountain on Earth above sea level?",
+   "answer": "Mount Everest",
+   "accept": [
+    "Everest",
+    "Mt Everest",
+    "Sagarmatha",
+    "Chomolungma"
+   ]
+  },
+  {
+   "id": "o023",
+   "type": "open",
+   "category": "Geography",
+   "question": "In which country is the Taj Mahal?",
+   "answer": "India",
+   "accept": []
+  },
+  {
+   "id": "o024",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which country has a red maple leaf on its flag?",
+   "answer": "Canada",
+   "accept": []
+  },
+  {
+   "id": "o025",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which US state is made up entirely of islands?",
+   "answer": "Hawaii",
+   "accept": []
+  },
+  {
+   "id": "o026",
+   "type": "open",
+   "category": "Geography",
+   "question": "On which continent are the Andes mountains?",
+   "answer": "South America",
+   "accept": []
+  },
+  {
+   "id": "o027",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the largest country in South America by area?",
+   "answer": "Brazil",
+   "accept": []
+  },
+  {
+   "id": "o028",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which Italian city is famous for its canals and gondolas?",
+   "answer": "Venice",
+   "accept": [
+    "Venezia"
+   ]
+  },
+  {
+   "id": "o029",
+   "type": "open",
+   "category": "Geography",
+   "question": "In which country is Machu Picchu?",
+   "answer": "Peru",
+   "accept": []
+  },
+  {
+   "id": "o030",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the largest continent by area?",
+   "answer": "Asia",
+   "accept": []
+  },
+  {
+   "id": "o031",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the coldest continent?",
+   "answer": "Antarctica",
+   "accept": []
+  },
+  {
+   "id": "o032",
+   "type": "open",
+   "category": "Geography",
+   "question": "In which country are the pyramids of Giza?",
+   "answer": "Egypt",
+   "accept": []
+  },
+  {
+   "id": "o033",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the imaginary line at 0° latitude called?",
+   "answer": "Equator",
+   "accept": [
+    "The Equator"
+   ]
+  },
+  {
+   "id": "o034",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which Scandinavian country is famous for its fjords and has Oslo as its capital?",
+   "answer": "Norway",
+   "accept": []
+  },
+  {
+   "id": "o035",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which ocean lies between Africa and Australia?",
+   "answer": "Indian Ocean",
+   "accept": [
+    "Indian"
+   ]
+  },
+  {
+   "id": "o036",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which US city is home to the Golden Gate Bridge?",
+   "answer": "San Francisco",
+   "accept": [
+    "SF"
+   ]
+  },
+  {
+   "id": "o037",
+   "type": "open",
+   "category": "Geography",
+   "question": "In which city is the Colosseum?",
+   "answer": "Rome",
+   "accept": [
+    "Roma"
+   ]
+  },
+  {
+   "id": "o038",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of Scotland?",
+   "answer": "Edinburgh",
+   "accept": []
+  },
+  {
+   "id": "o039",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which river flows through London?",
+   "answer": "Thames",
+   "accept": [
+    "River Thames"
+   ]
+  },
+  {
+   "id": "o040",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which country's flag is a red circle on a white background?",
+   "answer": "Japan",
+   "accept": []
+  },
+  {
+   "id": "o041",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the largest Australian state by area?",
+   "answer": "Western Australia",
+   "accept": [
+    "WA"
+   ]
+  },
+  {
+   "id": "o042",
+   "type": "open",
+   "category": "Geography",
+   "question": "What is the capital of the United Kingdom?",
+   "answer": "London",
+   "accept": []
+  },
+  {
+   "id": "o043",
+   "type": "open",
+   "category": "Geography",
+   "question": "Which country is home to the city of Rio de Janeiro?",
+   "answer": "Brazil",
+   "accept": []
+  },
+  {
+   "id": "o044",
+   "type": "open",
+   "category": "History",
+   "question": "Who was the 16th President of the United States?",
+   "answer": "Abraham Lincoln",
+   "accept": [
+    "Lincoln"
+   ]
+  },
+  {
+   "id": "o045",
+   "type": "open",
+   "category": "History",
+   "question": "Who built Europe's first movable-type printing press around 1440?",
+   "answer": "Johannes Gutenberg",
+   "accept": [
+    "Gutenberg"
+   ]
+  },
+  {
+   "id": "o046",
+   "type": "open",
+   "category": "History",
+   "question": "Which Mesoamerican civilization built Chichen Itza?",
+   "answer": "Maya",
+   "accept": [
+    "Mayans",
+    "Mayan",
+    "The Maya"
+   ]
+  },
+  {
+   "id": "o047",
+   "type": "open",
+   "category": "History",
+   "question": "In which country did the Industrial Revolution begin?",
+   "answer": "Great Britain",
+   "accept": [
+    "Britain",
+    "United Kingdom",
+    "UK",
+    "England"
+   ]
+  },
+  {
+   "id": "o048",
+   "type": "open",
+   "category": "History",
+   "question": "What was the name of the ship Charles Darwin sailed on?",
+   "answer": "HMS Beagle",
+   "accept": [
+    "Beagle",
+    "The Beagle"
+   ]
+  },
+  {
+   "id": "o049",
+   "type": "open",
+   "category": "History",
+   "question": "Which country was ruled by tsars until 1917?",
+   "answer": "Russia",
+   "accept": []
+  },
+  {
+   "id": "o050",
+   "type": "open",
+   "category": "History",
+   "question": "Which Greek philosopher tutored Alexander the Great?",
+   "answer": "Aristotle",
+   "accept": []
+  },
+  {
+   "id": "o051",
+   "type": "open",
+   "category": "History",
+   "question": "Which US President made the Louisiana Purchase in 1803?",
+   "answer": "Thomas Jefferson",
+   "accept": [
+    "Jefferson"
+   ]
+  },
+  {
+   "id": "o052",
+   "type": "open",
+   "category": "History",
+   "question": "Which English queen reigned when the Spanish Armada was defeated?",
+   "answer": "Elizabeth I",
+   "accept": [
+    "Elizabeth",
+    "Queen Elizabeth I",
+    "Elizabeth the First",
+    "Queen Elizabeth"
+   ]
+  },
+  {
+   "id": "o053",
+   "type": "open",
+   "category": "History",
+   "question": "In which city was the Declaration of Independence signed?",
+   "answer": "Philadelphia",
+   "accept": []
+  },
+  {
+   "id": "o054",
+   "type": "open",
+   "category": "History",
+   "question": "Which ancient wonder was said to be in Babylon?",
+   "answer": "Hanging Gardens",
+   "accept": [
+    "Hanging Gardens of Babylon",
+    "The Hanging Gardens"
+   ]
+  },
+  {
+   "id": "o055",
+   "type": "open",
+   "category": "History",
+   "question": "What was the first permanent English settlement in America, founded in 1607?",
+   "answer": "Jamestown",
+   "accept": []
+  },
+  {
+   "id": "o056",
+   "type": "open",
+   "category": "History",
+   "question": "Which Portuguese explorer first reached India by sea from Europe in 1498?",
+   "answer": "Vasco da Gama",
+   "accept": [
+    "da Gama"
+   ]
+  },
+  {
+   "id": "o057",
+   "type": "open",
+   "category": "History",
+   "question": "Which nurse was known as the Lady with the Lamp?",
+   "answer": "Florence Nightingale",
+   "accept": [
+    "Nightingale"
+   ]
+  },
+  {
+   "id": "o058",
+   "type": "open",
+   "category": "History",
+   "question": "Who led the first expedition to reach the South Pole?",
+   "answer": "Roald Amundsen",
+   "accept": [
+    "Amundsen"
+   ]
+  },
+  {
+   "id": "o059",
+   "type": "open",
+   "category": "History",
+   "question": "What name is given to the worldwide economic slump that began in 1929?",
+   "answer": "Great Depression",
+   "accept": [
+    "The Great Depression"
+   ]
+  },
+  {
+   "id": "o060",
+   "type": "open",
+   "category": "History",
+   "question": "Which Italian city did the Medici family rule?",
+   "answer": "Florence",
+   "accept": [
+    "Firenze"
+   ]
+  },
+  {
+   "id": "o061",
+   "type": "open",
+   "category": "History",
+   "question": "Who was South Africa's first president elected in a fully democratic election?",
+   "answer": "Nelson Mandela",
+   "accept": [
+    "Mandela"
+   ]
+  },
+  {
+   "id": "o062",
+   "type": "open",
+   "category": "History",
+   "question": "Who was the Roman general assassinated on the Ides of March, 44 BC?",
+   "answer": "Julius Caesar",
+   "accept": [
+    "Caesar"
+   ]
+  },
+  {
+   "id": "o063",
+   "type": "open",
+   "category": "History",
+   "question": "Which wall divided East and West Berlin?",
+   "answer": "Berlin Wall",
+   "accept": [
+    "The Berlin Wall"
+   ]
+  },
+  {
+   "id": "o064",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the chemical symbol for silver?",
+   "answer": "Ag",
+   "accept": []
+  },
+  {
+   "id": "o065",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the chemical symbol for potassium?",
+   "answer": "K",
+   "accept": []
+  },
+  {
+   "id": "o066",
+   "type": "open",
+   "category": "Science",
+   "question": "Which gas do humans need to breathe in to survive?",
+   "answer": "Oxygen",
+   "accept": [
+    "O2"
+   ]
+  },
+  {
+   "id": "o067",
+   "type": "open",
+   "category": "Science",
+   "question": "Which planet is second from the Sun?",
+   "answer": "Venus",
+   "accept": []
+  },
+  {
+   "id": "o068",
+   "type": "open",
+   "category": "Science",
+   "question": "What do we call animals that eat only plants?",
+   "answer": "Herbivores",
+   "accept": [
+    "Herbivore"
+   ]
+  },
+  {
+   "id": "o069",
+   "type": "open",
+   "category": "Science",
+   "question": "By what process do plants turn sunlight into food?",
+   "answer": "Photosynthesis",
+   "accept": []
+  },
+  {
+   "id": "o070",
+   "type": "open",
+   "category": "Science",
+   "question": "What force resists motion between two surfaces rubbing together?",
+   "answer": "Friction",
+   "accept": []
+  },
+  {
+   "id": "o071",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the unit of power, named after James Watt?",
+   "answer": "Watt",
+   "accept": [
+    "Watts",
+    "W"
+   ]
+  },
+  {
+   "id": "o072",
+   "type": "open",
+   "category": "Science",
+   "question": "What do bees collect from flowers to make honey?",
+   "answer": "Nectar",
+   "accept": []
+  },
+  {
+   "id": "o073",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the chemical symbol for carbon?",
+   "answer": "C",
+   "accept": []
+  },
+  {
+   "id": "o074",
+   "type": "open",
+   "category": "Science",
+   "question": "Which classic scale, named after its inventor, measures earthquake size?",
+   "answer": "Richter scale",
+   "accept": [
+    "Richter"
+   ]
+  },
+  {
+   "id": "o075",
+   "type": "open",
+   "category": "Science",
+   "question": "What instrument is used to see very small objects like cells?",
+   "answer": "Microscope",
+   "accept": []
+  },
+  {
+   "id": "o076",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the scientific study of weather called?",
+   "answer": "Meteorology",
+   "accept": []
+  },
+  {
+   "id": "o077",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the largest part of the human brain?",
+   "answer": "Cerebrum",
+   "accept": []
+  },
+  {
+   "id": "o078",
+   "type": "open",
+   "category": "Science",
+   "question": "What is a baby frog called?",
+   "answer": "Tadpole",
+   "accept": [
+    "Polliwog"
+   ]
+  },
+  {
+   "id": "o079",
+   "type": "open",
+   "category": "Science",
+   "question": "What word describes animals that are active at night?",
+   "answer": "Nocturnal",
+   "accept": []
+  },
+  {
+   "id": "o080",
+   "type": "open",
+   "category": "Science",
+   "question": "Which subatomic particle has a negative charge?",
+   "answer": "Electron",
+   "accept": []
+  },
+  {
+   "id": "o081",
+   "type": "open",
+   "category": "Science",
+   "question": "Which subatomic particle has a positive charge?",
+   "answer": "Proton",
+   "accept": []
+  },
+  {
+   "id": "o082",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the nearest large spiral galaxy to the Milky Way?",
+   "answer": "Andromeda",
+   "accept": [
+    "Andromeda Galaxy",
+    "M31"
+   ]
+  },
+  {
+   "id": "o083",
+   "type": "open",
+   "category": "Science",
+   "question": "Who discovered penicillin in 1928?",
+   "answer": "Alexander Fleming",
+   "accept": [
+    "Fleming"
+   ]
+  },
+  {
+   "id": "o084",
+   "type": "open",
+   "category": "Science",
+   "question": "Which lighter-than-air gas is used to fill party balloons?",
+   "answer": "Helium",
+   "accept": [
+    "He"
+   ]
+  },
+  {
+   "id": "o085",
+   "type": "open",
+   "category": "Science",
+   "question": "Which layer of the atmosphere absorbs most of the Sun's UV rays?",
+   "answer": "Ozone layer",
+   "accept": [
+    "Ozone"
+   ]
+  },
+  {
+   "id": "o086",
+   "type": "open",
+   "category": "Science",
+   "question": "How many legs does an insect have?",
+   "answer": "6",
+   "accept": [
+    "Six"
+   ]
+  },
+  {
+   "id": "o087",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the chemical symbol for helium?",
+   "answer": "He",
+   "accept": []
+  },
+  {
+   "id": "o088",
+   "type": "open",
+   "category": "Science",
+   "question": "What is the chemical symbol for lead?",
+   "answer": "Pb",
+   "accept": []
+  },
+  {
+   "id": "o089",
+   "type": "open",
+   "category": "Science",
+   "question": "What do we call a substance that speeds up a chemical reaction without being used up?",
+   "answer": "Catalyst",
+   "accept": []
+  },
+  {
+   "id": "o090",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a baby cat called?",
+   "answer": "Kitten",
+   "accept": []
+  },
+  {
+   "id": "o091",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a baby dog called?",
+   "answer": "Puppy",
+   "accept": [
+    "Pup"
+   ]
+  },
+  {
+   "id": "o092",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which animal is called the King of the Jungle?",
+   "answer": "Lion",
+   "accept": []
+  },
+  {
+   "id": "o093",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a group of wolves called?",
+   "answer": "Pack",
+   "accept": []
+  },
+  {
+   "id": "o094",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is the largest land animal?",
+   "answer": "African elephant",
+   "accept": [
+    "Elephant",
+    "African bush elephant",
+    "Bush elephant"
+   ]
+  },
+  {
+   "id": "o095",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which flightless black-and-white bird is an excellent swimmer?",
+   "answer": "Penguin",
+   "accept": []
+  },
+  {
+   "id": "o096",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which African animal is known for its black-and-white stripes?",
+   "answer": "Zebra",
+   "accept": []
+  },
+  {
+   "id": "o097",
+   "type": "open",
+   "category": "Nature",
+   "question": "What do you call a scientist who studies plants?",
+   "answer": "Botanist",
+   "accept": []
+  },
+  {
+   "id": "o098",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is the fastest bird when diving?",
+   "answer": "Peregrine falcon",
+   "accept": [
+    "Peregrine",
+    "Falcon"
+   ]
+  },
+  {
+   "id": "o099",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is an adult male chicken called?",
+   "answer": "Rooster",
+   "accept": [
+    "Cockerel",
+    "Cock"
+   ]
+  },
+  {
+   "id": "o100",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a young sheep called?",
+   "answer": "Lamb",
+   "accept": []
+  },
+  {
+   "id": "o101",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which animal is the logo of the WWF?",
+   "answer": "Giant panda",
+   "accept": [
+    "Panda"
+   ]
+  },
+  {
+   "id": "o102",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which flying insect glows at night?",
+   "answer": "Firefly",
+   "accept": [
+    "Fireflies",
+    "Lightning bug"
+   ]
+  },
+  {
+   "id": "o103",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which shelled sea creature is known for walking sideways?",
+   "answer": "Crab",
+   "accept": []
+  },
+  {
+   "id": "o104",
+   "type": "open",
+   "category": "Nature",
+   "question": "Which Australian marsupial feeds almost only on eucalyptus leaves?",
+   "answer": "Koala",
+   "accept": []
+  },
+  {
+   "id": "o105",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a baby horse called?",
+   "answer": "Foal",
+   "accept": [
+    "Colt",
+    "Filly"
+   ]
+  },
+  {
+   "id": "o106",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is a large group of fish swimming together called?",
+   "answer": "School",
+   "accept": [
+    "Shoal"
+   ]
+  },
+  {
+   "id": "o107",
+   "type": "open",
+   "category": "Nature",
+   "question": "What is the largest living species of lizard?",
+   "answer": "Komodo dragon",
+   "accept": [
+    "Komodo"
+   ]
+  },
+  {
+   "id": "o108",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Macbeth?",
+   "answer": "William Shakespeare",
+   "accept": [
+    "Shakespeare"
+   ]
+  },
+  {
+   "id": "o109",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Hobbit?",
+   "answer": "J. R. R. Tolkien",
+   "accept": [
+    "Tolkien",
+    "JRR Tolkien"
+   ]
+  },
+  {
+   "id": "o110",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who painted The Birth of Venus?",
+   "answer": "Sandro Botticelli",
+   "accept": [
+    "Botticelli"
+   ]
+  },
+  {
+   "id": "o111",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Oliver Twist?",
+   "answer": "Charles Dickens",
+   "accept": [
+    "Dickens"
+   ]
+  },
+  {
+   "id": "o112",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote The Adventures of Tom Sawyer?",
+   "answer": "Mark Twain",
+   "accept": [
+    "Twain",
+    "Samuel Clemens"
+   ]
+  },
+  {
+   "id": "o113",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Charlie and the Chocolate Factory?",
+   "answer": "Roald Dahl",
+   "accept": [
+    "Dahl"
+   ]
+  },
+  {
+   "id": "o114",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Little Women?",
+   "answer": "Louisa May Alcott",
+   "accept": [
+    "Alcott"
+   ]
+  },
+  {
+   "id": "o115",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Which author wrote The Cat in the Hat?",
+   "answer": "Dr. Seuss",
+   "accept": [
+    "Seuss",
+    "Theodor Geisel"
+   ]
+  },
+  {
+   "id": "o116",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "In which city is Michelangelo's statue of David displayed?",
+   "answer": "Florence",
+   "accept": [
+    "Firenze"
+   ]
+  },
+  {
+   "id": "o117",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Les Misérables?",
+   "answer": "Victor Hugo",
+   "accept": [
+    "Hugo"
+   ]
+  },
+  {
+   "id": "o118",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Which French Impressionist painted a famous series of Water Lilies?",
+   "answer": "Claude Monet",
+   "accept": [
+    "Monet"
+   ]
+  },
+  {
+   "id": "o119",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "What is the surname of Sherlock Holmes's friend and assistant John?",
+   "answer": "Watson",
+   "accept": [
+    "Dr Watson",
+    "John Watson"
+   ]
+  },
+  {
+   "id": "o120",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Peter Pan?",
+   "answer": "J. M. Barrie",
+   "accept": [
+    "Barrie",
+    "JM Barrie"
+   ]
+  },
+  {
+   "id": "o121",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Animal Farm?",
+   "answer": "George Orwell",
+   "accept": [
+    "Orwell"
+   ]
+  },
+  {
+   "id": "o122",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Which pop artist painted Campbell's Soup Cans?",
+   "answer": "Andy Warhol",
+   "accept": [
+    "Warhol"
+   ]
+  },
+  {
+   "id": "o123",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Dracula?",
+   "answer": "Bram Stoker",
+   "accept": [
+    "Stoker"
+   ]
+  },
+  {
+   "id": "o124",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "What is the name of the pirate captain in Peter Pan?",
+   "answer": "Captain Hook",
+   "accept": [
+    "Hook",
+    "James Hook"
+   ]
+  },
+  {
+   "id": "o125",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "Who wrote Moby-Dick?",
+   "answer": "Herman Melville",
+   "accept": [
+    "Melville"
+   ]
+  },
+  {
+   "id": "o126",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "In which museum is the Mona Lisa displayed?",
+   "answer": "Louvre",
+   "accept": [
+    "The Louvre",
+    "Louvre Museum"
+   ]
+  },
+  {
+   "id": "o127",
+   "type": "open",
+   "category": "Arts & Literature",
+   "question": "What is the name of the young boy wizard with a lightning-bolt scar?",
+   "answer": "Harry Potter",
+   "accept": [
+    "Harry"
+   ]
+  },
+  {
+   "id": "o128",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of Mickey Mouse's girlfriend?",
+   "answer": "Minnie Mouse",
+   "accept": [
+    "Minnie"
+   ]
+  },
+  {
+   "id": "o129",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of the lion cub hero of The Lion King?",
+   "answer": "Simba",
+   "accept": []
+  },
+  {
+   "id": "o130",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of Harry Potter's snowy owl?",
+   "answer": "Hedwig",
+   "accept": []
+  },
+  {
+   "id": "o131",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the first name of Batman's loyal butler?",
+   "answer": "Alfred",
+   "accept": [
+    "Alfred Pennyworth"
+   ]
+  },
+  {
+   "id": "o132",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "Which Disney princess has a pet tiger named Rajah?",
+   "answer": "Jasmine",
+   "accept": [
+    "Princess Jasmine"
+   ]
+  },
+  {
+   "id": "o133",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of the space ranger toy in Toy Story?",
+   "answer": "Buzz Lightyear",
+   "accept": [
+    "Buzz"
+   ]
+  },
+  {
+   "id": "o134",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of SpongeBob's starfish best friend?",
+   "answer": "Patrick",
+   "accept": [
+    "Patrick Star"
+   ]
+  },
+  {
+   "id": "o135",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the fictional African nation in Black Panther?",
+   "answer": "Wakanda",
+   "accept": []
+  },
+  {
+   "id": "o136",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "Which Marvel hero wields the hammer Mjölnir?",
+   "answer": "Thor",
+   "accept": []
+  },
+  {
+   "id": "o137",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "In The Legend of Zelda games, what is the name of the hero you play as?",
+   "answer": "Link",
+   "accept": []
+  },
+  {
+   "id": "o138",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "Which cartoon character lives in a pineapple under the sea?",
+   "answer": "SpongeBob SquarePants",
+   "accept": [
+    "SpongeBob",
+    "Spongebob Squarepants"
+   ]
+  },
+  {
+   "id": "o139",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of the forgetful blue tang in Finding Nemo?",
+   "answer": "Dory",
+   "accept": []
+  },
+  {
+   "id": "o140",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of Dorothy's dog in The Wizard of Oz?",
+   "answer": "Toto",
+   "accept": []
+  },
+  {
+   "id": "o141",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "In which film series does Captain Jack Sparrow appear?",
+   "answer": "Pirates of the Caribbean",
+   "accept": []
+  },
+  {
+   "id": "o142",
+   "type": "open",
+   "category": "Entertainment",
+   "question": "What is the name of Sega's fast blue hedgehog?",
+   "answer": "Sonic",
+   "accept": [
+    "Sonic the Hedgehog"
+   ]
+  },
+  {
+   "id": "o143",
+   "type": "open",
+   "category": "Music",
+   "question": "Who composed the Fifth Symphony with the famous da-da-da-DUM opening?",
+   "answer": "Ludwig van Beethoven",
+   "accept": [
+    "Beethoven"
+   ]
+  },
+  {
+   "id": "o144",
+   "type": "open",
+   "category": "Music",
+   "question": "Which singer is known as the Queen of Pop?",
+   "answer": "Madonna",
+   "accept": []
+  },
+  {
+   "id": "o145",
+   "type": "open",
+   "category": "Music",
+   "question": "Which instrument has 88 black and white keys?",
+   "answer": "Piano",
+   "accept": [
+    "Pianoforte"
+   ]
+  },
+  {
+   "id": "o146",
+   "type": "open",
+   "category": "Music",
+   "question": "How many lines are on a standard musical staff?",
+   "answer": "5",
+   "accept": [
+    "Five"
+   ]
+  },
+  {
+   "id": "o147",
+   "type": "open",
+   "category": "Music",
+   "question": "John Lennon and Paul McCartney were members of which band?",
+   "answer": "The Beatles",
+   "accept": [
+    "Beatles"
+   ]
+  },
+  {
+   "id": "o148",
+   "type": "open",
+   "category": "Music",
+   "question": "Which Andrew Lloyd Webber musical is about a masked figure living under the Paris opera house?",
+   "answer": "The Phantom of the Opera",
+   "accept": [
+    "Phantom of the Opera",
+    "Phantom"
+   ]
+  },
+  {
+   "id": "o149",
+   "type": "open",
+   "category": "Music",
+   "question": "Which composer wrote Eine kleine Nachtmusik?",
+   "answer": "Wolfgang Amadeus Mozart",
+   "accept": [
+    "Mozart"
+   ]
+  },
+  {
+   "id": "o150",
+   "type": "open",
+   "category": "Music",
+   "question": "Which string instrument is Yo-Yo Ma famous for playing?",
+   "answer": "Cello",
+   "accept": [
+    "Violoncello"
+   ]
+  },
+  {
+   "id": "o151",
+   "type": "open",
+   "category": "Music",
+   "question": "What Italian musical term means \"very loud\"?",
+   "answer": "Fortissimo",
+   "accept": [
+    "ff"
+   ]
+  },
+  {
+   "id": "o152",
+   "type": "open",
+   "category": "Sports",
+   "question": "In which sport do players hit home runs?",
+   "answer": "Baseball",
+   "accept": [
+    "Softball"
+   ]
+  },
+  {
+   "id": "o153",
+   "type": "open",
+   "category": "Sports",
+   "question": "Which sport's championship game is the Super Bowl?",
+   "answer": "American football",
+   "accept": [
+    "Football",
+    "NFL"
+   ]
+  },
+  {
+   "id": "o154",
+   "type": "open",
+   "category": "Sports",
+   "question": "In which country did the ancient Olympic Games begin?",
+   "answer": "Greece",
+   "accept": []
+  },
+  {
+   "id": "o155",
+   "type": "open",
+   "category": "Sports",
+   "question": "How many players per team are on a volleyball court at once?",
+   "answer": "6",
+   "accept": [
+    "Six"
+   ]
+  },
+  {
+   "id": "o156",
+   "type": "open",
+   "category": "Sports",
+   "question": "In golf, what is a score of one under par on a hole called?",
+   "answer": "Birdie",
+   "accept": []
+  },
+  {
+   "id": "o157",
+   "type": "open",
+   "category": "Sports",
+   "question": "In golf, what is a score of two under par on a hole called?",
+   "answer": "Eagle",
+   "accept": []
+  },
+  {
+   "id": "o158",
+   "type": "open",
+   "category": "Sports",
+   "question": "In which sport do players score strikes and spares?",
+   "answer": "Bowling",
+   "accept": [
+    "Ten-pin bowling",
+    "Tenpin bowling",
+    "Ten pin bowling"
+   ]
+  },
+  {
+   "id": "o159",
+   "type": "open",
+   "category": "Sports",
+   "question": "The Ryder Cup is contested in which sport?",
+   "answer": "Golf",
+   "accept": []
+  },
+  {
+   "id": "o160",
+   "type": "open",
+   "category": "Sports",
+   "question": "How many points is a basketball shot from beyond the arc worth?",
+   "answer": "3",
+   "accept": [
+    "Three"
+   ]
+  },
+  {
+   "id": "o161",
+   "type": "open",
+   "category": "Sports",
+   "question": "In which game does \"checkmate\" end the match?",
+   "answer": "Chess",
+   "accept": []
+  },
+  {
+   "id": "o162",
+   "type": "open",
+   "category": "Sports",
+   "question": "In which sport would you compete in the Davis Cup?",
+   "answer": "Tennis",
+   "accept": []
+  },
+  {
+   "id": "o163",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Japanese sake is brewed from which grain?",
+   "answer": "Rice",
+   "accept": []
+  },
+  {
+   "id": "o164",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "In which country did pizza originate?",
+   "answer": "Italy",
+   "accept": []
+  },
+  {
+   "id": "o165",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "What is a dried grape called?",
+   "answer": "Raisin",
+   "accept": [
+    "Raisins",
+    "Sultana"
+   ]
+  },
+  {
+   "id": "o166",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Traditional cider is made from which fruit?",
+   "answer": "Apple",
+   "accept": [
+    "Apples"
+   ]
+  },
+  {
+   "id": "o167",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "French fries are made from which vegetable?",
+   "answer": "Potato",
+   "accept": [
+    "Potatoes"
+   ]
+  },
+  {
+   "id": "o168",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Which country is famous for maple syrup?",
+   "answer": "Canada",
+   "accept": []
+  },
+  {
+   "id": "o169",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Chocolate is made from the beans of which plant?",
+   "answer": "Cacao",
+   "accept": [
+    "Cocoa",
+    "Cocoa beans",
+    "Cacao beans",
+    "Cacao tree"
+   ]
+  },
+  {
+   "id": "o170",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Which vegetable makes people's eyes water when they chop it?",
+   "answer": "Onion",
+   "accept": [
+    "Onions"
+   ]
+  },
+  {
+   "id": "o171",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "What spirit is the base of a mojito?",
+   "answer": "Rum",
+   "accept": [
+    "White rum"
+   ]
+  },
+  {
+   "id": "o172",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "Brie and Camembert are types of what?",
+   "answer": "Cheese",
+   "accept": []
+  },
+  {
+   "id": "o173",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "A sommelier is an expert in which drink?",
+   "answer": "Wine",
+   "accept": []
+  },
+  {
+   "id": "o174",
+   "type": "open",
+   "category": "Food & Drink",
+   "question": "What is the main ingredient of a traditional omelette?",
+   "answer": "Eggs",
+   "accept": [
+    "Egg"
+   ]
+  },
+  {
+   "id": "o175",
+   "type": "open",
+   "category": "Technology",
+   "question": "Which company makes the iPhone?",
+   "answer": "Apple",
+   "accept": []
+  },
+  {
+   "id": "o176",
+   "type": "open",
+   "category": "Technology",
+   "question": "What does RAM stand for?",
+   "answer": "Random Access Memory",
+   "accept": []
+  },
+  {
+   "id": "o177",
+   "type": "open",
+   "category": "Technology",
+   "question": "What does the \"e\" in email stand for?",
+   "answer": "Electronic",
+   "accept": []
+  },
+  {
+   "id": "o178",
+   "type": "open",
+   "category": "Technology",
+   "question": "Which company makes the Galaxy line of smartphones?",
+   "answer": "Samsung",
+   "accept": []
+  },
+  {
+   "id": "o179",
+   "type": "open",
+   "category": "Technology",
+   "question": "What is the number 2 written in binary?",
+   "answer": "10",
+   "accept": []
+  },
+  {
+   "id": "o180",
+   "type": "open",
+   "category": "Technology",
+   "question": "What is the name of Amazon's voice assistant?",
+   "answer": "Alexa",
+   "accept": []
+  },
+  {
+   "id": "o181",
+   "type": "open",
+   "category": "Technology",
+   "question": "Who co-founded Apple with Steve Wozniak?",
+   "answer": "Steve Jobs",
+   "accept": [
+    "Jobs"
+   ]
+  },
+  {
+   "id": "o182",
+   "type": "open",
+   "category": "Mythology",
+   "question": "Who is the Greek god of the underworld?",
+   "answer": "Hades",
+   "accept": []
+  },
+  {
+   "id": "o183",
+   "type": "open",
+   "category": "Mythology",
+   "question": "Who is the Roman goddess of love?",
+   "answer": "Venus",
+   "accept": []
+  },
+  {
+   "id": "o184",
+   "type": "open",
+   "category": "Mythology",
+   "question": "Who is the chief god in Norse mythology?",
+   "answer": "Odin",
+   "accept": [
+    "Woden",
+    "Wotan"
+   ]
+  },
+  {
+   "id": "o185",
+   "type": "open",
+   "category": "Mythology",
+   "question": "What is the name of the winged horse of Greek myth?",
+   "answer": "Pegasus",
+   "accept": []
+  },
+  {
+   "id": "o186",
+   "type": "open",
+   "category": "Mythology",
+   "question": "Which Greek warrior could only be wounded in his heel?",
+   "answer": "Achilles",
+   "accept": []
+  },
+  {
+   "id": "o187",
+   "type": "open",
+   "category": "Mythology",
+   "question": "What half-man, half-bull monster lived in the Labyrinth?",
+   "answer": "Minotaur",
+   "accept": [
+    "The Minotaur"
+   ]
+  },
+  {
+   "id": "o188",
+   "type": "open",
+   "category": "Mythology",
+   "question": "In Greek myth, who opened a jar that released evils into the world?",
+   "answer": "Pandora",
+   "accept": []
+  },
+  {
+   "id": "o189",
+   "type": "open",
+   "category": "Mythology",
+   "question": "Who is the Egyptian sun god?",
+   "answer": "Ra",
+   "accept": [
+    "Re"
+   ]
+  },
+  {
+   "id": "o190",
+   "type": "open",
+   "category": "Language",
+   "question": "How do you say \"thank you\" in Spanish?",
+   "answer": "Gracias",
+   "accept": []
+  },
+  {
+   "id": "o191",
+   "type": "open",
+   "category": "Language",
+   "question": "What informal Italian word means both hello and goodbye?",
+   "answer": "Ciao",
+   "accept": []
+  },
+  {
+   "id": "o192",
+   "type": "open",
+   "category": "Language",
+   "question": "How do you say \"thank you\" in Japanese?",
+   "answer": "Arigato",
+   "accept": [
+    "Arigatou",
+    "Arigatō",
+    "Arigato gozaimasu"
+   ]
+  },
+  {
+   "id": "o193",
+   "type": "open",
+   "category": "Language",
+   "question": "What is the German word for \"dog\"?",
+   "answer": "Hund",
+   "accept": []
+  },
+  {
+   "id": "o194",
+   "type": "open",
+   "category": "Language",
+   "question": "What is a word formed from initial letters, like NASA, called?",
+   "answer": "Acronym",
+   "accept": []
+  },
+  {
+   "id": "o195",
+   "type": "open",
+   "category": "Language",
+   "question": "What is the plural of \"child\"?",
+   "answer": "Children",
+   "accept": []
+  },
+  {
+   "id": "o196",
+   "type": "open",
+   "category": "Language",
+   "question": "What is the French word for \"cat\"?",
+   "answer": "Chat",
+   "accept": []
+  },
+  {
+   "id": "o197",
+   "type": "open",
+   "category": "Space",
+   "question": "Which star is the closest to Earth after the Sun?",
+   "answer": "Proxima Centauri",
+   "accept": [
+    "Proxima"
+   ]
+  },
+  {
+   "id": "o198",
+   "type": "open",
+   "category": "Space",
+   "question": "What is the name of Earth's only natural satellite?",
+   "answer": "The Moon",
+   "accept": [
+    "Moon",
+    "Luna"
+   ]
+  },
+  {
+   "id": "o199",
+   "type": "open",
+   "category": "Space",
+   "question": "Which planet is farthest from the Sun?",
+   "answer": "Neptune",
+   "accept": []
+  },
+  {
+   "id": "o200",
+   "type": "open",
+   "category": "Space",
+   "question": "What is a space rock that survives the fall to Earth's surface called?",
+   "answer": "Meteorite",
+   "accept": []
+  },
+  {
+   "id": "o201",
+   "type": "open",
+   "category": "Space",
+   "question": "What is the name of the US space agency?",
+   "answer": "NASA",
+   "accept": []
+  },
+  {
+   "id": "o202",
+   "type": "open",
+   "category": "Space",
+   "question": "Who was the first American woman in space?",
+   "answer": "Sally Ride",
+   "accept": [
+    "Ride"
+   ]
+  },
+  {
+   "id": "o203",
+   "type": "open",
+   "category": "Space",
+   "question": "What shape is the Milky Way galaxy?",
+   "answer": "Spiral",
+   "accept": [
+    "Barred spiral"
+   ]
+  },
+  {
+   "id": "o204",
+   "type": "open",
+   "category": "Human Body",
+   "question": "Which organs do humans use to breathe?",
+   "answer": "Lungs",
+   "accept": [
+    "Lung"
+   ]
+  },
+  {
+   "id": "o205",
+   "type": "open",
+   "category": "Human Body",
+   "question": "What is the hard outer layer of a tooth called?",
+   "answer": "Enamel",
+   "accept": [
+    "Tooth enamel"
+   ]
+  },
+  {
+   "id": "o206",
+   "type": "open",
+   "category": "Human Body",
+   "question": "How many lungs does a human have?",
+   "answer": "2",
+   "accept": [
+    "Two"
+   ]
+  },
+  {
+   "id": "o207",
+   "type": "open",
+   "category": "Human Body",
+   "question": "What is the largest internal organ of the human body?",
+   "answer": "Liver",
+   "accept": []
+  },
+  {
+   "id": "o208",
+   "type": "open",
+   "category": "Human Body",
+   "question": "Which sense do taste buds give us?",
+   "answer": "Taste",
+   "accept": []
+  },
+  {
+   "id": "o209",
+   "type": "open",
+   "category": "Human Body",
+   "question": "What is the common name for the clavicle?",
+   "answer": "Collarbone",
+   "accept": [
+    "Collar bone"
+   ]
+  },
+  {
+   "id": "o210",
+   "type": "open",
+   "category": "Human Body",
+   "question": "What is the common name for the patella?",
+   "answer": "Kneecap",
+   "accept": [
+    "Knee cap"
+   ]
+  },
+  {
+   "id": "o211",
+   "type": "open",
+   "category": "Math",
+   "question": "What is 9 × 9?",
+   "answer": "81",
+   "accept": [
+    "Eighty-one"
+   ]
+  },
+  {
+   "id": "o212",
+   "type": "open",
+   "category": "Math",
+   "question": "What is 100 divided by 4?",
+   "answer": "25",
+   "accept": [
+    "Twenty-five"
+   ]
+  },
+  {
+   "id": "o213",
+   "type": "open",
+   "category": "Math",
+   "question": "How many sides does an octagon have?",
+   "answer": "8",
+   "accept": [
+    "Eight"
+   ]
+  },
+  {
+   "id": "o214",
+   "type": "open",
+   "category": "Math",
+   "question": "What number does the Roman numeral X stand for?",
+   "answer": "10",
+   "accept": [
+    "Ten"
+   ]
+  },
+  {
+   "id": "o215",
+   "type": "open",
+   "category": "Math",
+   "question": "How many degrees are in a full circle?",
+   "answer": "360",
+   "accept": []
+  },
+  {
+   "id": "o216",
+   "type": "open",
+   "category": "Math",
+   "question": "What is 12 squared?",
+   "answer": "144",
+   "accept": []
+  },
+  {
+   "id": "o217",
+   "type": "open",
+   "category": "Math",
+   "question": "What is a ten-sided polygon called?",
+   "answer": "Decagon",
+   "accept": []
+  },
+  {
+   "id": "o218",
+   "type": "open",
+   "category": "Math",
+   "question": "How many seconds are in an hour?",
+   "answer": "3600",
+   "accept": []
+  },
+  {
+   "id": "o219",
+   "type": "open",
+   "category": "Math",
+   "question": "What is the next prime number after 7?",
+   "answer": "11",
+   "accept": [
+    "Eleven"
+   ]
+  },
+  {
+   "id": "o220",
+   "type": "open",
+   "category": "Math",
+   "question": "What is the longest side of a right triangle called?",
+   "answer": "Hypotenuse",
+   "accept": []
+  },
+  {
+   "id": "o221",
+   "type": "open",
+   "category": "Math",
+   "question": "How many centimeters are in a meter?",
+   "answer": "100",
+   "accept": [
+    "One hundred"
+   ]
+  },
+  {
+   "id": "o222",
+   "type": "open",
+   "category": "Math",
+   "question": "What is half of 250?",
+   "answer": "125",
+   "accept": []
+  }
+ ]
+}

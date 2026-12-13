@@ -1,0 +1,226 @@
+const { pickMatchQuestions } = require('./questions');
+const { isCorrect } = require('../shared/answer');
+
+const TIMING = {
+  countdownMs: 3000,
+  choiceMs: 10000,
+  openMs: 20000,
+  revealMs: 3500,
+  graceMs: 400, // allows for network delay on last-second answers
+};
+if (process.env.BRAINY_FAST) { // used by the automated tests
+  Object.assign(TIMING, { countdownMs: 100, revealMs: 100, choiceMs: 1500, openMs: 1500 });
+}
+const BASE_POINTS = 100;
+const SPEED_BONUS = 50;
+
+const rooms = new Map(); // code -> Room
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function newCode() {
+  let code;
+  do {
+    code = Array.from({ length: 6 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+  } while (rooms.has(code));
+  return code;
+}
+
+function cleanName(name) {
+  const n = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  return n || 'Player';
+}
+
+class Room {
+  constructor(io, mode) {
+    this.io = io;
+    this.mode = mode; // 'private' | 'online'
+    this.code = newCode();
+    this.players = []; // { id, name, isHost, socket, score, correct }
+    this.status = 'lobby'; // lobby | countdown | playing | over | closed
+    this.usedIds = new Set();
+    this.rematchVotes = new Set();
+    this.timer = null;
+    rooms.set(this.code, this);
+  }
+
+  get channel() { return 'room:' + this.code; }
+
+  addPlayer(socket, name, isHost = false) {
+    const player = { id: socket.id, name: cleanName(name), isHost, socket, score: 0, correct: 0 };
+    this.players.push(player);
+    socket.join(this.channel);
+    socket.data.roomCode = this.code;
+    this.broadcastState();
+    return player;
+  }
+
+  opponentOf(id) { return this.players.find((p) => p.id !== id); }
+
+  publicPlayers() {
+    return this.players.map((p) => ({ id: p.id, name: p.name, isHost: p.isHost, score: p.score, correct: p.correct }));
+  }
+
+  broadcastState() {
+    this.io.to(this.channel).emit('room:state', {
+      code: this.code,
+      mode: this.mode,
+      status: this.status,
+      players: this.publicPlayers(),
+      rematchVotes: [...this.rematchVotes],
+    });
+  }
+
+  clearTimer() { if (this.timer) { clearTimeout(this.timer); this.timer = null; } }
+
+  startGame() {
+    if (this.players.length !== 2) return false;
+    this.clearTimer();
+    this.questions = pickMatchQuestions(this.usedIds);
+    this.index = -1;
+    this.rematchVotes.clear();
+    this.history = [];
+    for (const p of this.players) { p.score = 0; p.correct = 0; }
+    this.status = 'countdown';
+    this.broadcastState();
+    this.io.to(this.channel).emit('game:countdown', { ms: TIMING.countdownMs });
+    this.timer = setTimeout(() => this.nextQuestion(), TIMING.countdownMs);
+    return true;
+  }
+
+  nextQuestion() {
+    this.clearTimer();
+    this.index += 1;
+    if (this.index >= this.questions.length) return this.finish();
+    this.status = 'playing';
+    const q = this.questions[this.index];
+    const durationMs = q.type === 'choice' ? TIMING.choiceMs : TIMING.openMs;
+    this.current = { q, durationMs, startedAt: Date.now(), answers: new Map() };
+    // Never send the correct answer before the reveal.
+    this.io.to(this.channel).emit('game:question', {
+      index: this.index,
+      total: this.questions.length,
+      type: q.type,
+      category: q.category,
+      question: q.question,
+      options: q.type === 'choice' ? q.options : undefined,
+      durationMs,
+    });
+    this.timer = setTimeout(() => this.reveal(), durationMs + TIMING.graceMs);
+  }
+
+  submitAnswer(playerId, payload) {
+    if (this.status !== 'playing' || !this.current) return;
+    if (!payload || payload.index !== this.index) return;
+    if (this.current.answers.has(playerId)) return; // answers are final
+    const { q, durationMs, startedAt } = this.current;
+    const elapsed = Date.now() - startedAt;
+    if (elapsed > durationMs + TIMING.graceMs) return;
+
+    let correct = false;
+    let shown;
+    if (q.type === 'choice') {
+      const choice = Number(payload.answer);
+      if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) return;
+      correct = choice === q.correctIndex;
+      shown = q.options[choice];
+      this.current.answers.set(playerId, { choice, shown, correct, elapsed });
+    } else {
+      shown = String(payload.answer || '').slice(0, 80).trim();
+      correct = isCorrect(shown, q);
+      this.current.answers.set(playerId, { shown, correct, elapsed });
+    }
+    const remaining = Math.max(0, durationMs - elapsed) / durationMs;
+    this.current.answers.get(playerId).points = correct ? BASE_POINTS + Math.round(SPEED_BONUS * remaining) : 0;
+
+    this.io.to(this.channel).emit('game:answered', { playerId });
+    if (this.current.answers.size >= this.players.length) {
+      this.clearTimer();
+      this.timer = setTimeout(() => this.reveal(), 300);
+    }
+  }
+
+  reveal() {
+    this.clearTimer();
+    if (!this.current) return;
+    const { q, answers } = this.current;
+    const results = {};
+    for (const p of this.players) {
+      const a = answers.get(p.id);
+      const points = a ? a.points : 0;
+      p.score += points;
+      if (a && a.correct) p.correct += 1;
+      results[p.id] = { answer: a ? a.shown : null, choice: a ? a.choice : null, correct: !!(a && a.correct), points };
+    }
+    this.history.push({ question: q.question, answer: q.answer, results });
+    this.io.to(this.channel).emit('game:reveal', {
+      index: this.index,
+      answer: q.answer,
+      correctIndex: q.type === 'choice' ? q.correctIndex : undefined,
+      results,
+      players: this.publicPlayers(),
+    });
+    this.current = null;
+    this.timer = setTimeout(() => this.nextQuestion(), TIMING.revealMs);
+  }
+
+  finish(forfeitBy = null) {
+    this.clearTimer();
+    this.current = null;
+    this.status = 'over';
+    let winnerId = null;
+    if (forfeitBy) {
+      const other = this.opponentOf(forfeitBy);
+      winnerId = other ? other.id : null;
+    } else {
+      const [a, b] = this.players;
+      if (a.score !== b.score) winnerId = a.score > b.score ? a.id : b.id;
+      else if (a.correct !== b.correct) winnerId = a.correct > b.correct ? a.id : b.id;
+    }
+    this.io.to(this.channel).emit('game:over', {
+      winnerId,
+      forfeit: !!forfeitBy,
+      players: this.publicPlayers(),
+    });
+    this.broadcastState();
+  }
+
+  voteRematch(playerId) {
+    if (this.status !== 'over' || this.players.length !== 2) return;
+    this.rematchVotes.add(playerId);
+    this.broadcastState();
+    if (this.rematchVotes.size === 2) this.startGame();
+  }
+
+  removePlayer(playerId, reason = 'left') {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player) return;
+    player.socket.leave(this.channel);
+    player.socket.data.roomCode = null;
+
+    if (this.status === 'countdown' || this.status === 'playing') {
+      this.finish(playerId); // opponent wins by forfeit
+    }
+    this.players = this.players.filter((p) => p.id !== playerId);
+    this.rematchVotes.delete(playerId);
+
+    if (this.status === 'lobby' && player.isHost) {
+      this.io.to(this.channel).emit('room:closed', { reason: 'The host closed the lobby.' });
+      return this.close();
+    }
+    if (this.players.length === 0) return this.close();
+    if (this.status === 'over') {
+      this.io.to(this.channel).emit('opponent:left', { name: player.name, reason });
+    }
+    this.broadcastState();
+  }
+
+  close() {
+    this.clearTimer();
+    this.status = 'closed';
+    for (const p of this.players) { p.socket.leave(this.channel); p.socket.data.roomCode = null; }
+    this.players = [];
+    rooms.delete(this.code);
+  }
+}
+
+module.exports = { Room, rooms, cleanName, TIMING };

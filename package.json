@@ -1,0 +1,19 @@
+{
+  "name": "brainy",
+  "version": "1.0.0",
+  "description": "Brainy - live 1v1 general knowledge trivia with daily training",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/answer.test.js && node test/match.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "license": "MIT"
+}
