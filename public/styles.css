@@ -138,6 +138,8 @@ input:focus { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink)
 @keyframes bump { 40% { transform: scale(1.45) rotate(-6deg); } }
 .lock { font-size: 14px; font-weight: 700; color: var(--paper); background: var(--ink); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; opacity: 0; transform: scale(.3); transition: .2s cubic-bezier(.3, 1.8, .5, 1); flex: none; }
 .lock.on { opacity: 1; transform: scale(1); }
+.sb-player.away { border-style: dashed; opacity: .55; }
+.sb-player.away .sb-name::after { content: ' (away)'; }
 .sb-mid { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 18px; text-align: center; border: var(--line); border-radius: 12px; padding: 4px 10px; background: var(--paper); }
 
 .timer { position: relative; height: 20px; border-radius: 99px; border: var(--line); background: var(--paper); margin: 30px 0 18px; overflow: visible; }

@@ -1,7 +1,18 @@
 /* Brainy client */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const socket = io();
+  // A per-tab session id lets the server recognise us after the connection drops
+  // (switching apps to send the invite, phone locking, flaky network).
+  const MY_ID = (() => {
+    let id = null;
+    try { id = sessionStorage.getItem('brainy.sid'); } catch {}
+    if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, '');
+      try { sessionStorage.setItem('brainy.sid', id); } catch {}
+    }
+    return id;
+  })();
+  const socket = io({ auth: { sessionId: MY_ID } });
   const KEYS = ['A', 'B', 'C', 'D'];
 
   const S = {
@@ -36,8 +47,8 @@
     const a = el('div', 'avatar' + (alt ? ' alt' : ''), (name || '?').trim().charAt(0).toUpperCase() || '?');
     return a;
   }
-  const me = () => S.room && S.room.players.find((p) => p.id === socket.id);
-  const opp = () => S.room && S.room.players.find((p) => p.id !== socket.id);
+  const me = () => S.room && S.room.players.find((p) => p.id === MY_ID);
+  const opp = () => S.room && S.room.players.find((p) => p.id !== MY_ID);
 
   function getName(inputId = 'name-input') {
     const input = $(inputId);
@@ -129,20 +140,28 @@
     $('invite-link').value = `${location.origin}/join/${r.code}`;
     const list = $('lobby-players'); list.textContent = '';
     r.players.forEach((p, i) => {
-      const li = el('li'); li.append(avatar(p.name, i === 1), el('span', null, p.name + (p.id === socket.id ? ' (you)' : '')));
+      const li = el('li'); li.append(avatar(p.name, i === 1), el('span', null, p.name + (p.id === MY_ID ? ' (you)' : '') + (p.connected === false ? ' (away…)' : '')));
       if (p.isHost) li.append(el('span', 'tag', 'Host'));
       list.append(li);
     });
     if (r.players.length < 2) list.append(el('li', 'empty', 'Waiting for your friend to join…'));
     const play = $('btn-play');
     if (isHost) {
-      play.disabled = r.players.length < 2;
-      play.textContent = r.players.length < 2 ? 'Waiting for friend…' : 'Play!';
-      $('lobby-hint').textContent = r.players.length < 2 ? 'The Play button unlocks once your friend joins.' : 'Everyone\'s here. Start when ready!';
+      const away = r.players.find((p) => p.connected === false && p.id !== MY_ID);
+      play.disabled = r.players.length < 2 || !!away;
+      play.textContent = r.players.length < 2 ? 'Waiting for friend…' : away ? `Waiting for ${away.name} to come back…` : 'Play!';
+      $('lobby-hint').textContent = r.players.length < 2 ? 'It\'s fine to switch apps to send the link. Your lobby stays open for 10 minutes.' : 'Everyone\'s here. Start when ready!';
     } else {
       play.disabled = true; play.textContent = 'Waiting for host to start…';
       $('lobby-hint').textContent = '';
     }
+  }
+  if (navigator.share) {
+    $('btn-share').hidden = false;
+    $('btn-share').addEventListener('click', () => {
+      // The share sheet opens on top of Brainy, so the lobby stays connected.
+      navigator.share({ title: 'Brainy', text: 'Think you can beat me at Brainy? Join my trivia game:', url: $('invite-link').value }).catch(() => {});
+    });
   }
   $('btn-copy').addEventListener('click', async () => {
     const link = $('invite-link').value;
@@ -156,7 +175,11 @@
   // ---------- socket events ----------
   socket.on('room:state', (state) => {
     S.room = state;
-    if (state.status === 'lobby') renderLobby();
+    if (state.status === 'lobby') {
+      // e.g. the browser reloaded the tab while we were in another app
+      if (!$('screen-lobby').classList.contains('active')) show('lobby');
+      renderLobby();
+    }
     if (state.status === 'over') renderRematch();
     updateScoreboard();
   });
@@ -186,6 +209,8 @@
 
   socket.on('game:question', (q) => {
     $('countdown').hidden = true;
+    if (!$('screen-game').classList.contains('active')) { S.inMatch = true; show('game'); setupScoreboard(); updateScoreboard(); }
+    q.durationMs = Math.max(1, q.durationMs);
     S.q = q; S.answered = false; S.myChoice = null;
     $('sb-me-lock').classList.remove('on'); $('sb-opp-lock').classList.remove('on');
     $('q-progress').textContent = `${q.index + 1} / ${q.total}`;
@@ -240,13 +265,13 @@
   });
 
   socket.on('game:answered', ({ playerId }) => {
-    $(playerId === socket.id ? 'sb-me-lock' : 'sb-opp-lock').classList.add('on');
+    $(playerId === MY_ID ? 'sb-me-lock' : 'sb-opp-lock').classList.add('on');
   });
 
   socket.on('game:reveal', (rev) => {
     stopTimer(); lockInputs();
     const q = S.q; if (!q) return;
-    const mine = rev.results[socket.id] || {};
+    const mine = rev.results[MY_ID] || {};
     const o = opp(); const theirs = (o && rev.results[o.id]) || {};
     if (q.type === 'choice') {
       [...$('q-options').children].forEach((b, i) => {
@@ -295,6 +320,8 @@
     };
     if (m) set('sb-me-score', m.score);
     if (o) set('sb-opp-score', o.score);
+    const oppBox = document.querySelector('.sb-player.opp');
+    if (oppBox) oppBox.classList.toggle('away', !!(o && o.connected === false));
   }
 
   // ---------- results ----------
@@ -304,25 +331,25 @@
     stopTimer();
     $('countdown').hidden = true;
     if (S.room) S.room.players = players;
-    const m = players.find((p) => p.id === socket.id);
-    const o = players.find((p) => p.id !== socket.id);
+    const m = players.find((p) => p.id === MY_ID);
+    const o = players.find((p) => p.id !== MY_ID);
     const podium = $('podium'); podium.textContent = '';
     [m, o].filter(Boolean).forEach((p, i) => {
       const pod = el('div', 'pod');
       if (winnerId) pod.classList.add(p.id === winnerId ? 'winner' : 'loser');
       if (p.id === winnerId) pod.insertAdjacentHTML('beforeend', CROWN_SVG);
-      pod.append(avatar(p.name, i === 1), el('div', 'pname', p.id === socket.id ? `${p.name} (you)` : p.name), el('div', 'pscore', p.score), el('div', 'pcorrect', `${p.correct}/10 correct`));
+      pod.append(avatar(p.name, i === 1), el('div', 'pname', p.id === MY_ID ? `${p.name} (you)` : p.name), el('div', 'pscore', p.score), el('div', 'pcorrect', `${p.correct}/10 correct`));
       podium.append(pod);
     });
     let title, sub = '';
     if (!winnerId) { title = 'It\'s a draw!'; sub = 'Dead even. Rematch to settle it.'; }
-    else if (winnerId === socket.id) { title = 'You win!'; sub = forfeit ? `${o ? o.name : 'Your opponent'} left the match.` : 'Long live the Brainy champion.'; }
+    else if (winnerId === MY_ID) { title = 'You win!'; sub = forfeit ? `${o ? o.name : 'Your opponent'} left the match.` : 'Long live the Brainy champion.'; }
     else { title = `${o ? o.name : 'Opponent'} wins!`; sub = 'So close. Fancy a rematch?'; }
     $('result-title').textContent = title; $('result-sub').textContent = sub;
     S.opponentGone = !!forfeit; S.rematchRequested = false;
     renderRematch();
     show('results');
-    if (winnerId === socket.id) setTimeout(() => confetti(220), 900);
+    if (winnerId === MY_ID) setTimeout(() => confetti(220), 900);
     else if (!winnerId) setTimeout(() => confetti(90), 600);
   });
 
@@ -335,7 +362,7 @@
       return;
     }
     const votes = (S.room && S.room.rematchVotes) || [];
-    const iVoted = votes.includes(socket.id), theyVoted = votes.includes(o.id);
+    const iVoted = votes.includes(MY_ID), theyVoted = votes.includes(o.id);
     btn.disabled = iVoted;
     btn.textContent = iVoted ? 'Rematch requested' : theyVoted ? 'Accept rematch' : 'Rematch';
     status.textContent = iVoted ? `Waiting for ${o.name}…` : theyVoted ? `${o.name} wants a rematch!` : '';
@@ -343,9 +370,29 @@
   $('btn-rematch').addEventListener('click', () => { socket.emit('rematch'); S.rematchRequested = true; });
   socket.on('opponent:left', ({ name }) => { S.opponentGone = true; renderRematch(); toast(`${name} left`); });
 
+  // Connection dropped: don't kick the player out; the server holds their place.
+  let wasConnected = false;
   socket.on('disconnect', () => {
-    if (S.inMatch || S.room) { toast('Connection lost. Returning home.'); S.room = null; S.inMatch = false; stopTimer(); show('home'); }
+    if (S.room || $('screen-search').classList.contains('active')) toast('Reconnecting…');
   });
+  socket.on('session', ({ roomCode }) => {
+    const reconnect = wasConnected; wasConnected = true;
+    if (!reconnect) return;
+    if (S.room && !roomCode) {
+      // Our seat expired while we were away.
+      toast(S.room.status === 'lobby' ? 'That lobby closed while you were away.' : 'The match ended while you were away.');
+      S.room = null; S.inMatch = false; stopTimer(); show('home');
+    } else if (roomCode) {
+      toast('Back in the game!');
+    } else if ($('screen-search').classList.contains('active')) {
+      socket.emit('queue:join', { name: localStorage.getItem('brainy.name') || 'Player' });
+    }
+  });
+  // Coming back to the tab: reconnect right away instead of waiting for the retry timer.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !socket.connected) socket.connect();
+  });
+  window.addEventListener('pageshow', () => { if (!socket.connected) socket.connect(); });
 
   // ---------- confetti ----------
   let confettiRAF = null;

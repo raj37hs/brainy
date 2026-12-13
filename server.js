@@ -1,14 +1,20 @@
 const path = require('path');
 const http = require('http');
+const crypto = require('crypto');
 const express = require('express');
 const { Server } = require('socket.io');
-const { Room, rooms, cleanName } = require('./src/rooms');
+const { Room, rooms, cleanName, findRoomFor } = require('./src/rooms');
 const { bank, dailyQuestions } = require('./src/questions');
 
 const PORT = process.env.PORT || 3000;
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, {
+  // Mobile browsers pause background tabs; give them a little longer before
+  // the connection is considered dead. Seats are also held (see rooms.js).
+  pingInterval: 20000,
+  pingTimeout: 30000,
+});
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/shared', express.static(path.join(__dirname, 'shared')));
@@ -31,7 +37,7 @@ app.get('/api/health', (req, res) => {
 let queue = []; // [{ socket, name }]
 
 function leaveQueue(socket) {
-  queue = queue.filter((entry) => entry.socket.id !== socket.id);
+  queue = queue.filter((entry) => entry.socket.data.sid !== socket.data.sid);
 }
 
 function tryMatch() {
@@ -47,68 +53,83 @@ function tryMatch() {
   }
 }
 
-function currentRoom(socket) {
-  const code = socket.data.roomCode;
-  return code ? rooms.get(code) : null;
+function leaveEverything(socket) {
+  leaveQueue(socket);
+  const room = findRoomFor(socket.data.sid);
+  if (room) room.removePlayer(socket.data.sid, 'left');
 }
 
-function leaveEverything(socket, reason) {
-  leaveQueue(socket);
-  const room = currentRoom(socket);
-  if (room) room.removePlayer(socket.id, reason);
-}
+// Each browser tab sends a session id it keeps for its lifetime, so a player who
+// switches apps and comes back is recognised and put back in their lobby or game.
+io.use((socket, next) => {
+  const sid = socket.handshake.auth && socket.handshake.auth.sessionId;
+  socket.data.sid = typeof sid === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(sid) ? sid : crypto.randomUUID();
+  next();
+});
 
 io.on('connection', (socket) => {
+  const sid = socket.data.sid;
+  const existing = findRoomFor(sid);
+  if (existing) existing.reattach(sid, socket);
+  socket.emit('session', { id: sid, roomCode: existing ? existing.code : null });
+
   socket.on('lobby:create', ({ name } = {}, ack = () => {}) => {
-    leaveEverything(socket, 'left');
+    leaveEverything(socket);
     const room = new Room(io, 'private');
     room.addPlayer(socket, name, true);
-    ack({ ok: true, code: room.code, you: socket.id });
+    ack({ ok: true, code: room.code, you: sid });
   });
 
   socket.on('lobby:join', ({ code, name } = {}, ack = () => {}) => {
     const room = rooms.get(String(code || '').toUpperCase().trim());
     if (!room || room.mode !== 'private') return ack({ ok: false, error: 'That lobby does not exist or has closed.' });
-    if (room.players.some((p) => p.id === socket.id)) return ack({ ok: true, code: room.code, you: socket.id });
+    if (room.players.some((p) => p.id === sid)) return ack({ ok: true, code: room.code, you: sid });
     if (room.players.length >= 2) return ack({ ok: false, error: 'That lobby is already full.' });
     if (room.status !== 'lobby') return ack({ ok: false, error: 'That game has already started.' });
-    leaveEverything(socket, 'left');
+    leaveEverything(socket);
     room.addPlayer(socket, name, false);
-    ack({ ok: true, code: room.code, you: socket.id });
+    ack({ ok: true, code: room.code, you: sid });
   });
 
   socket.on('lobby:start', (_ = {}, ack = () => {}) => {
-    const room = currentRoom(socket);
+    const room = findRoomFor(sid);
     if (!room) return ack({ ok: false, error: 'You are not in a lobby.' });
-    const me = room.players.find((p) => p.id === socket.id);
+    const me = room.players.find((p) => p.id === sid);
     if (!me || !me.isHost) return ack({ ok: false, error: 'Only the host can start.' });
     if (room.status !== 'lobby') return ack({ ok: false, error: 'Game already started.' });
     if (room.players.length !== 2) return ack({ ok: false, error: 'Waiting for your friend to join.' });
+    const away = room.players.find((p) => !p.connected);
+    if (away) return ack({ ok: false, error: `Waiting for ${away.name} to come back.` });
     room.startGame();
     ack({ ok: true });
   });
 
   socket.on('queue:join', ({ name } = {}, ack = () => {}) => {
-    leaveEverything(socket, 'left');
+    leaveEverything(socket);
     queue.push({ socket, name: cleanName(name) });
-    ack({ ok: true, you: socket.id });
+    ack({ ok: true, you: sid });
     tryMatch();
   });
 
   socket.on('queue:leave', () => leaveQueue(socket));
 
   socket.on('answer', (payload) => {
-    const room = currentRoom(socket);
-    if (room) room.submitAnswer(socket.id, payload);
+    const room = findRoomFor(sid);
+    if (room) room.submitAnswer(sid, payload);
   });
 
   socket.on('rematch', () => {
-    const room = currentRoom(socket);
-    if (room) room.voteRematch(socket.id);
+    const room = findRoomFor(sid);
+    if (room) room.voteRematch(sid);
   });
 
-  socket.on('room:leave', () => leaveEverything(socket, 'left'));
-  socket.on('disconnect', () => leaveEverything(socket, 'disconnected'));
+  socket.on('room:leave', () => leaveEverything(socket));
+
+  socket.on('disconnect', () => {
+    queue = queue.filter((e) => e.socket !== socket);
+    const room = findRoomFor(sid);
+    if (room) room.playerDisconnected(sid, socket);
+  });
 });
 
 if (require.main === module) {

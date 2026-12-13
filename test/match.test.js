@@ -8,8 +8,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const once = (s, ev) => new Promise((r) => s.once(ev, r));
 const emitAck = (s, ev, data) => new Promise((r) => s.emit(ev, data, r));
 
-function bot(url, behavior) {
-  const s = Client(url, { forceNew: true, transports: ['websocket'] });
+let botN = 0;
+function bot(url, behavior, sessionId = 'testbot' + (++botN) + Date.now()) {
+  const s = Client(url, { forceNew: true, transports: ['websocket'], auth: { sessionId } });
+  s.sid = sessionId;
   s.on('game:question', (q) => {
     // default bot picks the first option or types "paris"; 'silent' never answers
     if (behavior === 'silent') return;
@@ -60,8 +62,38 @@ function bot(url, behavior) {
   const forfeit = once(host, 'game:over');
   guest.disconnect();
   const f = await forfeit;
-  assert.ok(f.forfeit && f.winnerId === host.id, 'host wins by forfeit');
+  assert.ok(f.forfeit && f.winnerId === host.sid, 'host wins by forfeit');
   console.log('rematch + forfeit ok');
+
+  // ---- Host switches apps (connection drops) and comes back: lobby survives ----
+  const h2 = bot(url, undefined, 'host-away-test-1');
+  await once(h2, 'connect');
+  const lob = await emitAck(h2, 'lobby:create', { name: 'Away' });
+  h2.disconnect();
+  await wait(300);
+  const friend = bot(url); await once(friend, 'connect');
+  assert.ok((await emitAck(friend, 'lobby:join', { code: lob.code, name: 'Pal' })).ok, 'friend can join while host is away');
+  const h2b = bot(url, undefined, 'host-away-test-1');
+  const sess = await once(h2b, 'session');
+  assert.strictEqual(sess.roomCode, lob.code, 'host is put back in the same lobby');
+  // mid-game drop + return gets the current question again
+  assert.ok((await emitAck(h2b, 'lobby:start', {})).ok);
+  await once(friend, 'game:question');
+  friend.disconnect();
+  await wait(200);
+  const friendBack = bot(url, 'silent', friend.sid);
+  const resumed = await once(friendBack, 'game:question');
+  assert.ok(resumed.resumed && resumed.durationMs <= 1500, 'returning player resumes the current question');
+  h2b.disconnect(); friendBack.disconnect();
+  // Seat expires if they never come back
+  const h3 = bot(url); await once(h3, 'connect');
+  const lob3 = await emitAck(h3, 'lobby:create', { name: 'Gone' });
+  h3.disconnect();
+  await wait(1900);
+  const late = bot(url); await once(late, 'connect');
+  assert.strictEqual((await emitAck(late, 'lobby:join', { code: lob3.code, name: 'Late' })).ok, false, 'abandoned lobby closes');
+  late.disconnect();
+  console.log('reconnect ok');
 
   // ---- Online matchmaking ----
   const a = bot(url), b = bot(url, 'silent');
@@ -72,8 +104,8 @@ function bot(url, behavior) {
   const [ma, mb] = await matched;
   assert.strictEqual(ma.code, mb.code, 'matched into same room');
   const reveal = await once(a, 'game:reveal');
-  assert.strictEqual(reveal.results[b.id].answer, null, 'silent player times out');
-  assert.strictEqual(reveal.results[b.id].points, 0);
+  assert.strictEqual(reveal.results[b.sid].answer, null, 'silent player times out');
+  assert.strictEqual(reveal.results[b.sid].points, 0);
   console.log('matchmaking + timeout ok');
 
   for (const s of [host, third, a, b]) s.disconnect();

@@ -7,9 +7,13 @@ const TIMING = {
   openMs: 20000,
   revealMs: 3500,
   graceMs: 400, // allows for network delay on last-second answers
+  // How long we hold a player's place after their connection drops
+  // (e.g. they switched apps to send the invite link, or their phone locked).
+  awayLobbyMs: 10 * 60 * 1000,
+  awayGameMs: 45 * 1000,
 };
 if (process.env.BRAINY_FAST) { // used by the automated tests
-  Object.assign(TIMING, { countdownMs: 100, revealMs: 100, choiceMs: 1500, openMs: 1500 });
+  Object.assign(TIMING, { countdownMs: 100, revealMs: 100, choiceMs: 1500, openMs: 1500, awayLobbyMs: 1500, awayGameMs: 1500 });
 }
 const BASE_POINTS = 100;
 const SPEED_BONUS = 50;
@@ -30,26 +34,39 @@ function cleanName(name) {
   return n || 'Player';
 }
 
+// Player ids are the browser tab's session id, so a player keeps the same id across reconnects.
+function findRoomFor(playerId) {
+  for (const room of rooms.values()) {
+    if (room.players.some((p) => p.id === playerId)) return room;
+  }
+  return null;
+}
+
 class Room {
   constructor(io, mode) {
     this.io = io;
     this.mode = mode; // 'private' | 'online'
     this.code = newCode();
-    this.players = []; // { id, name, isHost, socket, score, correct }
+    this.players = []; // { id, name, isHost, socket, connected, awayTimer, score, correct }
     this.status = 'lobby'; // lobby | countdown | playing | over | closed
     this.usedIds = new Set();
     this.rematchVotes = new Set();
     this.timer = null;
+    this.lastQuestion = null;
+    this.lastReveal = null;
+    this.lastOver = null;
     rooms.set(this.code, this);
   }
 
   get channel() { return 'room:' + this.code; }
 
   addPlayer(socket, name, isHost = false) {
-    const player = { id: socket.id, name: cleanName(name), isHost, socket, score: 0, correct: 0 };
+    const player = {
+      id: socket.data.sid, name: cleanName(name), isHost, socket,
+      connected: true, awayTimer: null, score: 0, correct: 0,
+    };
     this.players.push(player);
     socket.join(this.channel);
-    socket.data.roomCode = this.code;
     this.broadcastState();
     return player;
   }
@@ -57,7 +74,9 @@ class Room {
   opponentOf(id) { return this.players.find((p) => p.id !== id); }
 
   publicPlayers() {
-    return this.players.map((p) => ({ id: p.id, name: p.name, isHost: p.isHost, score: p.score, correct: p.correct }));
+    return this.players.map((p) => ({
+      id: p.id, name: p.name, isHost: p.isHost, connected: p.connected, score: p.score, correct: p.correct,
+    }));
   }
 
   broadcastState() {
@@ -79,8 +98,10 @@ class Room {
     this.index = -1;
     this.rematchVotes.clear();
     this.history = [];
+    this.lastQuestion = this.lastReveal = this.lastOver = null;
     for (const p of this.players) { p.score = 0; p.correct = 0; }
     this.status = 'countdown';
+    this.countdownEndsAt = Date.now() + TIMING.countdownMs;
     this.broadcastState();
     this.io.to(this.channel).emit('game:countdown', { ms: TIMING.countdownMs });
     this.timer = setTimeout(() => this.nextQuestion(), TIMING.countdownMs);
@@ -95,8 +116,9 @@ class Room {
     const q = this.questions[this.index];
     const durationMs = q.type === 'choice' ? TIMING.choiceMs : TIMING.openMs;
     this.current = { q, durationMs, startedAt: Date.now(), answers: new Map() };
+    this.lastReveal = null;
     // Never send the correct answer before the reveal.
-    this.io.to(this.channel).emit('game:question', {
+    this.lastQuestion = {
       index: this.index,
       total: this.questions.length,
       type: q.type,
@@ -104,7 +126,8 @@ class Room {
       question: q.question,
       options: q.type === 'choice' ? q.options : undefined,
       durationMs,
-    });
+    };
+    this.io.to(this.channel).emit('game:question', this.lastQuestion);
     this.timer = setTimeout(() => this.reveal(), durationMs + TIMING.graceMs);
   }
 
@@ -152,13 +175,14 @@ class Room {
       results[p.id] = { answer: a ? a.shown : null, choice: a ? a.choice : null, correct: !!(a && a.correct), points };
     }
     this.history.push({ question: q.question, answer: q.answer, results });
-    this.io.to(this.channel).emit('game:reveal', {
+    this.lastReveal = {
       index: this.index,
       answer: q.answer,
       correctIndex: q.type === 'choice' ? q.correctIndex : undefined,
       results,
       players: this.publicPlayers(),
-    });
+    };
+    this.io.to(this.channel).emit('game:reveal', this.lastReveal);
     this.current = null;
     this.timer = setTimeout(() => this.nextQuestion(), TIMING.revealMs);
   }
@@ -176,11 +200,8 @@ class Room {
       if (a.score !== b.score) winnerId = a.score > b.score ? a.id : b.id;
       else if (a.correct !== b.correct) winnerId = a.correct > b.correct ? a.id : b.id;
     }
-    this.io.to(this.channel).emit('game:over', {
-      winnerId,
-      forfeit: !!forfeitBy,
-      players: this.publicPlayers(),
-    });
+    this.lastOver = { winnerId, forfeit: !!forfeitBy, players: this.publicPlayers() };
+    this.io.to(this.channel).emit('game:over', this.lastOver);
     this.broadcastState();
   }
 
@@ -191,11 +212,54 @@ class Room {
     if (this.rematchVotes.size === 2) this.startGame();
   }
 
+  // Connection dropped: keep the seat for a while instead of leaving straight away.
+  playerDisconnected(playerId, socket) {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player || player.socket !== socket) return; // an older tab/connection; ignore
+    player.connected = false;
+    const inGame = this.status === 'countdown' || this.status === 'playing';
+    const wait = inGame ? TIMING.awayGameMs : TIMING.awayLobbyMs;
+    clearTimeout(player.awayTimer);
+    player.awayTimer = setTimeout(() => this.removePlayer(playerId, 'disconnected'), wait);
+    this.broadcastState();
+  }
+
+  // Same player is back (new socket, same session id): put them back where they were.
+  reattach(playerId, socket) {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player) return false;
+    clearTimeout(player.awayTimer);
+    player.awayTimer = null;
+    if (player.socket && player.socket !== socket) player.socket.leave(this.channel);
+    player.socket = socket;
+    player.connected = true;
+    socket.join(this.channel);
+    this.broadcastState();
+
+    // Catch the returning player up on the game.
+    if (this.status === 'countdown') {
+      socket.emit('game:countdown', { ms: Math.max(0, this.countdownEndsAt - Date.now()) });
+    } else if (this.status === 'playing' && this.lastQuestion) {
+      if (this.current) {
+        const left = this.current.durationMs - (Date.now() - this.current.startedAt);
+        socket.emit('game:question', { ...this.lastQuestion, durationMs: Math.max(0, left), resumed: true });
+        for (const id of this.current.answers.keys()) socket.emit('game:answered', { playerId: id });
+      } else if (this.lastReveal) {
+        socket.emit('game:question', { ...this.lastQuestion, durationMs: 0, resumed: true });
+        socket.emit('game:reveal', this.lastReveal);
+      }
+    } else if (this.status === 'over' && this.lastOver) {
+      socket.emit('game:over', { ...this.lastOver, players: this.publicPlayers() });
+      if (this.players.length < 2) socket.emit('opponent:left', { name: 'Your opponent', reason: 'left' });
+    }
+    return true;
+  }
+
   removePlayer(playerId, reason = 'left') {
     const player = this.players.find((p) => p.id === playerId);
     if (!player) return;
+    clearTimeout(player.awayTimer);
     player.socket.leave(this.channel);
-    player.socket.data.roomCode = null;
 
     if (this.status === 'countdown' || this.status === 'playing') {
       this.finish(playerId); // opponent wins by forfeit
@@ -217,10 +281,10 @@ class Room {
   close() {
     this.clearTimer();
     this.status = 'closed';
-    for (const p of this.players) { p.socket.leave(this.channel); p.socket.data.roomCode = null; }
+    for (const p of this.players) { clearTimeout(p.awayTimer); p.socket.leave(this.channel); }
     this.players = [];
     rooms.delete(this.code);
   }
 }
 
-module.exports = { Room, rooms, cleanName, TIMING };
+module.exports = { Room, rooms, cleanName, findRoomFor, TIMING };
