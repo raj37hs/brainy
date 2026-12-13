@@ -1,0 +1,14 @@
+{
+ "lobby": {
+  "loopStart": 1.0,
+  "loopLength": 35.555556
+ },
+ "lounge": {
+  "loopStart": 1.0,
+  "loopLength": 41.739138
+ },
+ "game": {
+  "loopStart": 1.0,
+  "loopLength": 25.6
+ }
+}

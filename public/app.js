@@ -26,10 +26,137 @@
     rematchRequested: false,
   };
 
+  // ---------- music ----------
+  // Groovy lobby loop on the home screen and pre-game lobbies, the theme during games, a stinger
+  // when a game ends, then the chill lounge loop while everyone decides on the next game.
+  // Loops play from a decoded buffer with exact loop points, so they repeat without a gap.
+  const Music = (() => {
+    const VOL = { lobby: 0.42, lounge: 0.42, game: 0.4, win: 0.7, lose: 0.62, draw: 0.62 };
+    let loops = {lobby: {loopStart: 1.0, loopLength: 35.555556}, lounge: {loopStart: 1.0, loopLength: 41.739138}, game: {loopStart: 1.0, loopLength: 25.6}};
+    fetch('/audio/loops.json').then((r) => r.json()).then((j) => { loops = j; }).catch(() => {});
+    let ctx = null, master = null, current = null, wanted = null;
+    let enabled = localStorage.getItem('brainy.music') !== 'off';
+    const buffers = {}, loading = {};
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = enabled ? 1 : 0;
+        master.connect(ctx.destination);
+      }
+      if (enabled && ctx.state === 'suspended' && document.visibilityState === 'visible') ctx.resume();
+      return ctx;
+    }
+    function load(name) {
+      if (buffers[name]) return Promise.resolve(buffers[name]);
+      if (!loading[name]) {
+        loading[name] = fetch(`/audio/${name}.mp3`).then((r) => r.arrayBuffer())
+          .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+          .then((b) => (buffers[name] = b))
+          .catch((e) => { delete loading[name]; throw e; });
+      }
+      return loading[name];
+    }
+    function stopCurrent(fade) {
+      if (!current) return;
+      const { src, gain } = current; current = null;
+      const t = ctx.currentTime;
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setValueAtTime(gain.gain.value, t);
+      gain.gain.linearRampToValueAtTime(0, t + fade);
+      try { src.stop(t + fade + 0.05); } catch {}
+    }
+    function start(name, { loop = true, fadeIn = 0.6, then = null } = {}) {
+      if (!ensureCtx()) return;
+      load(name).then((buf) => {
+        if (wanted !== name) return; // something else was asked for meanwhile
+        if (current && current.name === name) return;
+        stopCurrent(loop ? 0.6 : 0.2);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        if (loop && loops[name]) {
+          src.loop = true;
+          src.loopStart = loops[name].loopStart;
+          src.loopEnd = loops[name].loopStart + loops[name].loopLength;
+        }
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(VOL[name], ctx.currentTime + fadeIn);
+        src.connect(gain); gain.connect(master);
+        src.start();
+        current = { name, src, gain };
+        if (then) src.onended = () => {
+          if (current && current.src === src) { current = null; if (wanted === name) { wanted = then; start(then, { fadeIn: 1.5 }); } }
+        };
+      }).catch(() => {});
+    }
+    return {
+      // Loop a track ('lobby' or 'game'). Keeps playing if it's already on.
+      play(name) {
+        if (wanted === name && current && current.name === name) return;
+        wanted = name;
+        if (ctx) start(name);
+      },
+      // One-shot ending music, then back to `then` (the lobby loop).
+      stinger(name, then = 'lobby') {
+        wanted = name;
+        if (ctx) start(name, { loop: false, fadeIn: 0.02, then });
+        else wanted = then;
+      },
+      // Browsers only allow sound after the player taps something.
+      unlock() {
+        if (!ensureCtx()) return;
+        if (wanted && (!current || current.name !== wanted)) start(wanted, { loop: !['win', 'lose', 'draw'].includes(wanted) });
+        ['lobby', 'game', 'win', 'lose', 'draw', 'lounge'].forEach((n) => load(n).catch(() => {}));
+      },
+      toggle() {
+        enabled = !enabled;
+        localStorage.setItem('brainy.music', enabled ? 'on' : 'off');
+        if (ensureCtx()) {
+          const t = ctx.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(enabled ? 1 : 0, t + 0.3);
+          if (enabled) { ctx.resume(); if (wanted && !current) start(wanted); }
+        }
+        return enabled;
+      },
+      get enabled() { return enabled; },
+      get state() { return { wanted, playing: current && current.name, context: ctx && ctx.state }; },
+      // Pause everything while the app is in the background (e.g. sending an invite).
+      setVisible(visible) {
+        if (!ctx) return;
+        if (!visible) ctx.suspend();
+        else if (enabled) ctx.resume();
+      },
+    };
+  })();
+  window.BrainyMusic = Music; // handy for debugging in the browser console
+  ['pointerdown', 'keydown', 'touchend'].forEach((ev) => document.addEventListener(ev, () => Music.unlock(), { passive: true }));
+  document.addEventListener('visibilitychange', () => Music.setVisible(document.visibilityState === 'visible'));
+
+  const SOUND_ON = '<svg viewBox="0 0 32 32" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h5l7-6v20l-7-6H5z" fill="#fff"/><path d="M21 11.5c1.8 1.4 1.8 7.6 0 9M24.5 8.5c3.6 3.2 3.6 11.8 0 15"/></svg>';
+  const SOUND_OFF = '<svg viewBox="0 0 32 32" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h5l7-6v20l-7-6H5z" fill="#fff"/><path d="M21 12.5l7 7M28 12.5l-7 7"/></svg>';
+  function renderSoundBtn() {
+    const b = $('btn-sound');
+    b.innerHTML = Music.enabled ? SOUND_ON : SOUND_OFF;
+    b.setAttribute('aria-label', Music.enabled ? 'Turn music off' : 'Turn music on');
+    b.title = Music.enabled ? 'Music on' : 'Music off';
+    b.classList.toggle('off', !Music.enabled);
+  }
+  renderSoundBtn();
+  $('btn-sound').addEventListener('click', () => { Music.toggle(); renderSoundBtn(); });
+
   // ---------- helpers ----------
+  // Which music goes with each screen (results picks its own stinger).
+  const SCENE = { home: 'lobby', join: 'lobby', lobby: 'lobby', search: 'lobby', daily: 'lobby', game: 'game' };
   function show(id) {
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + id));
     window.scrollTo(0, 0);
+    if (SCENE[id]) Music.play(SCENE[id]);
   }
   let toastT;
   function toast(msg) {
@@ -441,6 +568,8 @@
     renderRematch();
     renderLevels('results-levels');
     show('results');
+    // Celebration for the winner(s), a comic "wah-wah" for everyone else, a "huh?" for a 1v1 draw.
+    Music.stinger(iWon ? 'win' : (!group && !soleWinner) ? 'draw' : 'lose', 'lounge');
     if (iWon) setTimeout(() => confetti(soleWinner ? 220 : 120), 900);
   });
 
@@ -583,6 +712,7 @@
   function startDaily(practice) {
     Object.assign(D, { i: 0, results: [], points: 0, practice });
     $('daily-intro').hidden = true; $('daily-done').hidden = true; $('flash-wrap').hidden = false;
+    Music.play('game');
     $('daily-score').textContent = '0';
     renderCard();
   }
@@ -677,10 +807,10 @@
         saveDaily(store);
       }
     }
-    showDailyDone(result, D.practice);
+    showDailyDone(result, D.practice, true);
   }
 
-  function showDailyDone(result, practice) {
+  function showDailyDone(result, practice, fresh = false) {
     const store = loadDaily();
     $('flash-wrap').hidden = true; $('daily-intro').hidden = true; $('daily-done').hidden = false;
     $('daily-streak').textContent = currentStreak(store);
@@ -692,7 +822,8 @@
     $('daily-done-sub').textContent = practice
       ? 'Practice round. Your official score for today is unchanged.'
       : `${streak}-day streak${store.best ? ` · Best score ${store.best}` : ''}. New cards tomorrow!`;
-    if (!practice && result.correct >= 8) confetti(120);
+    if (fresh && result.correct >= 8) { confetti(120); Music.stinger('win'); }
+    else Music.play('lobby');
     refreshDailyBadge();
   }
 })();
