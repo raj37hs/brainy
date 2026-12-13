@@ -36,6 +36,9 @@ function bot(url, behavior, sessionId = 'testbot' + (++botN) + Date.now()) {
   const third = bot(url); await once(third, 'connect');
   assert.strictEqual((await emitAck(third, 'lobby:join', { code: created.code, name: 'X' })).ok, false, 'lobby full');
   assert.strictEqual((await emitAck(guest, 'lobby:start', {})).ok, false, 'guest cannot start');
+  assert.strictEqual((await emitAck(guest, 'lobby:level', { level: 'easy' })).ok, false, 'guest cannot pick difficulty');
+  assert.strictEqual((await emitAck(host, 'lobby:level', { level: 'silly' })).ok, false, 'unknown difficulty rejected');
+  assert.ok((await emitAck(host, 'lobby:level', { level: 'hard' })).ok, 'host picks Brainy mode');
 
   const questionsSeen = [];
   let revealSawNoAnswerEarly = true;
@@ -49,7 +52,7 @@ function bot(url, behavior, sessionId = 'testbot' + (++botN) + Date.now()) {
   assert.deepStrictEqual(questionsSeen.map((q) => q.question), guestSawQs, 'both players get the same quiz');
   assert.ok(revealSawNoAnswerEarly, 'answers never sent with the question');
   assert.strictEqual(questionsSeen.filter((q) => q.type === 'open').length, 3);
-  assert.strictEqual(questionsSeen.filter((q) => q.difficulty === 'hard').length, 4, '4 hard questions per quiz');
+  assert.strictEqual(questionsSeen.filter((q) => q.difficulty === 'hard').length, 7, 'Brainy mode has 7 hard questions');
   assert.ok(questionsSeen.filter((q) => q.type === 'choice').every((q) => q.options.length === 4 && q.durationMs === 1500));
   assert.strictEqual(result.players.length, 2);
   console.log('private match ok:', result.players.map((p) => `${p.name}=${p.score}`).join(' '), 'winner', result.winnerId ? 'decided' : 'draw');

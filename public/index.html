@@ -71,6 +71,11 @@
           </div>
         </div>
         <ul class="players" id="lobby-players"></ul>
+        <div class="level-picker" id="lobby-levels">
+          <p class="level-title">Difficulty</p>
+          <div class="levels"></div>
+          <p class="level-note muted small"></p>
+        </div>
         <button class="btn primary wide" id="btn-play" disabled>Waiting for friend…</button>
         <p class="muted small" id="lobby-hint"></p>
         <button class="btn ghost wide" data-leave>Leave lobby</button>
@@ -106,7 +111,7 @@
         </form>
         <div class="reveal" id="q-reveal"></div>
       </div>
-      <div class="countdown" id="countdown" hidden><span id="countdown-num">3</span></div>
+      <div class="countdown" id="countdown" hidden><div class="countdown-inner"><span id="countdown-num">3</span><p id="countdown-mode"></p></div></div>
     </section>
 
     <!-- RESULTS -->
@@ -115,6 +120,11 @@
         <h2 id="result-title">You win!</h2>
         <div class="podium" id="podium"></div>
         <p class="muted" id="result-sub"></p>
+        <div class="level-picker compact" id="results-levels" hidden>
+          <p class="level-title">Next game's difficulty</p>
+          <div class="levels"></div>
+          <p class="level-note muted small"></p>
+        </div>
         <button class="btn primary wide" id="btn-rematch">Rematch</button>
         <p class="muted small" id="rematch-status"></p>
         <button class="btn ghost wide" data-leave>Back to home</button>

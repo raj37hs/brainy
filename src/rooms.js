@@ -1,4 +1,5 @@
 const { pickMatchQuestions } = require('./questions');
+const LEVELS = ['easy', 'medium', 'hard'];
 const { isCorrect } = require('../shared/answer');
 
 const TIMING = {
@@ -46,6 +47,8 @@ class Room {
   constructor(io, mode) {
     this.io = io;
     this.mode = mode; // 'private' | 'online'
+    // Difficulty: hosts of private lobbies choose easy / medium / hard; online games use the standard mix.
+    this.level = mode === 'private' ? 'medium' : 'standard';
     this.code = newCode();
     this.players = []; // { id, name, isHost, socket, connected, awayTimer, score, correct }
     this.status = 'lobby'; // lobby | countdown | playing | over | closed
@@ -83,6 +86,7 @@ class Room {
     this.io.to(this.channel).emit('room:state', {
       code: this.code,
       mode: this.mode,
+      level: this.level,
       status: this.status,
       players: this.publicPlayers(),
       rematchVotes: [...this.rematchVotes],
@@ -94,7 +98,7 @@ class Room {
   startGame() {
     if (this.players.length !== 2) return false;
     this.clearTimer();
-    this.questions = pickMatchQuestions(this.usedIds);
+    this.questions = pickMatchQuestions(this.usedIds, this.level);
     this.index = -1;
     this.rematchVotes.clear();
     this.history = [];
@@ -204,6 +208,17 @@ class Room {
     this.lastOver = { winnerId, forfeit: !!forfeitBy, players: this.publicPlayers() };
     this.io.to(this.channel).emit('game:over', this.lastOver);
     this.broadcastState();
+  }
+
+  setLevel(playerId, level) {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player || !player.isHost) return 'Only the host can choose the difficulty.';
+    if (this.mode !== 'private') return 'Difficulty is fixed for online games.';
+    if (this.status !== 'lobby' && this.status !== 'over') return 'You can change difficulty between games.';
+    if (!LEVELS.includes(level)) return 'Unknown difficulty.';
+    this.level = level;
+    this.broadcastState();
+    return null;
   }
 
   voteRematch(playerId) {

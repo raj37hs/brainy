@@ -5,8 +5,15 @@ const BANK_PATH = path.join(__dirname, '..', 'data', 'questions.json');
 const bank = JSON.parse(fs.readFileSync(BANK_PATH, 'utf8')).questions;
 const QUIZ_LENGTH = 10;
 const OPEN_PER_QUIZ = 3; // the other 7 are multiple choice
-// Difficulty mix for every 10-question quiz: mostly medium and hard, with an occasional easy one.
-const DIFFICULTY_MIX = { easy: 1, medium: 5, hard: 4 };
+// How many easy / medium / hard questions go into a 10-question quiz.
+// `standard` is used for online matchmaking and daily training; private lobbies
+// let the host pick one of the three named modes.
+const MIXES = {
+  standard: { easy: 1, medium: 5, hard: 4 },
+  easy: { easy: 6, medium: 4, hard: 0 },   // Casual
+  medium: { easy: 1, medium: 6, hard: 3 }, // Knowledgeable
+  hard: { easy: 0, medium: 3, hard: 7 },   // Brainy
+};
 
 // Pools by type and difficulty, e.g. pools.choice.hard
 const pools = { choice: { easy: [], medium: [], hard: [] }, open: { easy: [], medium: [], hard: [] } };
@@ -48,8 +55,8 @@ function prepare(q, rand) {
 }
 
 // Builds the 10 "slots" of a quiz: which type and difficulty each question should be.
-function quizPlan(rand) {
-  const diffs = shuffle(Object.entries(DIFFICULTY_MIX).flatMap(([d, n]) => Array(n).fill(d)), rand);
+function quizPlan(rand, mix) {
+  const diffs = shuffle(Object.entries(mix).flatMap(([d, n]) => Array(n).fill(d)), rand);
   const types = shuffle([...Array(QUIZ_LENGTH - OPEN_PER_QUIZ).fill('choice'), ...Array(OPEN_PER_QUIZ).fill('open')], rand);
   return types.map((type, i) => ({ type, difficulty: diffs[i] }));
 }
@@ -66,10 +73,11 @@ function pickOne(slot, exclude, rand) {
   return all[Math.floor(rand() * all.length)];
 }
 
-function buildQuiz(used, rand = Math.random) {
+function buildQuiz(used, rand = Math.random, level = 'standard') {
+  const mix = MIXES[level] || MIXES.standard;
   const picked = [];
   const taken = new Set(used);
-  for (const slot of quizPlan(rand)) {
+  for (const slot of quizPlan(rand, mix)) {
     const q = pickOne(slot, taken, rand);
     taken.add(q.id);
     picked.push(q);
@@ -78,9 +86,9 @@ function buildQuiz(used, rand = Math.random) {
 }
 
 // 10 questions for a live match. `used` is a Set of ids already seen in this room.
-function pickMatchQuestions(used = new Set()) {
+function pickMatchQuestions(used = new Set(), level = 'standard') {
   if (used.size > bank.length * 0.8) used.clear(); // played almost everything: start over
-  const picked = buildQuiz(used);
+  const picked = buildQuiz(used, Math.random, level);
   picked.forEach((q) => used.add(q.id));
   return picked.map((q) => prepare(q));
 }
@@ -91,4 +99,4 @@ function dailyQuestions(dateStr) {
   return buildQuiz(new Set(), rand).map((q) => prepare(q, rand));
 }
 
-module.exports = { bank, pickMatchQuestions, dailyQuestions, QUIZ_LENGTH };
+module.exports = { bank, pickMatchQuestions, dailyQuestions, QUIZ_LENGTH, MIXES };

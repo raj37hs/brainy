@@ -104,6 +104,13 @@ io.on('connection', (socket) => {
     ack({ ok: true });
   });
 
+  socket.on('lobby:level', ({ level } = {}, ack = () => {}) => {
+    const room = findRoomFor(sid);
+    if (!room) return ack({ ok: false, error: 'You are not in a lobby.' });
+    const error = room.setLevel(sid, level);
+    ack(error ? { ok: false, error } : { ok: true });
+  });
+
   socket.on('queue:join', ({ name } = {}, ack = () => {}) => {
     leaveEverything(socket);
     queue.push({ socket, name: cleanName(name) });

@@ -50,5 +50,12 @@ for (let i = 0; i < 50; i++) {
   assert.deepStrictEqual([n('easy'), n('medium'), n('hard')], [1, 5, 4]);
   assert.strictEqual(new Set(quiz.map((q) => q.id)).size, 10, 'no repeats within a quiz');
 }
+for (const [level, mix] of Object.entries(require('../src/questions').MIXES)) {
+  for (let i = 0; i < 30; i++) {
+    const quiz = pickMatchQuestions(new Set(), level);
+    const n = (d) => quiz.filter((q) => q.difficulty === d).length;
+    assert.deepStrictEqual([n('easy'), n('medium'), n('hard')], [mix.easy, mix.medium, mix.hard], level);
+  }
+}
 assert.deepStrictEqual(dailyQuestions('2026-12-13').map((q) => q.id), dailyQuestions('2026-12-13').map((q) => q.id), 'daily is stable');
 console.log(`answer tests passed (${cases.length} cases, ${bank.length} questions checked)`);

@@ -131,6 +131,36 @@
     });
   }
 
+  // ---------- difficulty modes ----------
+  const LEVELS = {
+    easy: { name: 'Casual', blurb: 'Warm-up questions. Great for all ages.', bulbs: 1 },
+    medium: { name: 'Knowledgeable', blurb: 'A proper challenge with a few gimmes.', bulbs: 2 },
+    hard: { name: 'Brainy', blurb: 'Seven tough questions. No mercy.', bulbs: 3 },
+  };
+  const levelName = (lv) => (LEVELS[lv] ? LEVELS[lv].name : 'Classic mix');
+
+  function renderLevels(containerId) {
+    const r = S.room; const box = $(containerId);
+    if (!r || r.mode !== 'private') { box.hidden = true; return; }
+    box.hidden = false;
+    const m = me(); const isHost = !!(m && m.isHost);
+    const list = box.querySelector('.levels'); list.textContent = '';
+    Object.entries(LEVELS).forEach(([key, lv]) => {
+      const b = el('button', 'level' + (r.level === key ? ' selected' : '')); b.type = 'button';
+      b.setAttribute('aria-pressed', r.level === key ? 'true' : 'false');
+      const meter = el('span', 'meter');
+      for (let i = 1; i <= 3; i++) meter.append(el('i', i <= lv.bulbs ? 'on' : ''));
+      b.append(meter, el('strong', null, lv.name), el('small', null, lv.blurb));
+      b.disabled = !isHost;
+      if (isHost) b.addEventListener('click', () => {
+        if (r.level === key) return;
+        socket.emit('lobby:level', { level: key }, (res) => { if (res && !res.ok) toast(res.error); });
+      });
+      list.append(b);
+    });
+    box.querySelector('.level-note').textContent = isHost ? '' : `${(r.players.find((p) => p.isHost) || {}).name || 'The host'} picks the difficulty.`;
+  }
+
   // ---------- lobby ----------
   function renderLobby() {
     const r = S.room; if (!r) return;
@@ -145,6 +175,7 @@
       list.append(li);
     });
     if (r.players.length < 2) list.append(el('li', 'empty', 'Waiting for your friend to join…'));
+    renderLevels('lobby-levels');
     const play = $('btn-play');
     if (isHost) {
       const away = r.players.find((p) => p.connected === false && p.id !== MY_ID);
@@ -180,7 +211,7 @@
       if (!$('screen-lobby').classList.contains('active')) show('lobby');
       renderLobby();
     }
-    if (state.status === 'over') renderRematch();
+    if (state.status === 'over') { renderRematch(); renderLevels('results-levels'); }
     updateScoreboard();
   });
 
@@ -197,6 +228,7 @@
     $('q-open').hidden = true; $('q-category').textContent = 'Get ready'; $('q-type').textContent = '';
     $('q-progress').textContent = '— / 10';
     const cd = $('countdown'), num = $('countdown-num');
+    $('countdown-mode').textContent = S.room && S.room.mode === 'private' ? levelName(S.room.level) : '';
     cd.hidden = false;
     let n = Math.max(1, Math.round(ms / 1000));
     num.textContent = n;
@@ -348,6 +380,7 @@
     $('result-title').textContent = title; $('result-sub').textContent = sub;
     S.opponentGone = !!forfeit; S.rematchRequested = false;
     renderRematch();
+    renderLevels('results-levels');
     show('results');
     if (winnerId === MY_ID) setTimeout(() => confetti(220), 900);
     else if (!winnerId) setTimeout(() => confetti(90), 600);
@@ -366,6 +399,7 @@
     btn.disabled = iVoted;
     btn.textContent = iVoted ? 'Rematch requested' : theyVoted ? 'Accept rematch' : 'Rematch';
     status.textContent = iVoted ? `Waiting for ${o.name}…` : theyVoted ? `${o.name} wants a rematch!` : '';
+    if (S.room && S.room.mode === 'private' && status.textContent) status.textContent += ` (${levelName(S.room.level)})`;
   }
   $('btn-rematch').addEventListener('click', () => { socket.emit('rematch'); S.rematchRequested = true; });
   socket.on('opponent:left', ({ name }) => { S.opponentGone = true; renderRematch(); toast(`${name} left`); });
