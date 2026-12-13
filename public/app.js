@@ -135,7 +135,7 @@
   const LEVELS = {
     easy: { name: 'Casual', blurb: 'Warm-up questions. Great for all ages.', bulbs: 1 },
     medium: { name: 'Knowledgeable', blurb: 'A proper challenge with a few gimmes.', bulbs: 2 },
-    hard: { name: 'Brainy', blurb: 'Seven tough questions. No mercy.', bulbs: 3 },
+    hard: { name: 'Brainy', blurb: 'For only the brainy. No mercy.', bulbs: 3 },
   };
   const levelName = (lv) => (LEVELS[lv] ? LEVELS[lv].name : 'Classic mix');
 
