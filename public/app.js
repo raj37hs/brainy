@@ -157,6 +157,7 @@
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + id));
     window.scrollTo(0, 0);
     if (SCENE[id]) Music.play(SCENE[id]);
+    document.dispatchEvent(new Event('ergadx:screen'));
   }
   let toastT;
   function toast(msg) {

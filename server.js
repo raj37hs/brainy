@@ -22,6 +22,11 @@ app.use('/shared', express.static(path.join(__dirname, 'shared')));
 // Invite links look like /join/ABC123 and load the same single-page app.
 app.get('/join/:code', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
+app.get('/api/ergadx-config', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(require('./src/ergadx-config')());
+});
+
 app.get('/api/daily', (req, res) => {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date || '')
     ? req.query.date

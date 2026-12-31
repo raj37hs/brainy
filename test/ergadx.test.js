@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const config = require('../src/ergadx-config');
+const fs = require('node:fs');
+const env = {ERGADX_SDK_URL:'https://ergadx-delivery.bronzylens8.chatgpt.site/sdk.js',ERGADX_PUBLISHER_ID:'00000000-0000-0000-0000-000000000000',ERGADX_INSTALL_TOKEN:'a'.repeat(64)};
+assert.deepEqual(config({}), {enabled:false});
+assert.equal(config({...env,ERGADX_SDK_URL:'https://untrusted.example/sdk.js'}).enabled,false);
+assert.equal(config({...env,ERGADX_INSTALL_TOKEN:'short'}).enabled,false);
+assert.equal(config(env).enabled,true);
+const html=fs.readFileSync('public/index.html','utf8');
+assert.equal((html.match(/data-ergadx-slot=/g)||[]).length,2);
+assert.match(html,/data-ergadx-slot="header-banner"/);
+assert.match(html,/data-ergadx-slot="sidebar-ad"/);
+new Function(fs.readFileSync('public/ergadx.js','utf8'));
+console.log('PASS: disabled-by-default integration, trusted SDK, authorized slots, script syntax');

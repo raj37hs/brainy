@@ -352,3 +352,10 @@ input:focus { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink)
   .level-picker.compact .level { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Reserved, non-blocking ad placements; blank while unconfigured or disabled. */
+.ergadx-slot:not(:empty) { margin: 18px 0; }
+.ergadx-slot:empty { margin: 0; min-height: 0; }
+.ergadx-privacy { margin: 16px 0; text-align: center; font-size: 13px; }
+.ergadx-privacy[hidden] { display: none; }
+.ergadx-privacy button { font-size: 13px; }

@@ -52,6 +52,11 @@
         </button>
       </div>
       <p class="foot">Multiple choice: 10 seconds · Open answer: 20 seconds · Faster correct answers score more</p>
+      <div class="ergadx-slot" data-ergadx-slot="header-banner"></div>
+      <div id="ergadx-privacy" class="ergadx-privacy" hidden>
+        <p>Optional ad analytics: allow anonymous ad and page activity measurement by eRGADX. Ads can appear either way.</p>
+        <button type="button" id="ergadx-consent" class="btn ghost">Allow ad analytics</button>
+      </div>
     </section>
 
     <!-- JOIN FROM INVITE -->
@@ -138,6 +143,7 @@
         <button class="btn ghost wide" id="btn-results-invite" hidden>Copy invite link</button>
         <button class="btn ghost wide" data-leave>Back to home</button>
       </div>
+      <div class="ergadx-slot" data-ergadx-slot="sidebar-ad"></div>
     </section>
 
     <!-- DAILY -->
@@ -195,5 +201,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="/shared/answer.js"></script>
   <script src="/app.js"></script>
+  <script src="/ergadx.js" defer></script>
 </body>
 </html>
